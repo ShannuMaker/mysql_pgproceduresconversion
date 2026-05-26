@@ -1,0 +1,234 @@
+<style type="text/css">
+body { font-family: verdana; }
+h1 { font-family: trebuchet ms, verdana; font-size: 20px; color: #000000; border-bottom:1px solid grey; }
+h2 { font-family: trebuchet ms, verdana; font-size: 18px; color: #000000; border-bottom:1px solid grey; }
+p { font-size: 13px; }
+table { font-size: 13px; border: 1px solid; border-collapse:collapse; }
+.report_tab tr:hover td { background-color: #A4BBFE; }
+.snippet_tab { width:100%; table-layout:fixed; overflow-wrap:break-word; word-wrap: break-word; word-break: break-word; }
+.snippet_num_col { width:auto; min-width: 10px;}
+.snippet_col { width:48%; }
+th { background: #FFFFFF; padding: 0px 10px 0px 10px; border: 1px solid grey; }
+td { padding: 0px 10px 0px 10px; border: 1px solid grey; }
+.td_warn { background:yellow; }
+.td_error { background:lightpink; }
+a:link { text-decoration: none; color: #0000A0;}
+a:visited { text-decoration: none; color: #0000A0;}
+a:active { text-decoration: none; color: #0000A0;}
+a:hover { text-decoration: none; color: #800517;}
+pre { white-space: pre-wrap; } 
+.token_kw { color:blue }
+.token_str { color:green }
+.token_num { color:brown }
+.token_dtype { color:maroon  }
+.token_symb { color:darkblue }
+.token_comment { color:grey }
+.token_func { color:blue }
+.token_udf { color:#8B0000 }
+.token_ok { background-color:#E0FFD2 }
+.token_error { background-color:#FFCCCB }
+.token_warn { background-color:#FFF380 }
+
+.dotted-underline {
+  display: inline-block; /* Required for width control */
+  position: relative;
+  padding-bottom: 1px; /* Space for the underline */
+}
+
+.dotted-underline::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 25%; /* Underline covers 25% of text width */
+  border-bottom: 1px dotted #333; /* Adjust color/style */
+}
+
+.tooltip { position: relative; display: inline-block; cursor: pointer; }
+.tooltip .tooltiptext {
+  visibility: hidden;
+  background-color: #fff;
+  color: #555;
+  font-family: verdana;
+  font-size: 11px; 
+  border-style: ridge;
+  border-radius: 6px;
+  padding: 5px 5px;
+  position: absolute;
+  z-index: 1;
+  left: 100%;           /* tooltip is placed on the right without any padding */
+  white-space: normal;
+  top: 50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+  width: max-content;
+  margin-left: -10px;  /* tooltip sligthly overlaps on the right so we can easily go to link */
+  user-select: none;
+}
+.tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
+
+</style>
+
+<!------------------------------->
+
+<h2>Top-Level Statements by Type</h2>
+
+<p>Standalone top-level SQL statements by type excluding nested statements that appear inside other statements 
+(CREATE TABLE or INSERT inside CREATE PROCEDURE i.e.):</p>
+<a name="top_statements_by_type_table_Stored_Procedure"></a><p>Stored Procedure</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpvr7efmj_.sql:1) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">CREATE</span></span></span><span class="tooltiptext"><b>CREATE</b> - Create procedure</span></span> <span class="token_ok">DEFINER</span><span class="token_ok">=</span><span class="token_ok">`JMTK`</span><span class="token_ok">@</span><span class="token_ok">`%`</span> <span class="token_kw">PROCEDURE</span> <span class="token_ok">`JHS_GetAlertSettings`</span>()
+<span class="token_kw">BEGIN</span>
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span>  PD_ID <span class="token_kw">AS</span> pdid, A.C_ID <span class="token_kw">as</span> cid, AIST.IMEI <span class="token_kw">AS</span> imei, AlertType <span class="token_kw">AS</span> altid, AlertName <span class="token_kw">AS</span> altnm, IOTName <span class="token_kw">AS</span> iotnm, ATP.SubType <span class="token_kw">AS</span> styp,
+    FromTime <span class="token_kw">AS</span> ftime, ToTime <span class="token_kw">AS</span> ttime, AlertActiveStatus <span class="token_kw">AS</span> altsts, IsSmsEnabled <span class="token_kw">AS</span> issms, IsEmailEnabled <span class="token_kw">AS</span> iseml, 
+    <span class="token_error"><span class="token_func">GROUP_CONCAT</span></span>(MobileNO) <span class="token_kw">AS</span> mblno , <span class="token_error"><span class="token_func">GROUP_CONCAT</span></span>(EmailID) <span class="token_kw">AS</span> emlid 
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> AlertSettings <span class="token_kw">AS</span> AST
+	<span class="token_kw">INNER</span> <span class="token_kw">JOIN</span> AlertType <span class="token_kw">AS</span> ATP <span class="token_kw">ON</span> ATP.AlertTypeID = AST.AlertType
+	<span class="token_kw">INNER</span> <span class="token_kw">JOIN</span> AlertIMEISettings <span class="token_kw">AS</span> AIST <span class="token_kw">ON</span> AIST.AlertID = AST.AlertID <span class="token_kw">AND</span> IMEI <span class="token_kw">IS</span> <span class="token_kw">NOT</span> <span class="token_kw">NULL</span>
+	<span class="token_kw">INNER</span> <span class="token_kw">JOIN</span> Asset <span class="token_kw">AS</span> A <span class="token_kw">ON</span> A.IMEI = AIST.IMEI <span class="token_kw">AND</span> HasNoTracker=<span class="token_num">0</span>
+	<span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> AlertSmsSettings <span class="token_kw">AS</span> ASST <span class="token_kw">ON</span> ASST.AlertID = AIST.AlertID 
+	<span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> AlertEmailSettings <span class="token_kw">AS</span> AEST <span class="token_kw">ON</span> AEST.AlertID = AIST.AlertID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">Where</span></span><span class="tooltiptext"><b>Where</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> PD_ID <span class="token_kw">IS</span> <span class="token_kw">NOT</span> <span class="token_kw">NULL</span> 
+	<span class="token_kw">GROUP</span> <span class="token_kw">BY</span> PD_ID, A.C_ID, AIST.IMEI, AlertType, AlertName, FromTime, ToTime, AlertActiveStatus, IsSmsEnabled, IsEmailEnabled <span class="token_error">LIMIT</span> <span class="token_error"><span class="token_num">100000</span></span>;
+<span class="token_kw">END</span></pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">CREATE OR REPLACE</span></span></span><span class="tooltiptext"><b>CREATE</b> - Create procedure</span></span>  <span class="token_kw">PROCEDURE</span> <span class="token_ok">JHS_GetAlertSettings</span>(<span class="token_kw"><span class="token_ok">IN OUT </span></span><span class="token_ok">cur</span><span class="token_kw"><span class="token_ok"> REFCURSOR</span></span>)
+<span class="token_kw"><span class="token_ok">AS $$
+</span></span><span class="token_kw">BEGIN</span>
+	<span class="token_kw"><span class="token_ok">OPEN cur FOR </span></span><span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span>  PD_ID <span class="token_kw">AS</span> pdid, A.C_ID <span class="token_kw">as</span> cid, AIST.IMEI <span class="token_kw">AS</span> imei, AlertType <span class="token_kw">AS</span> altid, AlertName <span class="token_kw">AS</span> altnm, IOTName <span class="token_kw">AS</span> iotnm, ATP.SubType <span class="token_kw">AS</span> styp,
+    FromTime <span class="token_kw">AS</span> ftime, ToTime <span class="token_kw">AS</span> ttime, AlertActiveStatus <span class="token_kw">AS</span> altsts, IsSmsEnabled <span class="token_kw">AS</span> issms, IsEmailEnabled <span class="token_kw">AS</span> iseml, 
+    <span class="token_error"><span class="token_func">GROUP_CONCAT</span></span>(MobileNO) <span class="token_kw">AS</span> mblno , <span class="token_error"><span class="token_func">GROUP_CONCAT</span></span>(EmailID) <span class="token_kw">AS</span> emlid 
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> AlertSettings <span class="token_kw">AS</span> AST
+	<span class="token_kw">INNER</span> <span class="token_kw">JOIN</span> AlertType <span class="token_kw">AS</span> ATP <span class="token_kw">ON</span> ATP.AlertTypeID = AST.AlertType
+	<span class="token_kw">INNER</span> <span class="token_kw">JOIN</span> AlertIMEISettings <span class="token_kw">AS</span> AIST <span class="token_kw">ON</span> AIST.AlertID = AST.AlertID <span class="token_kw">AND</span> IMEI <span class="token_kw">IS</span> <span class="token_kw">NOT</span> <span class="token_kw">NULL</span>
+	<span class="token_kw">INNER</span> <span class="token_kw">JOIN</span> Asset <span class="token_kw">AS</span> A <span class="token_kw">ON</span> A.IMEI = AIST.IMEI <span class="token_kw">AND</span> HasNoTracker=<span class="token_num">0</span>
+	<span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> AlertSmsSettings <span class="token_kw">AS</span> ASST <span class="token_kw">ON</span> ASST.AlertID = AIST.AlertID 
+	<span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> AlertEmailSettings <span class="token_kw">AS</span> AEST <span class="token_kw">ON</span> AEST.AlertID = AIST.AlertID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">Where</span></span><span class="tooltiptext"><b>Where</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> PD_ID <span class="token_kw">IS</span> <span class="token_kw">NOT</span> <span class="token_kw">NULL</span> 
+	<span class="token_kw">GROUP</span> <span class="token_kw">BY</span> PD_ID, A.C_ID, AIST.IMEI, AlertType, AlertName, FromTime, ToTime, AlertActiveStatus, IsSmsEnabled, IsEmailEnabled <span class="token_error">LIMIT</span> <span class="token_error"><span class="token_num">100000</span></span>;
+<span class="token_kw">END</span><span class="token_kw"><span class="token_ok">;</span></span><span class="token_ok">
+</span><span class="token_kw"><span class="token_ok">$$ LANGUAGE</span></span><span class="token_kw"><span class="token_ok"> plpgsql;</span></span></pre></td></tr>
+</tbody></table><a name="top_statements_by_type_table_Stored_Procedure_issues"></a><p>Stored Procedure - Issues</p><table class="snippet_tab"><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpvr7efmj_.sql:5</td><td><pre><span class="token_error"><span class="token_kw">GROUP_CONCAT</span></span>(MobileNO)</pre></td></tr>
+<tr><td>2</td><td>tmpvr7efmj_.sql:5</td><td><pre><span class="token_error"><span class="token_kw">GROUP_CONCAT</span></span>(EmailID)</pre></td></tr>
+</table>
+
+
+<!------------------------------->
+
+<h2>All SQL Statements</h2>
+
+<p>Note that some statements can be nested within others (CREATE TABLE or INSERT inside CREATE PROCEDURE i.e. so issues, lines and other metrics cannot be summed): </p>
+<a name="statements_table_CREATE_PROCEDURE"></a><p>CREATE PROCEDURE - Create procedure</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpvr7efmj_.sql:1) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">CREATE</span></span></span><span class="tooltiptext"><b>CREATE</b> - Create procedure</span></span> <span class="token_ok">DEFINER</span><span class="token_ok">=</span><span class="token_ok">`JMTK`</span><span class="token_ok">@</span><span class="token_ok">`%`</span> <span class="token_kw">PROCEDURE</span> <span class="token_ok">`JHS_GetAlertSettings`</span>()
+<span class="token_kw">BEGIN</span>
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span>  PD_ID <span class="token_kw">AS</span> pdid, A.C_ID <span class="token_kw">as</span> cid, AIST.IMEI <span class="token_kw">AS</span> imei, AlertType <span class="token_kw">AS</span> altid, AlertName <span class="token_kw">AS</span> altnm, IOTName <span class="token_kw">AS</span> iotnm, ATP.SubType <span class="token_kw">AS</span> styp,
+    FromTime <span class="token_kw">AS</span> ftime, ToTime <span class="token_kw">AS</span> ttime, AlertActiveStatus <span class="token_kw">AS</span> altsts, IsSmsEnabled <span class="token_kw">AS</span> issms, IsEmailEnabled <span class="token_kw">AS</span> iseml, 
+    <span class="token_error"><span class="token_func">GROUP_CONCAT</span></span>(MobileNO) <span class="token_kw">AS</span> mblno , <span class="token_error"><span class="token_func">GROUP_CONCAT</span></span>(EmailID) <span class="token_kw">AS</span> emlid 
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> AlertSettings <span class="token_kw">AS</span> AST
+	<span class="token_kw">INNER</span> <span class="token_kw">JOIN</span> AlertType <span class="token_kw">AS</span> ATP <span class="token_kw">ON</span> ATP.AlertTypeID = AST.AlertType
+	<span class="token_kw">INNER</span> <span class="token_kw">JOIN</span> AlertIMEISettings <span class="token_kw">AS</span> AIST <span class="token_kw">ON</span> AIST.AlertID = AST.AlertID <span class="token_kw">AND</span> IMEI <span class="token_kw">IS</span> <span class="token_kw">NOT</span> <span class="token_kw">NULL</span>
+	<span class="token_kw">INNER</span> <span class="token_kw">JOIN</span> Asset <span class="token_kw">AS</span> A <span class="token_kw">ON</span> A.IMEI = AIST.IMEI <span class="token_kw">AND</span> HasNoTracker=<span class="token_num">0</span>
+	<span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> AlertSmsSettings <span class="token_kw">AS</span> ASST <span class="token_kw">ON</span> ASST.AlertID = AIST.AlertID 
+	<span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> AlertEmailSettings <span class="token_kw">AS</span> AEST <span class="token_kw">ON</span> AEST.AlertID = AIST.AlertID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">Where</span></span><span class="tooltiptext"><b>Where</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> PD_ID <span class="token_kw">IS</span> <span class="token_kw">NOT</span> <span class="token_kw">NULL</span> 
+	<span class="token_kw">GROUP</span> <span class="token_kw">BY</span> PD_ID, A.C_ID, AIST.IMEI, AlertType, AlertName, FromTime, ToTime, AlertActiveStatus, IsSmsEnabled, IsEmailEnabled <span class="token_error">LIMIT</span> <span class="token_error"><span class="token_num">100000</span></span>;
+<span class="token_kw">END</span></pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">CREATE OR REPLACE</span></span></span><span class="tooltiptext"><b>CREATE</b> - Create procedure</span></span>  <span class="token_kw">PROCEDURE</span> <span class="token_ok">JHS_GetAlertSettings</span>(<span class="token_kw"><span class="token_ok">IN OUT </span></span><span class="token_ok">cur</span><span class="token_kw"><span class="token_ok"> REFCURSOR</span></span>)
+<span class="token_kw"><span class="token_ok">AS $$
+</span></span><span class="token_kw">BEGIN</span>
+	<span class="token_kw"><span class="token_ok">OPEN cur FOR </span></span><span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span>  PD_ID <span class="token_kw">AS</span> pdid, A.C_ID <span class="token_kw">as</span> cid, AIST.IMEI <span class="token_kw">AS</span> imei, AlertType <span class="token_kw">AS</span> altid, AlertName <span class="token_kw">AS</span> altnm, IOTName <span class="token_kw">AS</span> iotnm, ATP.SubType <span class="token_kw">AS</span> styp,
+    FromTime <span class="token_kw">AS</span> ftime, ToTime <span class="token_kw">AS</span> ttime, AlertActiveStatus <span class="token_kw">AS</span> altsts, IsSmsEnabled <span class="token_kw">AS</span> issms, IsEmailEnabled <span class="token_kw">AS</span> iseml, 
+    <span class="token_error"><span class="token_func">GROUP_CONCAT</span></span>(MobileNO) <span class="token_kw">AS</span> mblno , <span class="token_error"><span class="token_func">GROUP_CONCAT</span></span>(EmailID) <span class="token_kw">AS</span> emlid 
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> AlertSettings <span class="token_kw">AS</span> AST
+	<span class="token_kw">INNER</span> <span class="token_kw">JOIN</span> AlertType <span class="token_kw">AS</span> ATP <span class="token_kw">ON</span> ATP.AlertTypeID = AST.AlertType
+	<span class="token_kw">INNER</span> <span class="token_kw">JOIN</span> AlertIMEISettings <span class="token_kw">AS</span> AIST <span class="token_kw">ON</span> AIST.AlertID = AST.AlertID <span class="token_kw">AND</span> IMEI <span class="token_kw">IS</span> <span class="token_kw">NOT</span> <span class="token_kw">NULL</span>
+	<span class="token_kw">INNER</span> <span class="token_kw">JOIN</span> Asset <span class="token_kw">AS</span> A <span class="token_kw">ON</span> A.IMEI = AIST.IMEI <span class="token_kw">AND</span> HasNoTracker=<span class="token_num">0</span>
+	<span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> AlertSmsSettings <span class="token_kw">AS</span> ASST <span class="token_kw">ON</span> ASST.AlertID = AIST.AlertID 
+	<span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> AlertEmailSettings <span class="token_kw">AS</span> AEST <span class="token_kw">ON</span> AEST.AlertID = AIST.AlertID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">Where</span></span><span class="tooltiptext"><b>Where</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> PD_ID <span class="token_kw">IS</span> <span class="token_kw">NOT</span> <span class="token_kw">NULL</span> 
+	<span class="token_kw">GROUP</span> <span class="token_kw">BY</span> PD_ID, A.C_ID, AIST.IMEI, AlertType, AlertName, FromTime, ToTime, AlertActiveStatus, IsSmsEnabled, IsEmailEnabled <span class="token_error">LIMIT</span> <span class="token_error"><span class="token_num">100000</span></span>;
+<span class="token_kw">END</span><span class="token_kw"><span class="token_ok">;</span></span><span class="token_ok">
+</span><span class="token_kw"><span class="token_ok">$$ LANGUAGE</span></span><span class="token_kw"><span class="token_ok"> plpgsql;</span></span></pre></td></tr>
+</tbody></table><a name="statements_table_CREATE_PROCEDURE_issues"></a><p>CREATE PROCEDURE - Create procedure - Issues</p><table class="snippet_tab"><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpvr7efmj_.sql:5</td><td><pre><span class="token_error"><span class="token_kw">GROUP_CONCAT</span></span>(MobileNO)</pre></td></tr>
+<tr><td>2</td><td>tmpvr7efmj_.sql:5</td><td><pre><span class="token_error"><span class="token_kw">GROUP_CONCAT</span></span>(EmailID)</pre></td></tr>
+</table><a name="statements_table_SELECT"></a><p>SELECT - Execute query</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpvr7efmj_.sql:3) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span>  PD_ID <span class="token_kw">AS</span> pdid, A.C_ID <span class="token_kw">as</span> cid, AIST.IMEI <span class="token_kw">AS</span> imei, AlertType <span class="token_kw">AS</span> altid, AlertName <span class="token_kw">AS</span> altnm, IOTName <span class="token_kw">AS</span> iotnm, ATP.SubType <span class="token_kw">AS</span> styp,
+    FromTime <span class="token_kw">AS</span> ftime, ToTime <span class="token_kw">AS</span> ttime, AlertActiveStatus <span class="token_kw">AS</span> altsts, IsSmsEnabled <span class="token_kw">AS</span> issms, IsEmailEnabled <span class="token_kw">AS</span> iseml, 
+    <span class="token_error"><span class="token_func">GROUP_CONCAT</span></span>(MobileNO) <span class="token_kw">AS</span> mblno , <span class="token_error"><span class="token_func">GROUP_CONCAT</span></span>(EmailID) <span class="token_kw">AS</span> emlid 
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> AlertSettings <span class="token_kw">AS</span> AST
+	<span class="token_kw">INNER</span> <span class="token_kw">JOIN</span> AlertType <span class="token_kw">AS</span> ATP <span class="token_kw">ON</span> ATP.AlertTypeID = AST.AlertType
+	<span class="token_kw">INNER</span> <span class="token_kw">JOIN</span> AlertIMEISettings <span class="token_kw">AS</span> AIST <span class="token_kw">ON</span> AIST.AlertID = AST.AlertID <span class="token_kw">AND</span> IMEI <span class="token_kw">IS</span> <span class="token_kw">NOT</span> <span class="token_kw">NULL</span>
+	<span class="token_kw">INNER</span> <span class="token_kw">JOIN</span> Asset <span class="token_kw">AS</span> A <span class="token_kw">ON</span> A.IMEI = AIST.IMEI <span class="token_kw">AND</span> HasNoTracker=<span class="token_num">0</span>
+	<span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> AlertSmsSettings <span class="token_kw">AS</span> ASST <span class="token_kw">ON</span> ASST.AlertID = AIST.AlertID 
+	<span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> AlertEmailSettings <span class="token_kw">AS</span> AEST <span class="token_kw">ON</span> AEST.AlertID = AIST.AlertID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">Where</span></span><span class="tooltiptext"><b>Where</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> PD_ID <span class="token_kw">IS</span> <span class="token_kw">NOT</span> <span class="token_kw">NULL</span> 
+	<span class="token_kw">GROUP</span> <span class="token_kw">BY</span> PD_ID, A.C_ID, AIST.IMEI, AlertType, AlertName, FromTime, ToTime, AlertActiveStatus, IsSmsEnabled, IsEmailEnabled <span class="token_error">LIMIT</span> <span class="token_error"><span class="token_num">100000</span></span></pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span>  PD_ID <span class="token_kw">AS</span> pdid, A.C_ID <span class="token_kw">as</span> cid, AIST.IMEI <span class="token_kw">AS</span> imei, AlertType <span class="token_kw">AS</span> altid, AlertName <span class="token_kw">AS</span> altnm, IOTName <span class="token_kw">AS</span> iotnm, ATP.SubType <span class="token_kw">AS</span> styp,
+    FromTime <span class="token_kw">AS</span> ftime, ToTime <span class="token_kw">AS</span> ttime, AlertActiveStatus <span class="token_kw">AS</span> altsts, IsSmsEnabled <span class="token_kw">AS</span> issms, IsEmailEnabled <span class="token_kw">AS</span> iseml, 
+    <span class="token_error"><span class="token_func">GROUP_CONCAT</span></span>(MobileNO) <span class="token_kw">AS</span> mblno , <span class="token_error"><span class="token_func">GROUP_CONCAT</span></span>(EmailID) <span class="token_kw">AS</span> emlid 
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> AlertSettings <span class="token_kw">AS</span> AST
+	<span class="token_kw">INNER</span> <span class="token_kw">JOIN</span> AlertType <span class="token_kw">AS</span> ATP <span class="token_kw">ON</span> ATP.AlertTypeID = AST.AlertType
+	<span class="token_kw">INNER</span> <span class="token_kw">JOIN</span> AlertIMEISettings <span class="token_kw">AS</span> AIST <span class="token_kw">ON</span> AIST.AlertID = AST.AlertID <span class="token_kw">AND</span> IMEI <span class="token_kw">IS</span> <span class="token_kw">NOT</span> <span class="token_kw">NULL</span>
+	<span class="token_kw">INNER</span> <span class="token_kw">JOIN</span> Asset <span class="token_kw">AS</span> A <span class="token_kw">ON</span> A.IMEI = AIST.IMEI <span class="token_kw">AND</span> HasNoTracker=<span class="token_num">0</span>
+	<span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> AlertSmsSettings <span class="token_kw">AS</span> ASST <span class="token_kw">ON</span> ASST.AlertID = AIST.AlertID 
+	<span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> AlertEmailSettings <span class="token_kw">AS</span> AEST <span class="token_kw">ON</span> AEST.AlertID = AIST.AlertID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">Where</span></span><span class="tooltiptext"><b>Where</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> PD_ID <span class="token_kw">IS</span> <span class="token_kw">NOT</span> <span class="token_kw">NULL</span> 
+	<span class="token_kw">GROUP</span> <span class="token_kw">BY</span> PD_ID, A.C_ID, AIST.IMEI, AlertType, AlertName, FromTime, ToTime, AlertActiveStatus, IsSmsEnabled, IsEmailEnabled <span class="token_error">LIMIT</span> <span class="token_error"><span class="token_num">100000</span></span></pre></td></tr>
+</tbody></table><a name="statements_table_SELECT_issues"></a><p>SELECT - Execute query - Issues</p><table class="snippet_tab"><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpvr7efmj_.sql:5</td><td><pre><span class="token_error"><span class="token_kw">GROUP_CONCAT</span></span>(MobileNO)</pre></td></tr>
+<tr><td>2</td><td>tmpvr7efmj_.sql:5</td><td><pre><span class="token_error"><span class="token_kw">GROUP_CONCAT</span></span>(EmailID)</pre></td></tr>
+</table>
+  
+  
+  
+  
+  
+  
+  
+  
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<h2>Functions</h2>
+
+<p>All built-in functions:</p><a name="builtin_func_table_GROUP_CONCAT"></a><p>GROUP_CONCAT - Concatenate group values</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpvr7efmj_.sql:5) */</span>
+<span class="token_error"><span class="token_kw">GROUP_CONCAT</span></span>(MobileNO)</pre></td><td valign="top"><pre> 
+<span class="token_error"><span class="token_kw">GROUP_CONCAT</span></span>(MobileNO)</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpvr7efmj_.sql:5) */</span>
+<span class="token_error"><span class="token_kw">GROUP_CONCAT</span></span>(EmailID)</pre></td><td valign="top"><pre> 
+<span class="token_error"><span class="token_kw">GROUP_CONCAT</span></span>(EmailID)</pre></td></tr>
+</tbody></table>
+  
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<a name="conversion_issues"></a>
+<h2>Conversion Issues</h2>
+
+<p>Conversion issues that require review:</p><a name="conversion_issues_GROUP_CONCAT"></a><p>GROUP_CONCAT - Concatenate group values</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpvr7efmj_.sql:5</td><td><pre><span class="token_error"><span class="token_kw">GROUP_CONCAT</span></span>(MobileNO)</pre></td></tr>
+<tr><td>2</td><td>tmpvr7efmj_.sql:5</td><td><pre><span class="token_error"><span class="token_kw">GROUP_CONCAT</span></span>(EmailID)</pre></td></tr>
+</table>
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+

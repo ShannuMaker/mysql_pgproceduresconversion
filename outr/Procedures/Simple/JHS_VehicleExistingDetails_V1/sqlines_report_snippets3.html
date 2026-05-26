@@ -1,0 +1,605 @@
+<style type="text/css">
+body { font-family: verdana; }
+h1 { font-family: trebuchet ms, verdana; font-size: 20px; color: #000000; border-bottom:1px solid grey; }
+h2 { font-family: trebuchet ms, verdana; font-size: 18px; color: #000000; border-bottom:1px solid grey; }
+p { font-size: 13px; }
+table { font-size: 13px; border: 1px solid; border-collapse:collapse; }
+.report_tab tr:hover td { background-color: #A4BBFE; }
+.snippet_tab { width:100%; table-layout:fixed; overflow-wrap:break-word; word-wrap: break-word; word-break: break-word; }
+.snippet_num_col { width:auto; min-width: 10px;}
+.snippet_col { width:48%; }
+th { background: #FFFFFF; padding: 0px 10px 0px 10px; border: 1px solid grey; }
+td { padding: 0px 10px 0px 10px; border: 1px solid grey; }
+.td_warn { background:yellow; }
+.td_error { background:lightpink; }
+a:link { text-decoration: none; color: #0000A0;}
+a:visited { text-decoration: none; color: #0000A0;}
+a:active { text-decoration: none; color: #0000A0;}
+a:hover { text-decoration: none; color: #800517;}
+pre { white-space: pre-wrap; } 
+.token_kw { color:blue }
+.token_str { color:green }
+.token_num { color:brown }
+.token_dtype { color:maroon  }
+.token_symb { color:darkblue }
+.token_comment { color:grey }
+.token_func { color:blue }
+.token_udf { color:#8B0000 }
+.token_ok { background-color:#E0FFD2 }
+.token_error { background-color:#FFCCCB }
+.token_warn { background-color:#FFF380 }
+
+.dotted-underline {
+  display: inline-block; /* Required for width control */
+  position: relative;
+  padding-bottom: 1px; /* Space for the underline */
+}
+
+.dotted-underline::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 25%; /* Underline covers 25% of text width */
+  border-bottom: 1px dotted #333; /* Adjust color/style */
+}
+
+.tooltip { position: relative; display: inline-block; cursor: pointer; }
+.tooltip .tooltiptext {
+  visibility: hidden;
+  background-color: #fff;
+  color: #555;
+  font-family: verdana;
+  font-size: 11px; 
+  border-style: ridge;
+  border-radius: 6px;
+  padding: 5px 5px;
+  position: absolute;
+  z-index: 1;
+  left: 100%;           /* tooltip is placed on the right without any padding */
+  white-space: normal;
+  top: 50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+  width: max-content;
+  margin-left: -10px;  /* tooltip sligthly overlaps on the right so we can easily go to link */
+  user-select: none;
+}
+.tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
+
+</style><a name="pl_statements_SET"></a><p>SET - Assign value</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmphpf6vyyy.sql:44) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span><span class="token_ok">v_handler_invoked</span> <span class="token_ok">:</span>= <span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmphpf6vyyy.sql:73) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmphpf6vyyy.sql:93) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmphpf6vyyy.sql:120) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">5</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmphpf6vyyy.sql:135) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">6</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmphpf6vyyy.sql:168) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_ImeiNo = <span class="token_kw">CASE</span> <span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">1</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000000'</span>,V_IMEI) 
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">2</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">3</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">4</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">5</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">6</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">7</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">8</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">9</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">10</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">11</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">12</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,V_IMEI) <span class="token_kw">END</span></pre></td><td valign="top"><pre> 
+</span>V_ImeiNo <span class="token_ok">:</span>= <span class="token_kw">CASE</span> <span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">1</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000000'</span>,V_IMEI) 
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">2</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">3</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">4</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">5</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">6</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">7</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">8</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">9</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">10</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">11</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">12</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,V_IMEI) <span class="token_kw">END</span></pre></td></tr>
+<tr><td valign="top">7</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmphpf6vyyy.sql:181) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_DriverID = <span class="token_udf">UUID</span>()</pre></td><td valign="top"><pre> 
+</span>V_DriverID <span class="token_ok">:</span>= <span class="token_udf">UUID</span>()</pre></td></tr>
+<tr><td valign="top">8</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmphpf6vyyy.sql:188) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">9</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmphpf6vyyy.sql:215) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">10</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmphpf6vyyy.sql:235) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">11</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmphpf6vyyy.sql:272) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_ImeiNo = <span class="token_kw">CASE</span> <span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">1</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000000'</span>,V_IMEI) 
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">2</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">3</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">4</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">5</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">6</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">7</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">8</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">9</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">10</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">11</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">12</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,V_IMEI) <span class="token_kw">END</span></pre></td><td valign="top"><pre> 
+</span>V_ImeiNo <span class="token_ok">:</span>= <span class="token_kw">CASE</span> <span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">1</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000000'</span>,V_IMEI) 
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">2</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">3</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">4</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">5</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">6</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">7</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">8</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">9</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">10</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">11</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">12</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,V_IMEI) <span class="token_kw">END</span></pre></td></tr>
+<tr><td valign="top">12</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmphpf6vyyy.sql:285) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_DriverID = <span class="token_udf">UUID</span>()</pre></td><td valign="top"><pre> 
+</span>V_DriverID <span class="token_ok">:</span>= <span class="token_udf">UUID</span>()</pre></td></tr>
+<tr><td valign="top">13</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmphpf6vyyy.sql:292) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">14</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmphpf6vyyy.sql:350) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">15</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmphpf6vyyy.sql:368) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">16</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmphpf6vyyy.sql:401) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_ImeiNo = <span class="token_kw">CASE</span> <span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">1</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000000'</span>,V_IMEI) 
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">2</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">3</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">4</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">5</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">6</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">7</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">8</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">9</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">10</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">11</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">12</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,V_IMEI) <span class="token_kw">END</span></pre></td><td valign="top"><pre> 
+</span>V_ImeiNo <span class="token_ok">:</span>= <span class="token_kw">CASE</span> <span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">1</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000000'</span>,V_IMEI) 
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">2</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">3</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">4</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">5</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">6</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">7</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">8</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">9</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">10</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">11</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">12</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,V_IMEI) <span class="token_kw">END</span></pre></td></tr>
+<tr><td valign="top">17</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmphpf6vyyy.sql:414) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_DriverID = <span class="token_udf">UUID</span>()</pre></td><td valign="top"><pre> 
+</span>V_DriverID <span class="token_ok">:</span>= <span class="token_udf">UUID</span>()</pre></td></tr>
+<tr><td valign="top">18</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmphpf6vyyy.sql:421) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">19</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmphpf6vyyy.sql:445) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">20</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmphpf6vyyy.sql:464) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">21</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmphpf6vyyy.sql:501) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_ImeiNo = <span class="token_kw">CASE</span> <span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">1</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000000'</span>,V_IMEI) 
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">2</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">3</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">4</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">5</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">6</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">7</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">8</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">9</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">10</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">11</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">12</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,V_IMEI) <span class="token_kw">END</span></pre></td><td valign="top"><pre> 
+</span>V_ImeiNo <span class="token_ok">:</span>= <span class="token_kw">CASE</span> <span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">1</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000000'</span>,V_IMEI) 
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">2</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">3</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">4</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">5</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">6</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">7</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">8</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">9</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">10</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">11</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0'</span>,V_IMEI)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">12</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,V_IMEI) <span class="token_kw">END</span></pre></td></tr>
+<tr><td valign="top">22</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmphpf6vyyy.sql:514) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_DriverID = <span class="token_udf">UUID</span>()</pre></td><td valign="top"><pre> 
+</span>V_DriverID <span class="token_ok">:</span>= <span class="token_udf">UUID</span>()</pre></td></tr>
+<tr><td valign="top">23</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmphpf6vyyy.sql:521) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">24</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmphpf6vyyy.sql:565) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> P_AIMEI = <span class="token_kw">CASE</span> <span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">1</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000000'</span>,V_AIMEI) 
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">2</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000000'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">3</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000000'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">4</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">5</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">6</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">7</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">8</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">9</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">11</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">12</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI) &gt; <span class="token_num">12</span> <span class="token_kw">THEN</span> V_AIMEI <span class="token_kw">END</span></pre></td><td valign="top"><pre> 
+</span>P_AIMEI <span class="token_ok">:</span>= <span class="token_kw">CASE</span> <span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">1</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000000'</span>,V_AIMEI) 
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">2</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000000'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">3</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000000'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">4</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">5</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">6</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">7</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">8</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">9</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">11</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">12</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI) &gt; <span class="token_num">12</span> <span class="token_kw">THEN</span> V_AIMEI <span class="token_kw">END</span></pre></td></tr>
+<tr><td valign="top">25</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmphpf6vyyy.sql:591) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">26</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmphpf6vyyy.sql:610) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> P_AIMEI = <span class="token_kw">CASE</span> <span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">1</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000000'</span>,V_AIMEI) 
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">2</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000000'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">3</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000000'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">4</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">5</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">6</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">7</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">8</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">9</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">11</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">12</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI) &gt; <span class="token_num">12</span> <span class="token_kw">THEN</span> V_AIMEI <span class="token_kw">END</span></pre></td><td valign="top"><pre> 
+</span>P_AIMEI <span class="token_ok">:</span>= <span class="token_kw">CASE</span> <span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">1</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000000'</span>,V_AIMEI) 
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">2</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000000'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">3</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000000'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">4</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">5</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">6</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">7</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">8</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">9</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">11</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">12</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,V_AIMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI) &gt; <span class="token_num">12</span> <span class="token_kw">THEN</span> V_AIMEI <span class="token_kw">END</span></pre></td></tr>
+<tr><td valign="top">27</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmphpf6vyyy.sql:626) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">28</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmphpf6vyyy.sql:672) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_ImeiNo = <span class="token_kw">CASE</span> <span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">1</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000000'</span>,V_IMEI)                                
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">2</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000000'</span>,V_IMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">3</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000000'</span>,V_IMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">4</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000'</span>,V_IMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">5</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000'</span>,V_IMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">6</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000'</span>,V_IMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">7</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000'</span>,V_IMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">8</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000'</span>,V_IMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">9</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000'</span>,V_IMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">10</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00'</span>,V_IMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">11</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0'</span>,V_IMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">12</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,V_IMEI) <span class="token_kw">END</span></pre></td><td valign="top"><pre> 
+</span>V_ImeiNo <span class="token_ok">:</span>= <span class="token_kw">CASE</span> <span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">1</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000000'</span>,V_IMEI)                                
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">2</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000000'</span>,V_IMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">3</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000000'</span>,V_IMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">4</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000'</span>,V_IMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">5</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000'</span>,V_IMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">6</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000'</span>,V_IMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">7</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000'</span>,V_IMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">8</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000'</span>,V_IMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">9</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000'</span>,V_IMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">10</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00'</span>,V_IMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">11</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0'</span>,V_IMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">12</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,V_IMEI) <span class="token_kw">END</span></pre></td></tr>
+<tr><td valign="top">29</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmphpf6vyyy.sql:685) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_DriverID = <span class="token_udf">UUID</span>()</pre></td><td valign="top"><pre> 
+</span>V_DriverID <span class="token_ok">:</span>= <span class="token_udf">UUID</span>()</pre></td></tr>
+<tr><td valign="top">30</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmphpf6vyyy.sql:699) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES=<span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES<span class="token_ok">:</span>=<span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">31</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmphpf6vyyy.sql:708) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> P_AIMEI = <span class="token_kw">CASE</span> <span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">1</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000000'</span>,V_AIMEI) 
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">2</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000000'</span>,V_AIMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">3</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000000'</span>,V_AIMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">4</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000'</span>,V_AIMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">5</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000'</span>,V_AIMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">6</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000'</span>,V_AIMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">7</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000'</span>,V_AIMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">8</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000'</span>,V_AIMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">9</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000'</span>,V_AIMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">11</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0'</span>,V_AIMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">12</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,V_AIMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI) &gt; <span class="token_num">12</span> <span class="token_kw">THEN</span> V_AIMEI <span class="token_kw">END</span></pre></td><td valign="top"><pre> 
+</span>P_AIMEI <span class="token_ok">:</span>= <span class="token_kw">CASE</span> <span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">1</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000000'</span>,V_AIMEI) 
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">2</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000000'</span>,V_AIMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">3</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000000'</span>,V_AIMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">4</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000'</span>,V_AIMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">5</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000'</span>,V_AIMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">6</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000'</span>,V_AIMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">7</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000'</span>,V_AIMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">8</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000'</span>,V_AIMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">9</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000'</span>,V_AIMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">11</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0'</span>,V_AIMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI)=<span class="token_num">12</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,V_AIMEI)
+								<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_AIMEI) &gt; <span class="token_num">12</span> <span class="token_kw">THEN</span> V_AIMEI <span class="token_kw">END</span></pre></td></tr>
+</tbody></table><a name="pl_statements_SET_issues"></a><p>SET - Assign value - Issues</p><table class="snippet_tab"><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmphpf6vyyy.sql:168</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>2</td><td>tmphpf6vyyy.sql:169</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>3</td><td>tmphpf6vyyy.sql:170</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>4</td><td>tmphpf6vyyy.sql:171</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>5</td><td>tmphpf6vyyy.sql:172</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>6</td><td>tmphpf6vyyy.sql:173</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>7</td><td>tmphpf6vyyy.sql:174</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>8</td><td>tmphpf6vyyy.sql:175</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>9</td><td>tmphpf6vyyy.sql:176</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>10</td><td>tmphpf6vyyy.sql:177</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>11</td><td>tmphpf6vyyy.sql:178</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>12</td><td>tmphpf6vyyy.sql:179</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>13</td><td>tmphpf6vyyy.sql:272</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>14</td><td>tmphpf6vyyy.sql:273</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>15</td><td>tmphpf6vyyy.sql:274</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>16</td><td>tmphpf6vyyy.sql:275</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>17</td><td>tmphpf6vyyy.sql:276</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>18</td><td>tmphpf6vyyy.sql:277</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>19</td><td>tmphpf6vyyy.sql:278</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>20</td><td>tmphpf6vyyy.sql:279</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>21</td><td>tmphpf6vyyy.sql:280</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>22</td><td>tmphpf6vyyy.sql:281</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>23</td><td>tmphpf6vyyy.sql:282</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>24</td><td>tmphpf6vyyy.sql:283</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>25</td><td>tmphpf6vyyy.sql:401</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>26</td><td>tmphpf6vyyy.sql:402</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>27</td><td>tmphpf6vyyy.sql:403</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>28</td><td>tmphpf6vyyy.sql:404</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>29</td><td>tmphpf6vyyy.sql:405</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>30</td><td>tmphpf6vyyy.sql:406</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>31</td><td>tmphpf6vyyy.sql:407</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>32</td><td>tmphpf6vyyy.sql:408</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>33</td><td>tmphpf6vyyy.sql:409</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>34</td><td>tmphpf6vyyy.sql:410</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>35</td><td>tmphpf6vyyy.sql:411</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>36</td><td>tmphpf6vyyy.sql:412</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>37</td><td>tmphpf6vyyy.sql:501</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>38</td><td>tmphpf6vyyy.sql:502</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>39</td><td>tmphpf6vyyy.sql:503</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>40</td><td>tmphpf6vyyy.sql:504</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>41</td><td>tmphpf6vyyy.sql:505</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>42</td><td>tmphpf6vyyy.sql:506</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>43</td><td>tmphpf6vyyy.sql:507</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>44</td><td>tmphpf6vyyy.sql:508</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>45</td><td>tmphpf6vyyy.sql:509</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>46</td><td>tmphpf6vyyy.sql:510</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>47</td><td>tmphpf6vyyy.sql:511</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>48</td><td>tmphpf6vyyy.sql:512</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>49</td><td>tmphpf6vyyy.sql:565</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>50</td><td>tmphpf6vyyy.sql:566</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>51</td><td>tmphpf6vyyy.sql:567</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>52</td><td>tmphpf6vyyy.sql:568</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>53</td><td>tmphpf6vyyy.sql:569</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>54</td><td>tmphpf6vyyy.sql:570</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>55</td><td>tmphpf6vyyy.sql:571</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>56</td><td>tmphpf6vyyy.sql:572</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>57</td><td>tmphpf6vyyy.sql:573</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>58</td><td>tmphpf6vyyy.sql:574</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>59</td><td>tmphpf6vyyy.sql:575</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>60</td><td>tmphpf6vyyy.sql:576</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>61</td><td>tmphpf6vyyy.sql:610</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>62</td><td>tmphpf6vyyy.sql:611</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>63</td><td>tmphpf6vyyy.sql:612</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>64</td><td>tmphpf6vyyy.sql:613</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>65</td><td>tmphpf6vyyy.sql:614</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>66</td><td>tmphpf6vyyy.sql:615</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>67</td><td>tmphpf6vyyy.sql:616</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>68</td><td>tmphpf6vyyy.sql:617</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>69</td><td>tmphpf6vyyy.sql:618</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>70</td><td>tmphpf6vyyy.sql:619</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>71</td><td>tmphpf6vyyy.sql:620</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>72</td><td>tmphpf6vyyy.sql:621</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>73</td><td>tmphpf6vyyy.sql:672</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>74</td><td>tmphpf6vyyy.sql:673</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>75</td><td>tmphpf6vyyy.sql:674</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>76</td><td>tmphpf6vyyy.sql:675</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>77</td><td>tmphpf6vyyy.sql:676</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>78</td><td>tmphpf6vyyy.sql:677</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>79</td><td>tmphpf6vyyy.sql:678</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>80</td><td>tmphpf6vyyy.sql:679</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>81</td><td>tmphpf6vyyy.sql:680</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>82</td><td>tmphpf6vyyy.sql:681</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>83</td><td>tmphpf6vyyy.sql:682</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>84</td><td>tmphpf6vyyy.sql:683</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>85</td><td>tmphpf6vyyy.sql:708</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>86</td><td>tmphpf6vyyy.sql:709</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>87</td><td>tmphpf6vyyy.sql:710</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>88</td><td>tmphpf6vyyy.sql:711</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>89</td><td>tmphpf6vyyy.sql:712</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>90</td><td>tmphpf6vyyy.sql:713</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>91</td><td>tmphpf6vyyy.sql:714</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>92</td><td>tmphpf6vyyy.sql:715</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>93</td><td>tmphpf6vyyy.sql:716</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>94</td><td>tmphpf6vyyy.sql:717</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>95</td><td>tmphpf6vyyy.sql:718</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>96</td><td>tmphpf6vyyy.sql:719</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+</table>
+  
+  
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<a name="conversion_issues"></a>
+<h2>Conversion Issues</h2>
+
+<p>Conversion issues that require review:</p><a name="conversion_issues_DECLARE_HANDLER"></a><p>DECLARE HANDLER - Declare condition handler</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmphpf6vyyy.sql:42</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td>2</td><td>tmphpf6vyyy.sql:47</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>,<span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+	@p2 = <span class="token_error">Message_TEXT</span>;
+    <span class="token_kw">ROLLBACK</span>;
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName,Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'JHS_VehicleExistingDetails_V1'</span>, @p2);
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status","Sorry something went wrong" <span class="token_kw">AS</span> "Message";
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+</table><a name="conversion_issues_IFNULL"></a><p>IFNULL - Replace NULL value</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmphpf6vyyy.sql:78</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(ETA_Threshold,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>2</td><td>tmphpf6vyyy.sql:98</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(ETA_Threshold,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>3</td><td>tmphpf6vyyy.sql:106</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_RegNo,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>4</td><td>tmphpf6vyyy.sql:112</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_ADriverID,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>5</td><td>tmphpf6vyyy.sql:114</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_DriverID,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>6</td><td>tmphpf6vyyy.sql:209</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_DriverID,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>7</td><td>tmphpf6vyyy.sql:336</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_RegNo,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>8</td><td>tmphpf6vyyy.sql:342</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_ADriverID,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>9</td><td>tmphpf6vyyy.sql:344</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_DriverID,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>10</td><td>tmphpf6vyyy.sql:439</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_DriverID,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>11</td><td>tmphpf6vyyy.sql:557</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_DriverID,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>12</td><td>tmphpf6vyyy.sql:563</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(PD_ID,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>13</td><td>tmphpf6vyyy.sql:608</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(PD_ID,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>14</td><td>tmphpf6vyyy.sql:706</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(PD_ID,<span class="token_str">''</span>)</pre></td></tr>
+</table><a name="conversion_issues_JSON"></a><p>JSON - JSON data</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmphpf6vyyy.sql:26</td><td><pre><span class="token_error">JSON</span></pre></td></tr>
+<tr><td>2</td><td>tmphpf6vyyy.sql:27</td><td><pre><span class="token_error">JSON</span></pre></td></tr>
+</table><a name="conversion_issues_LENGTH"></a><p>LENGTH - Get string length</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmphpf6vyyy.sql:168</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>2</td><td>tmphpf6vyyy.sql:169</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>3</td><td>tmphpf6vyyy.sql:170</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>4</td><td>tmphpf6vyyy.sql:171</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>5</td><td>tmphpf6vyyy.sql:172</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>6</td><td>tmphpf6vyyy.sql:173</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>7</td><td>tmphpf6vyyy.sql:174</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>8</td><td>tmphpf6vyyy.sql:175</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>9</td><td>tmphpf6vyyy.sql:176</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>10</td><td>tmphpf6vyyy.sql:177</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>11</td><td>tmphpf6vyyy.sql:178</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>12</td><td>tmphpf6vyyy.sql:179</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>13</td><td>tmphpf6vyyy.sql:272</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>14</td><td>tmphpf6vyyy.sql:273</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>15</td><td>tmphpf6vyyy.sql:274</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>16</td><td>tmphpf6vyyy.sql:275</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>17</td><td>tmphpf6vyyy.sql:276</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>18</td><td>tmphpf6vyyy.sql:277</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>19</td><td>tmphpf6vyyy.sql:278</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>20</td><td>tmphpf6vyyy.sql:279</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>21</td><td>tmphpf6vyyy.sql:280</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>22</td><td>tmphpf6vyyy.sql:281</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>23</td><td>tmphpf6vyyy.sql:282</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>24</td><td>tmphpf6vyyy.sql:283</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>25</td><td>tmphpf6vyyy.sql:401</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>26</td><td>tmphpf6vyyy.sql:402</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>27</td><td>tmphpf6vyyy.sql:403</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>28</td><td>tmphpf6vyyy.sql:404</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>29</td><td>tmphpf6vyyy.sql:405</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>30</td><td>tmphpf6vyyy.sql:406</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>31</td><td>tmphpf6vyyy.sql:407</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>32</td><td>tmphpf6vyyy.sql:408</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>33</td><td>tmphpf6vyyy.sql:409</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>34</td><td>tmphpf6vyyy.sql:410</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>35</td><td>tmphpf6vyyy.sql:411</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>36</td><td>tmphpf6vyyy.sql:412</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>37</td><td>tmphpf6vyyy.sql:501</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>38</td><td>tmphpf6vyyy.sql:502</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>39</td><td>tmphpf6vyyy.sql:503</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>40</td><td>tmphpf6vyyy.sql:504</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>41</td><td>tmphpf6vyyy.sql:505</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>42</td><td>tmphpf6vyyy.sql:506</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>43</td><td>tmphpf6vyyy.sql:507</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>44</td><td>tmphpf6vyyy.sql:508</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>45</td><td>tmphpf6vyyy.sql:509</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>46</td><td>tmphpf6vyyy.sql:510</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>47</td><td>tmphpf6vyyy.sql:511</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>48</td><td>tmphpf6vyyy.sql:512</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>49</td><td>tmphpf6vyyy.sql:565</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>50</td><td>tmphpf6vyyy.sql:566</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>51</td><td>tmphpf6vyyy.sql:567</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>52</td><td>tmphpf6vyyy.sql:568</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>53</td><td>tmphpf6vyyy.sql:569</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>54</td><td>tmphpf6vyyy.sql:570</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>55</td><td>tmphpf6vyyy.sql:571</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>56</td><td>tmphpf6vyyy.sql:572</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>57</td><td>tmphpf6vyyy.sql:573</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>58</td><td>tmphpf6vyyy.sql:574</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>59</td><td>tmphpf6vyyy.sql:575</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>60</td><td>tmphpf6vyyy.sql:576</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>61</td><td>tmphpf6vyyy.sql:610</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>62</td><td>tmphpf6vyyy.sql:611</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>63</td><td>tmphpf6vyyy.sql:612</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>64</td><td>tmphpf6vyyy.sql:613</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>65</td><td>tmphpf6vyyy.sql:614</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>66</td><td>tmphpf6vyyy.sql:615</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>67</td><td>tmphpf6vyyy.sql:616</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>68</td><td>tmphpf6vyyy.sql:617</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>69</td><td>tmphpf6vyyy.sql:618</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>70</td><td>tmphpf6vyyy.sql:619</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>71</td><td>tmphpf6vyyy.sql:620</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>72</td><td>tmphpf6vyyy.sql:621</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>73</td><td>tmphpf6vyyy.sql:672</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>74</td><td>tmphpf6vyyy.sql:673</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>75</td><td>tmphpf6vyyy.sql:674</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>76</td><td>tmphpf6vyyy.sql:675</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>77</td><td>tmphpf6vyyy.sql:676</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>78</td><td>tmphpf6vyyy.sql:677</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>79</td><td>tmphpf6vyyy.sql:678</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>80</td><td>tmphpf6vyyy.sql:679</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>81</td><td>tmphpf6vyyy.sql:680</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>82</td><td>tmphpf6vyyy.sql:681</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>83</td><td>tmphpf6vyyy.sql:682</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>84</td><td>tmphpf6vyyy.sql:683</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>85</td><td>tmphpf6vyyy.sql:708</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>86</td><td>tmphpf6vyyy.sql:709</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>87</td><td>tmphpf6vyyy.sql:710</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>88</td><td>tmphpf6vyyy.sql:711</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>89</td><td>tmphpf6vyyy.sql:712</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>90</td><td>tmphpf6vyyy.sql:713</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>91</td><td>tmphpf6vyyy.sql:714</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>92</td><td>tmphpf6vyyy.sql:715</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>93</td><td>tmphpf6vyyy.sql:716</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>94</td><td>tmphpf6vyyy.sql:717</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>95</td><td>tmphpf6vyyy.sql:718</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+<tr><td>96</td><td>tmphpf6vyyy.sql:719</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_AIMEI)</pre></td></tr>
+</table><a name="conversion_issues_NOW"></a><p>NOW - Get current date and time</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmphpf6vyyy.sql:69</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>2</td><td>tmphpf6vyyy.sql:91</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+</table><a name="conversion_issues_START_TRANSACTION"></a><p>START TRANSACTION - Start transaction</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmphpf6vyyy.sql:121</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>2</td><td>tmphpf6vyyy.sql:136</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>3</td><td>tmphpf6vyyy.sql:182</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>4</td><td>tmphpf6vyyy.sql:216</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>5</td><td>tmphpf6vyyy.sql:236</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>6</td><td>tmphpf6vyyy.sql:286</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>7</td><td>tmphpf6vyyy.sql:351</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>8</td><td>tmphpf6vyyy.sql:369</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>9</td><td>tmphpf6vyyy.sql:415</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>10</td><td>tmphpf6vyyy.sql:446</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>11</td><td>tmphpf6vyyy.sql:465</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>12</td><td>tmphpf6vyyy.sql:515</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>13</td><td>tmphpf6vyyy.sql:577</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>14</td><td>tmphpf6vyyy.sql:622</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>15</td><td>tmphpf6vyyy.sql:686</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+</table><a name="conversion_issues_UNSIGNED"></a><p>UNSIGNED - Integer number</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmphpf6vyyy.sql:563</td><td><pre><span class="token_error"><span class="token_kw">UNSIGNED</span></span><span class="token_error"><span class="token_kw">)</span></span></pre></td></tr>
+<tr><td>2</td><td>tmphpf6vyyy.sql:608</td><td><pre><span class="token_error"><span class="token_kw">UNSIGNED</span></span><span class="token_error"><span class="token_kw">)</span></span></pre></td></tr>
+<tr><td>3</td><td>tmphpf6vyyy.sql:706</td><td><pre><span class="token_error"><span class="token_kw">UNSIGNED</span></span><span class="token_error"><span class="token_kw">)</span></span></pre></td></tr>
+</table>
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+

@@ -1,0 +1,500 @@
+<style type="text/css">
+body { font-family: verdana; }
+h1 { font-family: trebuchet ms, verdana; font-size: 20px; color: #000000; border-bottom:1px solid grey; }
+h2 { font-family: trebuchet ms, verdana; font-size: 18px; color: #000000; border-bottom:1px solid grey; }
+p { font-size: 13px; }
+table { font-size: 13px; border: 1px solid; border-collapse:collapse; }
+.report_tab tr:hover td { background-color: #A4BBFE; }
+.snippet_tab { width:100%; table-layout:fixed; overflow-wrap:break-word; word-wrap: break-word; word-break: break-word; }
+.snippet_num_col { width:auto; min-width: 10px;}
+.snippet_col { width:48%; }
+th { background: #FFFFFF; padding: 0px 10px 0px 10px; border: 1px solid grey; }
+td { padding: 0px 10px 0px 10px; border: 1px solid grey; }
+.td_warn { background:yellow; }
+.td_error { background:lightpink; }
+a:link { text-decoration: none; color: #0000A0;}
+a:visited { text-decoration: none; color: #0000A0;}
+a:active { text-decoration: none; color: #0000A0;}
+a:hover { text-decoration: none; color: #800517;}
+pre { white-space: pre-wrap; } 
+.token_kw { color:blue }
+.token_str { color:green }
+.token_num { color:brown }
+.token_dtype { color:maroon  }
+.token_symb { color:darkblue }
+.token_comment { color:grey }
+.token_func { color:blue }
+.token_udf { color:#8B0000 }
+.token_ok { background-color:#E0FFD2 }
+.token_error { background-color:#FFCCCB }
+.token_warn { background-color:#FFF380 }
+
+.dotted-underline {
+  display: inline-block; /* Required for width control */
+  position: relative;
+  padding-bottom: 1px; /* Space for the underline */
+}
+
+.dotted-underline::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 25%; /* Underline covers 25% of text width */
+  border-bottom: 1px dotted #333; /* Adjust color/style */
+}
+
+.tooltip { position: relative; display: inline-block; cursor: pointer; }
+.tooltip .tooltiptext {
+  visibility: hidden;
+  background-color: #fff;
+  color: #555;
+  font-family: verdana;
+  font-size: 11px; 
+  border-style: ridge;
+  border-radius: 6px;
+  padding: 5px 5px;
+  position: absolute;
+  z-index: 1;
+  left: 100%;           /* tooltip is placed on the right without any padding */
+  white-space: normal;
+  top: 50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+  width: max-content;
+  margin-left: -10px;  /* tooltip sligthly overlaps on the right so we can easily go to link */
+  user-select: none;
+}
+.tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
+
+</style>
+
+<!------------------------------->
+
+<h2>Top-Level Statements by Type</h2>
+
+<p>Standalone top-level SQL statements by type excluding nested statements that appear inside other statements 
+(CREATE TABLE or INSERT inside CREATE PROCEDURE i.e.):</p>
+<a name="top_statements_by_type_table_Stored_Procedure"></a><p>Stored Procedure</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpem5jhwe6.sql:1) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">CREATE</span></span></span><span class="tooltiptext"><b>CREATE</b> - Create procedure</span></span> <span class="token_ok">DEFINER</span><span class="token_ok">=</span><span class="token_ok">`HRMS`</span><span class="token_ok">@</span><span class="token_ok">`%`</span> <span class="token_kw">PROCEDURE</span> <span class="token_ok">`sp_get_monthly_leave_summary`</span>(
+    <span class="token_error">IN</span> p_employee_id <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>),
+    <span class="token_error">IN</span> p_year <span class="token_kw">INT</span>
+)
+<span class="token_kw">BEGIN</span>
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> 
+        <span class="token_error"><span class="token_func">MONTHNAME</span></span>(months.dt) <span class="token_kw">AS</span> month_name,
+        <span class="token_error"><span class="token_func">IFNULL</span></span>(<span class="token_func">SUM</span>(lr_leaves.requested_days), <span class="token_num">0</span>) <span class="token_kw">AS</span> totalLeaves
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> (
+        
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> <span class="token_udf">MAKEDATE</span>(p_year, <span class="token_num">1</span>) <span class="token_error">+</span> <span class="token_func">INTERVAL</span> seq <span class="token_kw">MONTH</span> <span class="token_kw">AS</span> dt
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> (
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> <span class="token_num">0</span> <span class="token_kw">AS</span> seq <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">1</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">2</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">3</span>
+            <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">4</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">5</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">6</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span>
+            <span class="token_kw">SELECT</span> <span class="token_num">7</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">8</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">9</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">10</span>
+            <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">11</span>
+        ) <span class="token_kw">AS</span> months
+    ) <span class="token_kw">AS</span> months
+    <span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> (
+        
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> 
+            start_date <span class="token_kw">AS</span> leave_date,
+            requested_days
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> leave_leaverequest
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Subquery in SELECT statement</span></span> is_active = <span class="token_num">1</span> <span class="token_kw">AND</span> status = <span class="token_str">'Approved'</span> <span class="token_kw">AND</span> employee_id = p_employee_id
+              <span class="token_kw">AND</span> <span class="token_warn"><span class="token_func">YEAR</span></span><span class="token_ok">(</span>start_date) = p_year
+
+        <span class="token_kw">UNION</span> <span class="token_kw">ALL</span>
+
+        <span class="token_kw">SELECT</span> 
+            requested_date <span class="token_kw">AS</span> leave_date,
+            requested_days
+        <span class="token_kw">FROM</span> leave_compensatoryleaverequest
+        <span class="token_kw">WHERE</span> is_active = <span class="token_num">1</span> <span class="token_kw">AND</span> status = <span class="token_str">'Approved'</span> <span class="token_kw">AND</span> employee_id = p_employee_id
+              <span class="token_kw">AND</span> <span class="token_warn"><span class="token_func">YEAR</span></span><span class="token_ok">(</span>requested_date) = p_year
+    ) <span class="token_kw">AS</span> lr_leaves 
+    <span class="token_kw">ON</span> <span class="token_ok"><span class="token_func">MONTH</span></span><span class="token_ok">(</span>lr_leaves.leave_date) = <span class="token_ok"><span class="token_func">MONTH</span></span><span class="token_ok">(</span>months.dt)
+    <span class="token_kw">GROUP</span> <span class="token_kw">BY</span> <span class="token_ok"><span class="token_func">MONTH</span></span><span class="token_ok">(</span>months.dt), <span class="token_error"><span class="token_func">MONTHNAME</span></span>(months.dt)
+    <span class="token_kw">ORDER</span> <span class="token_kw">BY</span> <span class="token_ok"><span class="token_func">MONTH</span></span><span class="token_ok">(</span>months.dt);
+<span class="token_kw">END</span></pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">CREATE OR REPLACE</span></span></span><span class="tooltiptext"><b>CREATE</b> - Create procedure</span></span>  <span class="token_kw">PROCEDURE</span> <span class="token_ok">sp_get_monthly_leave_summary</span>(
+    <span class="token_error">IN</span> p_employee_id <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>),
+    <span class="token_error">IN</span> p_year <span class="token_kw">INT</span><span class="token_kw"><span class="token_ok">, </span></span><span class="token_kw"><span class="token_ok">IN OUT </span></span><span class="token_kw"><span class="token_ok">cur</span></span><span class="token_kw"><span class="token_ok"> REFCURSOR</span></span>
+)
+<span class="token_kw"><span class="token_ok">AS $$
+</span></span><span class="token_kw">BEGIN</span>
+    <span class="token_kw"><span class="token_ok">OPEN cur FOR </span></span><span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> 
+        <span class="token_error"><span class="token_func">MONTHNAME</span></span>(months.dt) <span class="token_kw">AS</span> month_name,
+        <span class="token_error"><span class="token_func">IFNULL</span></span>(<span class="token_func">SUM</span>(lr_leaves.requested_days), <span class="token_num">0</span>) <span class="token_kw">AS</span> totalLeaves
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> (
+        
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> <span class="token_udf">MAKEDATE</span>(p_year, <span class="token_num">1</span>) <span class="token_error">+</span> <span class="token_func">INTERVAL</span> seq <span class="token_kw">MONTH</span> <span class="token_kw">AS</span> dt
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> (
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> <span class="token_num">0</span> <span class="token_kw">AS</span> seq <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">1</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">2</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">3</span>
+            <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">4</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">5</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">6</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span>
+            <span class="token_kw">SELECT</span> <span class="token_num">7</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">8</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">9</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">10</span>
+            <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">11</span>
+        ) <span class="token_kw">AS</span> months
+    ) <span class="token_kw">AS</span> months
+    <span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> (
+        
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> 
+            start_date <span class="token_kw">AS</span> leave_date,
+            requested_days
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> leave_leaverequest
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Subquery in SELECT statement</span></span> is_active = <span class="token_num">1</span> <span class="token_kw">AND</span> status = <span class="token_str">'Approved'</span> <span class="token_kw">AND</span> employee_id = p_employee_id
+              <span class="token_kw">AND</span> <span class="token_warn"><span class="token_func">EXTRACT(YEAR FROM </span></span>start_date) = p_year
+
+        <span class="token_kw">UNION</span> <span class="token_kw">ALL</span>
+
+        <span class="token_kw">SELECT</span> 
+            requested_date <span class="token_kw">AS</span> leave_date,
+            requested_days
+        <span class="token_kw">FROM</span> leave_compensatoryleaverequest
+        <span class="token_kw">WHERE</span> is_active = <span class="token_num">1</span> <span class="token_kw">AND</span> status = <span class="token_str">'Approved'</span> <span class="token_kw">AND</span> employee_id = p_employee_id
+              <span class="token_kw">AND</span> <span class="token_warn"><span class="token_func">EXTRACT(YEAR FROM </span></span>requested_date) = p_year
+    ) <span class="token_kw">AS</span> lr_leaves 
+    <span class="token_kw">ON</span> <span class="token_ok"><span class="token_func">EXTRACT(MONTH FROM </span></span>lr_leaves.leave_date) = <span class="token_ok"><span class="token_func">EXTRACT(MONTH FROM </span></span>months.dt)
+    <span class="token_kw">GROUP</span> <span class="token_kw">BY</span> <span class="token_ok"><span class="token_func">EXTRACT(MONTH FROM </span></span>months.dt), <span class="token_error"><span class="token_func">MONTHNAME</span></span>(months.dt)
+    <span class="token_kw">ORDER</span> <span class="token_kw">BY</span> <span class="token_ok"><span class="token_func">EXTRACT(MONTH FROM </span></span>months.dt);
+<span class="token_kw">END</span><span class="token_kw"><span class="token_ok">;</span></span><span class="token_ok">
+</span><span class="token_kw"><span class="token_ok">$$ LANGUAGE</span></span><span class="token_kw"><span class="token_ok"> plpgsql;</span></span></pre></td></tr>
+</tbody></table><a name="top_statements_by_type_table_Stored_Procedure_issues"></a><p>Stored Procedure - Issues</p><table class="snippet_tab"><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpem5jhwe6.sql:8</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(<span class="token_func">SUM</span>(lr_leaves.requested_days), <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>2</td><td>tmpem5jhwe6.sql:7</td><td><pre><span class="token_error"><span class="token_kw">MONTHNAME</span></span>(months.dt)</pre></td></tr>
+<tr><td>3</td><td>tmpem5jhwe6.sql:38</td><td><pre><span class="token_error"><span class="token_kw">MONTHNAME</span></span>(months.dt)</pre></td></tr>
+</table>
+
+
+<!------------------------------->
+
+<h2>All SQL Statements</h2>
+
+<p>Note that some statements can be nested within others (CREATE TABLE or INSERT inside CREATE PROCEDURE i.e. so issues, lines and other metrics cannot be summed): </p>
+<a name="statements_table_CREATE_PROCEDURE"></a><p>CREATE PROCEDURE - Create procedure</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpem5jhwe6.sql:1) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">CREATE</span></span></span><span class="tooltiptext"><b>CREATE</b> - Create procedure</span></span> <span class="token_ok">DEFINER</span><span class="token_ok">=</span><span class="token_ok">`HRMS`</span><span class="token_ok">@</span><span class="token_ok">`%`</span> <span class="token_kw">PROCEDURE</span> <span class="token_ok">`sp_get_monthly_leave_summary`</span>(
+    <span class="token_error">IN</span> p_employee_id <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>),
+    <span class="token_error">IN</span> p_year <span class="token_kw">INT</span>
+)
+<span class="token_kw">BEGIN</span>
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> 
+        <span class="token_error"><span class="token_func">MONTHNAME</span></span>(months.dt) <span class="token_kw">AS</span> month_name,
+        <span class="token_error"><span class="token_func">IFNULL</span></span>(<span class="token_func">SUM</span>(lr_leaves.requested_days), <span class="token_num">0</span>) <span class="token_kw">AS</span> totalLeaves
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> (
+        
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> <span class="token_udf">MAKEDATE</span>(p_year, <span class="token_num">1</span>) <span class="token_error">+</span> <span class="token_func">INTERVAL</span> seq <span class="token_kw">MONTH</span> <span class="token_kw">AS</span> dt
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> (
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> <span class="token_num">0</span> <span class="token_kw">AS</span> seq <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">1</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">2</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">3</span>
+            <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">4</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">5</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">6</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span>
+            <span class="token_kw">SELECT</span> <span class="token_num">7</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">8</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">9</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">10</span>
+            <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">11</span>
+        ) <span class="token_kw">AS</span> months
+    ) <span class="token_kw">AS</span> months
+    <span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> (
+        
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> 
+            start_date <span class="token_kw">AS</span> leave_date,
+            requested_days
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> leave_leaverequest
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Subquery in SELECT statement</span></span> is_active = <span class="token_num">1</span> <span class="token_kw">AND</span> status = <span class="token_str">'Approved'</span> <span class="token_kw">AND</span> employee_id = p_employee_id
+              <span class="token_kw">AND</span> <span class="token_warn"><span class="token_func">YEAR</span></span><span class="token_ok">(</span>start_date) = p_year
+
+        <span class="token_kw">UNION</span> <span class="token_kw">ALL</span>
+
+        <span class="token_kw">SELECT</span> 
+            requested_date <span class="token_kw">AS</span> leave_date,
+            requested_days
+        <span class="token_kw">FROM</span> leave_compensatoryleaverequest
+        <span class="token_kw">WHERE</span> is_active = <span class="token_num">1</span> <span class="token_kw">AND</span> status = <span class="token_str">'Approved'</span> <span class="token_kw">AND</span> employee_id = p_employee_id
+              <span class="token_kw">AND</span> <span class="token_warn"><span class="token_func">YEAR</span></span><span class="token_ok">(</span>requested_date) = p_year
+    ) <span class="token_kw">AS</span> lr_leaves 
+    <span class="token_kw">ON</span> <span class="token_ok"><span class="token_func">MONTH</span></span><span class="token_ok">(</span>lr_leaves.leave_date) = <span class="token_ok"><span class="token_func">MONTH</span></span><span class="token_ok">(</span>months.dt)
+    <span class="token_kw">GROUP</span> <span class="token_kw">BY</span> <span class="token_ok"><span class="token_func">MONTH</span></span><span class="token_ok">(</span>months.dt), <span class="token_error"><span class="token_func">MONTHNAME</span></span>(months.dt)
+    <span class="token_kw">ORDER</span> <span class="token_kw">BY</span> <span class="token_ok"><span class="token_func">MONTH</span></span><span class="token_ok">(</span>months.dt);
+<span class="token_kw">END</span></pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">CREATE OR REPLACE</span></span></span><span class="tooltiptext"><b>CREATE</b> - Create procedure</span></span>  <span class="token_kw">PROCEDURE</span> <span class="token_ok">sp_get_monthly_leave_summary</span>(
+    <span class="token_error">IN</span> p_employee_id <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>),
+    <span class="token_error">IN</span> p_year <span class="token_kw">INT</span><span class="token_kw"><span class="token_ok">, </span></span><span class="token_kw"><span class="token_ok">IN OUT </span></span><span class="token_kw"><span class="token_ok">cur</span></span><span class="token_kw"><span class="token_ok"> REFCURSOR</span></span>
+)
+<span class="token_kw"><span class="token_ok">AS $$
+</span></span><span class="token_kw">BEGIN</span>
+    <span class="token_kw"><span class="token_ok">OPEN cur FOR </span></span><span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> 
+        <span class="token_error"><span class="token_func">MONTHNAME</span></span>(months.dt) <span class="token_kw">AS</span> month_name,
+        <span class="token_error"><span class="token_func">IFNULL</span></span>(<span class="token_func">SUM</span>(lr_leaves.requested_days), <span class="token_num">0</span>) <span class="token_kw">AS</span> totalLeaves
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> (
+        
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> <span class="token_udf">MAKEDATE</span>(p_year, <span class="token_num">1</span>) <span class="token_error">+</span> <span class="token_func">INTERVAL</span> seq <span class="token_kw">MONTH</span> <span class="token_kw">AS</span> dt
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> (
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> <span class="token_num">0</span> <span class="token_kw">AS</span> seq <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">1</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">2</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">3</span>
+            <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">4</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">5</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">6</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span>
+            <span class="token_kw">SELECT</span> <span class="token_num">7</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">8</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">9</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">10</span>
+            <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">11</span>
+        ) <span class="token_kw">AS</span> months
+    ) <span class="token_kw">AS</span> months
+    <span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> (
+        
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> 
+            start_date <span class="token_kw">AS</span> leave_date,
+            requested_days
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> leave_leaverequest
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Subquery in SELECT statement</span></span> is_active = <span class="token_num">1</span> <span class="token_kw">AND</span> status = <span class="token_str">'Approved'</span> <span class="token_kw">AND</span> employee_id = p_employee_id
+              <span class="token_kw">AND</span> <span class="token_warn"><span class="token_func">EXTRACT(YEAR FROM </span></span>start_date) = p_year
+
+        <span class="token_kw">UNION</span> <span class="token_kw">ALL</span>
+
+        <span class="token_kw">SELECT</span> 
+            requested_date <span class="token_kw">AS</span> leave_date,
+            requested_days
+        <span class="token_kw">FROM</span> leave_compensatoryleaverequest
+        <span class="token_kw">WHERE</span> is_active = <span class="token_num">1</span> <span class="token_kw">AND</span> status = <span class="token_str">'Approved'</span> <span class="token_kw">AND</span> employee_id = p_employee_id
+              <span class="token_kw">AND</span> <span class="token_warn"><span class="token_func">EXTRACT(YEAR FROM </span></span>requested_date) = p_year
+    ) <span class="token_kw">AS</span> lr_leaves 
+    <span class="token_kw">ON</span> <span class="token_ok"><span class="token_func">EXTRACT(MONTH FROM </span></span>lr_leaves.leave_date) = <span class="token_ok"><span class="token_func">EXTRACT(MONTH FROM </span></span>months.dt)
+    <span class="token_kw">GROUP</span> <span class="token_kw">BY</span> <span class="token_ok"><span class="token_func">EXTRACT(MONTH FROM </span></span>months.dt), <span class="token_error"><span class="token_func">MONTHNAME</span></span>(months.dt)
+    <span class="token_kw">ORDER</span> <span class="token_kw">BY</span> <span class="token_ok"><span class="token_func">EXTRACT(MONTH FROM </span></span>months.dt);
+<span class="token_kw">END</span><span class="token_kw"><span class="token_ok">;</span></span><span class="token_ok">
+</span><span class="token_kw"><span class="token_ok">$$ LANGUAGE</span></span><span class="token_kw"><span class="token_ok"> plpgsql;</span></span></pre></td></tr>
+</tbody></table><a name="statements_table_CREATE_PROCEDURE_issues"></a><p>CREATE PROCEDURE - Create procedure - Issues</p><table class="snippet_tab"><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpem5jhwe6.sql:8</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(<span class="token_func">SUM</span>(lr_leaves.requested_days), <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>2</td><td>tmpem5jhwe6.sql:7</td><td><pre><span class="token_error"><span class="token_kw">MONTHNAME</span></span>(months.dt)</pre></td></tr>
+<tr><td>3</td><td>tmpem5jhwe6.sql:38</td><td><pre><span class="token_error"><span class="token_kw">MONTHNAME</span></span>(months.dt)</pre></td></tr>
+</table><a name="statements_table_SELECT"></a><p>SELECT - Execute query</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpem5jhwe6.sql:6) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> 
+        <span class="token_error"><span class="token_func">MONTHNAME</span></span>(months.dt) <span class="token_kw">AS</span> month_name,
+        <span class="token_error"><span class="token_func">IFNULL</span></span>(<span class="token_func">SUM</span>(lr_leaves.requested_days), <span class="token_num">0</span>) <span class="token_kw">AS</span> totalLeaves
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> (
+        
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> <span class="token_udf">MAKEDATE</span>(p_year, <span class="token_num">1</span>) <span class="token_error">+</span> <span class="token_func">INTERVAL</span> seq <span class="token_kw">MONTH</span> <span class="token_kw">AS</span> dt
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> (
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> <span class="token_num">0</span> <span class="token_kw">AS</span> seq <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">1</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">2</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">3</span>
+            <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">4</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">5</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">6</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span>
+            <span class="token_kw">SELECT</span> <span class="token_num">7</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">8</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">9</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">10</span>
+            <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">11</span>
+        ) <span class="token_kw">AS</span> months
+    ) <span class="token_kw">AS</span> months
+    <span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> (
+        
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> 
+            start_date <span class="token_kw">AS</span> leave_date,
+            requested_days
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> leave_leaverequest
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Subquery in SELECT statement</span></span> is_active = <span class="token_num">1</span> <span class="token_kw">AND</span> status = <span class="token_str">'Approved'</span> <span class="token_kw">AND</span> employee_id = p_employee_id
+              <span class="token_kw">AND</span> <span class="token_warn"><span class="token_func">YEAR</span></span><span class="token_ok">(</span>start_date) = p_year
+
+        <span class="token_kw">UNION</span> <span class="token_kw">ALL</span>
+
+        <span class="token_kw">SELECT</span> 
+            requested_date <span class="token_kw">AS</span> leave_date,
+            requested_days
+        <span class="token_kw">FROM</span> leave_compensatoryleaverequest
+        <span class="token_kw">WHERE</span> is_active = <span class="token_num">1</span> <span class="token_kw">AND</span> status = <span class="token_str">'Approved'</span> <span class="token_kw">AND</span> employee_id = p_employee_id
+              <span class="token_kw">AND</span> <span class="token_warn"><span class="token_func">YEAR</span></span><span class="token_ok">(</span>requested_date) = p_year
+    ) <span class="token_kw">AS</span> lr_leaves 
+    <span class="token_kw">ON</span> <span class="token_ok"><span class="token_func">MONTH</span></span><span class="token_ok">(</span>lr_leaves.leave_date) = <span class="token_ok"><span class="token_func">MONTH</span></span><span class="token_ok">(</span>months.dt)
+    <span class="token_kw">GROUP</span> <span class="token_kw">BY</span> <span class="token_ok"><span class="token_func">MONTH</span></span><span class="token_ok">(</span>months.dt), <span class="token_error"><span class="token_func">MONTHNAME</span></span>(months.dt)
+    <span class="token_kw">ORDER</span> <span class="token_kw">BY</span> <span class="token_ok"><span class="token_func">MONTH</span></span><span class="token_ok">(</span>months.dt)</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> 
+        <span class="token_error"><span class="token_func">MONTHNAME</span></span>(months.dt) <span class="token_kw">AS</span> month_name,
+        <span class="token_error"><span class="token_func">IFNULL</span></span>(<span class="token_func">SUM</span>(lr_leaves.requested_days), <span class="token_num">0</span>) <span class="token_kw">AS</span> totalLeaves
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> (
+        
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> <span class="token_udf">MAKEDATE</span>(p_year, <span class="token_num">1</span>) <span class="token_error">+</span> <span class="token_func">INTERVAL</span> seq <span class="token_kw">MONTH</span> <span class="token_kw">AS</span> dt
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> (
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> <span class="token_num">0</span> <span class="token_kw">AS</span> seq <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">1</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">2</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">3</span>
+            <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">4</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">5</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">6</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span>
+            <span class="token_kw">SELECT</span> <span class="token_num">7</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">8</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">9</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">10</span>
+            <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">11</span>
+        ) <span class="token_kw">AS</span> months
+    ) <span class="token_kw">AS</span> months
+    <span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> (
+        
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> 
+            start_date <span class="token_kw">AS</span> leave_date,
+            requested_days
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> leave_leaverequest
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Subquery in SELECT statement</span></span> is_active = <span class="token_num">1</span> <span class="token_kw">AND</span> status = <span class="token_str">'Approved'</span> <span class="token_kw">AND</span> employee_id = p_employee_id
+              <span class="token_kw">AND</span> <span class="token_warn"><span class="token_func">EXTRACT(YEAR FROM </span></span>start_date) = p_year
+
+        <span class="token_kw">UNION</span> <span class="token_kw">ALL</span>
+
+        <span class="token_kw">SELECT</span> 
+            requested_date <span class="token_kw">AS</span> leave_date,
+            requested_days
+        <span class="token_kw">FROM</span> leave_compensatoryleaverequest
+        <span class="token_kw">WHERE</span> is_active = <span class="token_num">1</span> <span class="token_kw">AND</span> status = <span class="token_str">'Approved'</span> <span class="token_kw">AND</span> employee_id = p_employee_id
+              <span class="token_kw">AND</span> <span class="token_warn"><span class="token_func">EXTRACT(YEAR FROM </span></span>requested_date) = p_year
+    ) <span class="token_kw">AS</span> lr_leaves 
+    <span class="token_kw">ON</span> <span class="token_ok"><span class="token_func">EXTRACT(MONTH FROM </span></span>lr_leaves.leave_date) = <span class="token_ok"><span class="token_func">EXTRACT(MONTH FROM </span></span>months.dt)
+    <span class="token_kw">GROUP</span> <span class="token_kw">BY</span> <span class="token_ok"><span class="token_func">EXTRACT(MONTH FROM </span></span>months.dt), <span class="token_error"><span class="token_func">MONTHNAME</span></span>(months.dt)
+    <span class="token_kw">ORDER</span> <span class="token_kw">BY</span> <span class="token_ok"><span class="token_func">EXTRACT(MONTH FROM </span></span>months.dt)</pre></td></tr>
+</tbody></table><a name="statements_table_SELECT_issues"></a><p>SELECT - Execute query - Issues</p><table class="snippet_tab"><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpem5jhwe6.sql:8</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(<span class="token_func">SUM</span>(lr_leaves.requested_days), <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>2</td><td>tmpem5jhwe6.sql:7</td><td><pre><span class="token_error"><span class="token_kw">MONTHNAME</span></span>(months.dt)</pre></td></tr>
+<tr><td>3</td><td>tmpem5jhwe6.sql:38</td><td><pre><span class="token_error"><span class="token_kw">MONTHNAME</span></span>(months.dt)</pre></td></tr>
+</table>
+  
+  
+  
+  
+  <p>SELECT statements details:</p><a name="select_stmt_table_SELECT"></a><p>SELECT - Subquery in SELECT statement</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpem5jhwe6.sql:13) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> <span class="token_num">0</span> <span class="token_kw">AS</span> seq <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">1</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">2</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">3</span>
+            <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">4</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">5</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">6</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span>
+            <span class="token_kw">SELECT</span> <span class="token_num">7</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">8</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">9</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">10</span>
+            <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">11</span></pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> <span class="token_num">0</span> <span class="token_kw">AS</span> seq <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">1</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">2</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">3</span>
+            <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">4</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">5</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">6</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span>
+            <span class="token_kw">SELECT</span> <span class="token_num">7</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">8</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">9</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">10</span>
+            <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">11</span></pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpem5jhwe6.sql:11) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> <span class="token_udf">MAKEDATE</span>(p_year, <span class="token_num">1</span>) <span class="token_error">+</span> <span class="token_func">INTERVAL</span> seq <span class="token_kw">MONTH</span> <span class="token_kw">AS</span> dt
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> (
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> <span class="token_num">0</span> <span class="token_kw">AS</span> seq <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">1</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">2</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">3</span>
+            <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">4</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">5</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">6</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span>
+            <span class="token_kw">SELECT</span> <span class="token_num">7</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">8</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">9</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">10</span>
+            <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">11</span>
+        ) <span class="token_kw">AS</span> months</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> <span class="token_udf">MAKEDATE</span>(p_year, <span class="token_num">1</span>) <span class="token_error">+</span> <span class="token_func">INTERVAL</span> seq <span class="token_kw">MONTH</span> <span class="token_kw">AS</span> dt
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> (
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> <span class="token_num">0</span> <span class="token_kw">AS</span> seq <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">1</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">2</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">3</span>
+            <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">4</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">5</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">6</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span>
+            <span class="token_kw">SELECT</span> <span class="token_num">7</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">8</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">9</span> <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">10</span>
+            <span class="token_kw">UNION</span> <span class="token_kw">ALL</span> <span class="token_kw">SELECT</span> <span class="token_num">11</span>
+        ) <span class="token_kw">AS</span> months</pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpem5jhwe6.sql:21) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> 
+            start_date <span class="token_kw">AS</span> leave_date,
+            requested_days
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> leave_leaverequest
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Subquery in SELECT statement</span></span> is_active = <span class="token_num">1</span> <span class="token_kw">AND</span> status = <span class="token_str">'Approved'</span> <span class="token_kw">AND</span> employee_id = p_employee_id
+              <span class="token_kw">AND</span> <span class="token_warn"><span class="token_func">YEAR</span></span><span class="token_ok">(</span>start_date) = p_year
+
+        <span class="token_kw">UNION</span> <span class="token_kw">ALL</span>
+
+        <span class="token_kw">SELECT</span> 
+            requested_date <span class="token_kw">AS</span> leave_date,
+            requested_days
+        <span class="token_kw">FROM</span> leave_compensatoryleaverequest
+        <span class="token_kw">WHERE</span> is_active = <span class="token_num">1</span> <span class="token_kw">AND</span> status = <span class="token_str">'Approved'</span> <span class="token_kw">AND</span> employee_id = p_employee_id
+              <span class="token_kw">AND</span> <span class="token_warn"><span class="token_func">YEAR</span></span><span class="token_ok">(</span>requested_date) = p_year</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> 
+            start_date <span class="token_kw">AS</span> leave_date,
+            requested_days
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> leave_leaverequest
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Subquery in SELECT statement</span></span> is_active = <span class="token_num">1</span> <span class="token_kw">AND</span> status = <span class="token_str">'Approved'</span> <span class="token_kw">AND</span> employee_id = p_employee_id
+              <span class="token_kw">AND</span> <span class="token_warn"><span class="token_func">EXTRACT(YEAR FROM </span></span>start_date) = p_year
+
+        <span class="token_kw">UNION</span> <span class="token_kw">ALL</span>
+
+        <span class="token_kw">SELECT</span> 
+            requested_date <span class="token_kw">AS</span> leave_date,
+            requested_days
+        <span class="token_kw">FROM</span> leave_compensatoryleaverequest
+        <span class="token_kw">WHERE</span> is_active = <span class="token_num">1</span> <span class="token_kw">AND</span> status = <span class="token_str">'Approved'</span> <span class="token_kw">AND</span> employee_id = p_employee_id
+              <span class="token_kw">AND</span> <span class="token_warn"><span class="token_func">EXTRACT(YEAR FROM </span></span>requested_date) = p_year</pre></td></tr>
+</tbody></table>
+  
+  
+  
+
+
+<!------------------------------->
+
+<h2>Data Types</h2>
+
+<p>All built-in data types:</p><a name="datatypes_table_INT"></a><p>INT - Integer number</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpem5jhwe6.sql:3) */</span>
+<span class="token_kw">INT</span></pre></td><td valign="top"><pre> 
+<span class="token_kw">INT</span></pre></td></tr>
+</tbody></table><a name="datatypes_table_VARCHAR"></a><p>VARCHAR - Variable-length string</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpem5jhwe6.sql:2) */</span>
+<span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)</pre></td><td valign="top"><pre> 
+<span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)</pre></td></tr>
+</tbody></table>
+  <p>Built-in data type details:</p><a name="datatype_dtl_table_VARCHAR(<=255)"></a><p>VARCHAR(<=255)</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpem5jhwe6.sql:2</td><td><pre><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)</pre></td></tr>
+</table>
+  
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<h2>Functions</h2>
+
+<p>All built-in functions:</p><a name="builtin_func_table_IFNULL"></a><p>IFNULL - Replace NULL value</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpem5jhwe6.sql:8) */</span>
+<span class="token_error"><span class="token_kw">IFNULL</span></span>(<span class="token_func">SUM</span>(lr_leaves.requested_days), <span class="token_num">0</span>)</pre></td><td valign="top"><pre> 
+<span class="token_error"><span class="token_kw">IFNULL</span></span>(<span class="token_func">SUM</span>(lr_leaves.requested_days), <span class="token_num">0</span>)</pre></td></tr>
+</tbody></table><a name="builtin_func_table_INTERVAL"></a><p>INTERVAL - Time interval</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpem5jhwe6.sql:11) */</span>
+<span class="token_kw">INTERVAL</span> seq <span class="token_kw">MONTH</span></pre></td><td valign="top"><pre> 
+<span class="token_kw">INTERVAL</span> seq <span class="token_kw">MONTH</span></pre></td></tr>
+</tbody></table><a name="builtin_func_table_MONTH"></a><p>MONTH - Extract month from datetime</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpem5jhwe6.sql:37) */</span>
+<span class="token_ok"><span class="token_kw">MONTH</span></span><span class="token_ok">(</span>lr_leaves.leave_date)</pre></td><td valign="top"><pre> 
+<span class="token_ok"><span class="token_kw">EXTRACT(MONTH FROM </span></span>lr_leaves.leave_date)</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpem5jhwe6.sql:37) */</span>
+<span class="token_ok"><span class="token_kw">MONTH</span></span><span class="token_ok">(</span>months.dt)</pre></td><td valign="top"><pre> 
+<span class="token_ok"><span class="token_kw">EXTRACT(MONTH FROM </span></span>months.dt)</pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpem5jhwe6.sql:38) */</span>
+<span class="token_ok"><span class="token_kw">MONTH</span></span><span class="token_ok">(</span>months.dt)</pre></td><td valign="top"><pre> 
+<span class="token_ok"><span class="token_kw">EXTRACT(MONTH FROM </span></span>months.dt)</pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpem5jhwe6.sql:39) */</span>
+<span class="token_ok"><span class="token_kw">MONTH</span></span><span class="token_ok">(</span>months.dt)</pre></td><td valign="top"><pre> 
+<span class="token_ok"><span class="token_kw">EXTRACT(MONTH FROM </span></span>months.dt)</pre></td></tr>
+</tbody></table><a name="builtin_func_table_MONTHNAME"></a><p>MONTHNAME</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpem5jhwe6.sql:7) */</span>
+<span class="token_error"><span class="token_kw">MONTHNAME</span></span>(months.dt)</pre></td><td valign="top"><pre> 
+<span class="token_error"><span class="token_kw">MONTHNAME</span></span>(months.dt)</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpem5jhwe6.sql:38) */</span>
+<span class="token_error"><span class="token_kw">MONTHNAME</span></span>(months.dt)</pre></td><td valign="top"><pre> 
+<span class="token_error"><span class="token_kw">MONTHNAME</span></span>(months.dt)</pre></td></tr>
+</tbody></table><a name="builtin_func_table_SUM"></a><p>SUM - Calculate the sum value</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpem5jhwe6.sql:8) */</span>
+<span class="token_kw">SUM</span>(lr_leaves.requested_days)</pre></td><td valign="top"><pre> 
+<span class="token_kw">SUM</span>(lr_leaves.requested_days)</pre></td></tr>
+</tbody></table><a name="builtin_func_table_YEAR"></a><p>YEAR - Extract year from datetime</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpem5jhwe6.sql:26) */</span>
+<span class="token_warn"><span class="token_kw">YEAR</span></span><span class="token_ok">(</span>start_date)</pre></td><td valign="top"><pre> 
+<span class="token_warn"><span class="token_kw">EXTRACT(YEAR FROM </span></span>start_date)</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpem5jhwe6.sql:35) */</span>
+<span class="token_warn"><span class="token_kw">YEAR</span></span><span class="token_ok">(</span>requested_date)</pre></td><td valign="top"><pre> 
+<span class="token_warn"><span class="token_kw">EXTRACT(YEAR FROM </span></span>requested_date)</pre></td></tr>
+</tbody></table>
+  
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<a name="conversion_issues"></a>
+<h2>Conversion Issues</h2>
+
+<p>Conversion issues that require review:</p><a name="conversion_issues_IFNULL"></a><p>IFNULL - Replace NULL value</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpem5jhwe6.sql:8</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(<span class="token_func">SUM</span>(lr_leaves.requested_days), <span class="token_num">0</span>)</pre></td></tr>
+</table><a name="conversion_issues_MONTHNAME"></a><p>MONTHNAME</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpem5jhwe6.sql:7</td><td><pre><span class="token_error"><span class="token_kw">MONTHNAME</span></span>(months.dt)</pre></td></tr>
+<tr><td>2</td><td>tmpem5jhwe6.sql:38</td><td><pre><span class="token_error"><span class="token_kw">MONTHNAME</span></span>(months.dt)</pre></td></tr>
+</table>
+
+
+<!------------------------------->
+
+<a name="conversion_warnings"></a>
+<h2>Conversion Warnings</h2>
+
+<p>Conversion warnings that require review (conversion can be ok but some functionality can be restricted):</p><a name="conversion_warnings_YEAR_-_Function"></a><p>YEAR - Function - Extract year from datetime</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpem5jhwe6.sql:26) */</span>
+<span class="token_warn"><span class="token_kw">YEAR</span></span><span class="token_ok">(</span>start_date)</pre></td><td valign="top"><pre> 
+<span class="token_warn"><span class="token_kw">EXTRACT(YEAR FROM </span></span>start_date)</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpem5jhwe6.sql:35) */</span>
+<span class="token_warn"><span class="token_kw">YEAR</span></span><span class="token_ok">(</span>requested_date)</pre></td><td valign="top"><pre> 
+<span class="token_warn"><span class="token_kw">EXTRACT(YEAR FROM </span></span>requested_date)</pre></td></tr>
+</tbody></table>
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+

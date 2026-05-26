@@ -1,0 +1,526 @@
+<style type="text/css">
+body { font-family: verdana; }
+h1 { font-family: trebuchet ms, verdana; font-size: 20px; color: #000000; border-bottom:1px solid grey; }
+h2 { font-family: trebuchet ms, verdana; font-size: 18px; color: #000000; border-bottom:1px solid grey; }
+p { font-size: 13px; }
+table { font-size: 13px; border: 1px solid; border-collapse:collapse; }
+.report_tab tr:hover td { background-color: #A4BBFE; }
+.snippet_tab { width:100%; table-layout:fixed; overflow-wrap:break-word; word-wrap: break-word; word-break: break-word; }
+.snippet_num_col { width:auto; min-width: 10px;}
+.snippet_col { width:48%; }
+th { background: #FFFFFF; padding: 0px 10px 0px 10px; border: 1px solid grey; }
+td { padding: 0px 10px 0px 10px; border: 1px solid grey; }
+.td_warn { background:yellow; }
+.td_error { background:lightpink; }
+a:link { text-decoration: none; color: #0000A0;}
+a:visited { text-decoration: none; color: #0000A0;}
+a:active { text-decoration: none; color: #0000A0;}
+a:hover { text-decoration: none; color: #800517;}
+pre { white-space: pre-wrap; } 
+.token_kw { color:blue }
+.token_str { color:green }
+.token_num { color:brown }
+.token_dtype { color:maroon  }
+.token_symb { color:darkblue }
+.token_comment { color:grey }
+.token_func { color:blue }
+.token_udf { color:#8B0000 }
+.token_ok { background-color:#E0FFD2 }
+.token_error { background-color:#FFCCCB }
+.token_warn { background-color:#FFF380 }
+
+.dotted-underline {
+  display: inline-block; /* Required for width control */
+  position: relative;
+  padding-bottom: 1px; /* Space for the underline */
+}
+
+.dotted-underline::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 25%; /* Underline covers 25% of text width */
+  border-bottom: 1px dotted #333; /* Adjust color/style */
+}
+
+.tooltip { position: relative; display: inline-block; cursor: pointer; }
+.tooltip .tooltiptext {
+  visibility: hidden;
+  background-color: #fff;
+  color: #555;
+  font-family: verdana;
+  font-size: 11px; 
+  border-style: ridge;
+  border-radius: 6px;
+  padding: 5px 5px;
+  position: absolute;
+  z-index: 1;
+  left: 100%;           /* tooltip is placed on the right without any padding */
+  white-space: normal;
+  top: 50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+  width: max-content;
+  margin-left: -10px;  /* tooltip sligthly overlaps on the right so we can easily go to link */
+  user-select: none;
+}
+.tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
+
+</style>
+
+<!------------------------------->
+
+<h2>Top-Level Statements by Type</h2>
+
+<p>Standalone top-level SQL statements by type excluding nested statements that appear inside other statements 
+(CREATE TABLE or INSERT inside CREATE PROCEDURE i.e.):</p>
+<a name="top_statements_by_type_table_Stored_Procedure"></a><p>Stored Procedure</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpk4me14lw.sql:1) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">CREATE</span></span></span><span class="tooltiptext"><b>CREATE</b> - Create procedure</span></span> <span class="token_ok">DEFINER</span><span class="token_ok">=</span><span class="token_ok">`JMTK`</span><span class="token_ok">@</span><span class="token_ok">`%`</span> <span class="token_kw">PROCEDURE</span> <span class="token_ok">`GetGenerateRequestReport`</span>(
+	P_CongiTime <span class="token_kw">INT</span>
+)
+<span class="token_kw">BEGIN</span>
+	<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+    <span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+    <span class="token_error"><span class="token_kw">END</span></span>;
+    
+	<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>, <span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@p2 = <span class="token_error">Message_TEXT</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName, Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'GetGenerateRequestReport'</span>, @p2);
+	<span class="token_error"><span class="token_kw">END</span></span>;
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> A.ReportID, A.ExportType, A.ReportType, A.FromTime, A.ToTime, A.UserID, B.UserName, C.AdminID, C.AdminName, 
+    C.Password, A.FromTimeEpoch, A.ToTimeEpoch, A.CreatedOn <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> 
+	(
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> UGR_ID <span class="token_kw">AS</span> ReportID, UserID, AdminID, ExportType, ReportType,
+		<span class="token_ok"><span class="token_udf">CAST</span></span>(UNIX_TIMESTAMP<span class="token_error">(</span>DATE_ADD<span class="token_error">(</span>DATE_ADD<span class="token_error">(</span>CreatedOn, <span class="token_udf">INTERVAL</span> (<span class="token_num">-330</span>) MINUTE), <span class="token_udf">INTERVAL</span> (<span class="token_error">-</span>P_CongiTime) MINUTE)<span class="token_error">)</span> <span class="token_error">*</span> <span class="token_num">1000</span>  <span class="token_error">as</span> UNSIGNED INTEGER<span class="token_error">)</span> AS FromTime<span class="token_error">,</span> 
+		<span class="token_ok"><span class="token_udf">CAST</span></span>(UNIX_TIMESTAMP<span class="token_error">(</span>DATE_ADD<span class="token_error">(</span>DATE_ADD<span class="token_error">(</span>CreatedOn, <span class="token_udf">INTERVAL</span> (<span class="token_num">-330</span>) MINUTE)<span class="token_error">,</span> <span class="token_udf">INTERVAL</span> (P_CongiTime) <span class="token_error">MINUTE</span><span class="token_error">)</span><span class="token_error">)</span> <span class="token_error">*</span> <span class="token_num">1000</span> as UNSIGNED INTEGER<span class="token_error">)</span> AS ToTime<span class="token_error">,</span>
+		<span class="token_error">FromTimeEpoch</span><span class="token_error">,</span> ToTimeEpoch<span class="token_error">,</span> CreatedOn FROM UserGeneratedReports
+		<span class="token_error">WHERE</span> ReportStatus <span class="token_error">=</span><span class="token_num">1</span> 
+	<span class="token_error">)</span><span class="token_error">A</span>
+	<span class="token_error">LEFT</span> JOIN <span class="token_ok">LATERAL</span>
+	<span class="token_error">(</span>
+		SELECT <span class="token_error">UserName</span> FROM UserDetail WHERE UserId <span class="token_error">=</span> A.UserID 
+	<span class="token_error">)</span><span class="token_error">B</span> ON <span class="token_error"><span class="token_num">1</span></span> <span class="token_error">=</span> <span class="token_num">1</span>
+	<span class="token_error">LEFT</span> JOIN <span class="token_ok">LATERAL</span>
+	<span class="token_error">(</span>
+		SELECT <span class="token_error">UserID</span> AS AdminID<span class="token_error">,</span> UserName AS AdminName<span class="token_error">,</span> ApiPassword AS "Password" FROM UserDetail WHERE UserName <span class="token_error">=</span> A.AdminID 
+	<span class="token_error">)</span><span class="token_error">C</span> ON <span class="token_error"><span class="token_num">1</span></span> <span class="token_error">=</span> <span class="token_num">1</span>
+    <span class="token_error">ORDER</span> BY ReportID;
+
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> A.ReportID, B.PDID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> 
+	(
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> UGR_ID <span class="token_kw">AS</span> ReportID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> UserGeneratedReports	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Subquery in SELECT statement</span></span> ReportStatus = <span class="token_num">1</span>
+	)A
+	<span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> <span class="token_ok">LATERAL</span>
+	<span class="token_error">(</span>
+		SELECT PDID <span class="token_error">FROM</span> GenerateServiceRequestPdids WHERE UGR_ID <span class="token_error">=</span> A.ReportID
+	<span class="token_error">)</span><span class="token_error">B</span> ON <span class="token_error"><span class="token_num">1</span></span> <span class="token_error">=</span> <span class="token_num">1</span>
+    <span class="token_error">ORDER</span> BY B.PDID;
+
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> A.ReportID, B.AlertType <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> 
+	(
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> UGR_ID <span class="token_kw">AS</span> ReportID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> UserGeneratedReports
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Subquery in SELECT statement</span></span> ReportStatus =<span class="token_num">1</span>
+	)A
+	<span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> <span class="token_ok">LATERAL</span>
+	<span class="token_error">(</span>
+		SELECT SLNO, AlertType FROM <span class="token_error">UserGenerateAlertType</span> WHERE UGR_ID <span class="token_error">=</span> A.ReportID
+	<span class="token_error">)</span><span class="token_error">B</span> ON <span class="token_error"><span class="token_num">1</span></span> <span class="token_error">=</span> <span class="token_num">1</span>
+    <span class="token_error">ORDER</span> BY B.SLNO;
+<span class="token_kw">END</span></pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">CREATE OR REPLACE</span></span></span><span class="tooltiptext"><b>CREATE</b> - Create procedure</span></span>  <span class="token_kw">PROCEDURE</span> <span class="token_ok">GetGenerateRequestReport</span>(
+	P_CongiTime <span class="token_kw">INT</span><span class="token_kw"><span class="token_ok">, </span></span><span class="token_kw"><span class="token_ok">IN OUT </span></span><span class="token_kw"><span class="token_ok">cur</span></span><span class="token_kw"><span class="token_ok"> REFCURSOR</span></span><span class="token_kw"><span class="token_ok">, </span></span><span class="token_kw"><span class="token_ok">IN OUT </span></span><span class="token_kw"><span class="token_ok">cur2</span></span><span class="token_kw"><span class="token_ok"> REFCURSOR</span></span><span class="token_kw"><span class="token_ok">, </span></span><span class="token_kw"><span class="token_ok">IN OUT </span></span><span class="token_kw"><span class="token_ok">cur3</span></span><span class="token_kw"><span class="token_ok"> REFCURSOR</span></span>
+)
+<span class="token_kw"><span class="token_ok">AS $$
+</span></span><span class="token_kw"><span class="token_ok">DECLARE
+v_handler_invoked TEXT;
+</span></span><span class="token_kw">BEGIN</span>
+	<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+    <span class="token_error"><span class="token_kw">BEGIN</span></span>
+	</span><span class="token_ok">v_handler_invoked</span> <span class="token_ok">:</span>= <span class="token_num">1</span>;
+    <span class="token_error"><span class="token_kw">END</span></span>;
+    
+	<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>, <span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@p2 = <span class="token_error">Message_TEXT</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName, Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'GetGenerateRequestReport'</span>, @p2);
+	<span class="token_error"><span class="token_kw">END</span></span>;
+	<span class="token_kw"><span class="token_ok">OPEN cur FOR </span></span><span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> A.ReportID, A.ExportType, A.ReportType, A.FromTime, A.ToTime, A.UserID, B.UserName, C.AdminID, C.AdminName, 
+    C.Password, A.FromTimeEpoch, A.ToTimeEpoch, A.CreatedOn <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> 
+	(
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> UGR_ID <span class="token_kw">AS</span> ReportID, UserID, AdminID, ExportType, ReportType,
+		<span class="token_ok"><span class="token_udf">"CAST"</span></span>(UNIX_TIMESTAMP<span class="token_error">(</span>DATE_ADD<span class="token_error">(</span>DATE_ADD<span class="token_error">(</span>CreatedOn, <span class="token_udf">INTERVAL</span> (<span class="token_num">-330</span>) MINUTE), <span class="token_udf">INTERVAL</span> (<span class="token_error">-</span>P_CongiTime) MINUTE)<span class="token_ok"> s</span><span class="token_error">)</span> <span class="token_error">*</span> <span class="token_num">1000</span>  <span class="token_error">as</span> UNSIGNED INTEGER<span class="token_error">)</span> AS FromTime<span class="token_error">,</span> 
+		<span class="token_ok"><span class="token_udf">"CAST"</span></span>(UNIX_TIMESTAMP<span class="token_error">(</span>DATE_ADD<span class="token_error">(</span>DATE_ADD<span class="token_error">(</span>CreatedOn, <span class="token_udf">INTERVAL</span> (<span class="token_num">-330</span>) MINUTE)<span class="token_error">,</span> <span class="token_udf">INTERVAL</span> (P_CongiTime) <span class="token_error">MINUTE</span><span class="token_error">)</span><span class="token_error">)</span> <span class="token_error">*</span> <span class="token_num">1000</span> as UNSIGNED INTEGER<span class="token_error">)</span> AS ToTime<span class="token_error">,</span>
+		<span class="token_error">FromTimeEpoch</span><span class="token_error">,</span> ToTimeEpoch<span class="token_error">,</span> CreatedOn FROM UserGeneratedReports
+		<span class="token_error">WHERE</span> ReportStatus <span class="token_error">=</span><span class="token_num">1</span> 
+	<span class="token_error">)</span><span class="token_error">A</span>
+	<span class="token_error">LEFT</span> JOIN <span class="token_ok">"LATERAL"</span>
+	<span class="token_error">(</span>
+		SELECT <span class="token_error">UserName</span> FROM UserDetail WHERE UserId <span class="token_error">=</span> A.UserID 
+	<span class="token_error">)</span><span class="token_error">B</span> ON <span class="token_error"><span class="token_num">1</span></span> <span class="token_error">=</span> <span class="token_num">1</span>
+	<span class="token_error">LEFT</span> JOIN <span class="token_ok">"LATERAL"</span>
+	<span class="token_error">(</span>
+		SELECT <span class="token_error">UserID</span> AS AdminID<span class="token_error">,</span> UserName AS AdminName<span class="token_error">,</span> ApiPassword AS "Password" FROM UserDetail WHERE UserName <span class="token_error">=</span> A.AdminID 
+	<span class="token_error">)</span><span class="token_error">C</span> ON <span class="token_error"><span class="token_num">1</span></span> <span class="token_error">=</span> <span class="token_num">1</span>
+    <span class="token_error">ORDER</span> BY ReportID;
+
+	<span class="token_kw"><span class="token_ok">OPEN cur2 FOR </span></span><span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> A.ReportID, B.PDID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> 
+	(
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> UGR_ID <span class="token_kw">AS</span> ReportID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> UserGeneratedReports	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Subquery in SELECT statement</span></span> ReportStatus = <span class="token_num">1</span>
+	)A
+	<span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> <span class="token_ok">"LATERAL"</span>
+	<span class="token_error">(</span>
+		SELECT PDID <span class="token_error">FROM</span> GenerateServiceRequestPdids WHERE UGR_ID <span class="token_error">=</span> A.ReportID
+	<span class="token_error">)</span><span class="token_error">B</span> ON <span class="token_error"><span class="token_num">1</span></span> <span class="token_error">=</span> <span class="token_num">1</span>
+    <span class="token_error">ORDER</span> BY B.PDID;
+
+	<span class="token_kw"><span class="token_ok">OPEN cur3 FOR </span></span><span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> A.ReportID, B.AlertType <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> 
+	(
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> UGR_ID <span class="token_kw">AS</span> ReportID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> UserGeneratedReports
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Subquery in SELECT statement</span></span> ReportStatus =<span class="token_num">1</span>
+	)A
+	<span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> <span class="token_ok">"LATERAL"</span>
+	<span class="token_error">(</span>
+		SELECT SLNO, AlertType FROM <span class="token_error">UserGenerateAlertType</span> WHERE UGR_ID <span class="token_error">=</span> A.ReportID
+	<span class="token_error">)</span><span class="token_error">B</span> ON <span class="token_error"><span class="token_num">1</span></span> <span class="token_error">=</span> <span class="token_num">1</span>
+    <span class="token_error">ORDER</span> BY B.SLNO;
+<span class="token_kw">END</span><span class="token_kw"><span class="token_ok">;</span></span><span class="token_ok">
+</span><span class="token_kw"><span class="token_ok">$$ LANGUAGE</span></span><span class="token_kw"><span class="token_ok"> plpgsql;</span></span></pre></td></tr>
+</tbody></table><a name="top_statements_by_type_table_Stored_Procedure_issues"></a><p>Stored Procedure - Issues</p><table class="snippet_tab"><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpk4me14lw.sql:5</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+    <span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+    <span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td>2</td><td>tmpk4me14lw.sql:10</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>, <span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@p2 = <span class="token_error">Message_TEXT</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName, Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'GetGenerateRequestReport'</span>, @p2);
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+</table>
+
+
+<!------------------------------->
+
+<h2>All SQL Statements</h2>
+
+<p>Note that some statements can be nested within others (CREATE TABLE or INSERT inside CREATE PROCEDURE i.e. so issues, lines and other metrics cannot be summed): </p>
+<a name="statements_table_CREATE_PROCEDURE"></a><p>CREATE PROCEDURE - Create procedure</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpk4me14lw.sql:1) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">CREATE</span></span></span><span class="tooltiptext"><b>CREATE</b> - Create procedure</span></span> <span class="token_ok">DEFINER</span><span class="token_ok">=</span><span class="token_ok">`JMTK`</span><span class="token_ok">@</span><span class="token_ok">`%`</span> <span class="token_kw">PROCEDURE</span> <span class="token_ok">`GetGenerateRequestReport`</span>(
+	P_CongiTime <span class="token_kw">INT</span>
+)
+<span class="token_kw">BEGIN</span>
+	<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+    <span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+    <span class="token_error"><span class="token_kw">END</span></span>;
+    
+	<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>, <span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@p2 = <span class="token_error">Message_TEXT</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName, Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'GetGenerateRequestReport'</span>, @p2);
+	<span class="token_error"><span class="token_kw">END</span></span>;
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> A.ReportID, A.ExportType, A.ReportType, A.FromTime, A.ToTime, A.UserID, B.UserName, C.AdminID, C.AdminName, 
+    C.Password, A.FromTimeEpoch, A.ToTimeEpoch, A.CreatedOn <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> 
+	(
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> UGR_ID <span class="token_kw">AS</span> ReportID, UserID, AdminID, ExportType, ReportType,
+		<span class="token_ok"><span class="token_udf">CAST</span></span>(UNIX_TIMESTAMP<span class="token_error">(</span>DATE_ADD<span class="token_error">(</span>DATE_ADD<span class="token_error">(</span>CreatedOn, <span class="token_udf">INTERVAL</span> (<span class="token_num">-330</span>) MINUTE), <span class="token_udf">INTERVAL</span> (<span class="token_error">-</span>P_CongiTime) MINUTE)<span class="token_error">)</span> <span class="token_error">*</span> <span class="token_num">1000</span>  <span class="token_error">as</span> UNSIGNED INTEGER<span class="token_error">)</span> AS FromTime<span class="token_error">,</span> 
+		<span class="token_ok"><span class="token_udf">CAST</span></span>(UNIX_TIMESTAMP<span class="token_error">(</span>DATE_ADD<span class="token_error">(</span>DATE_ADD<span class="token_error">(</span>CreatedOn, <span class="token_udf">INTERVAL</span> (<span class="token_num">-330</span>) MINUTE)<span class="token_error">,</span> <span class="token_udf">INTERVAL</span> (P_CongiTime) <span class="token_error">MINUTE</span><span class="token_error">)</span><span class="token_error">)</span> <span class="token_error">*</span> <span class="token_num">1000</span> as UNSIGNED INTEGER<span class="token_error">)</span> AS ToTime<span class="token_error">,</span>
+		<span class="token_error">FromTimeEpoch</span><span class="token_error">,</span> ToTimeEpoch<span class="token_error">,</span> CreatedOn FROM UserGeneratedReports
+		<span class="token_error">WHERE</span> ReportStatus <span class="token_error">=</span><span class="token_num">1</span> 
+	<span class="token_error">)</span><span class="token_error">A</span>
+	<span class="token_error">LEFT</span> JOIN <span class="token_ok">LATERAL</span>
+	<span class="token_error">(</span>
+		SELECT <span class="token_error">UserName</span> FROM UserDetail WHERE UserId <span class="token_error">=</span> A.UserID 
+	<span class="token_error">)</span><span class="token_error">B</span> ON <span class="token_error"><span class="token_num">1</span></span> <span class="token_error">=</span> <span class="token_num">1</span>
+	<span class="token_error">LEFT</span> JOIN <span class="token_ok">LATERAL</span>
+	<span class="token_error">(</span>
+		SELECT <span class="token_error">UserID</span> AS AdminID<span class="token_error">,</span> UserName AS AdminName<span class="token_error">,</span> ApiPassword AS "Password" FROM UserDetail WHERE UserName <span class="token_error">=</span> A.AdminID 
+	<span class="token_error">)</span><span class="token_error">C</span> ON <span class="token_error"><span class="token_num">1</span></span> <span class="token_error">=</span> <span class="token_num">1</span>
+    <span class="token_error">ORDER</span> BY ReportID;
+
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> A.ReportID, B.PDID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> 
+	(
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> UGR_ID <span class="token_kw">AS</span> ReportID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> UserGeneratedReports	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Subquery in SELECT statement</span></span> ReportStatus = <span class="token_num">1</span>
+	)A
+	<span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> <span class="token_ok">LATERAL</span>
+	<span class="token_error">(</span>
+		SELECT PDID <span class="token_error">FROM</span> GenerateServiceRequestPdids WHERE UGR_ID <span class="token_error">=</span> A.ReportID
+	<span class="token_error">)</span><span class="token_error">B</span> ON <span class="token_error"><span class="token_num">1</span></span> <span class="token_error">=</span> <span class="token_num">1</span>
+    <span class="token_error">ORDER</span> BY B.PDID;
+
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> A.ReportID, B.AlertType <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> 
+	(
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> UGR_ID <span class="token_kw">AS</span> ReportID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> UserGeneratedReports
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Subquery in SELECT statement</span></span> ReportStatus =<span class="token_num">1</span>
+	)A
+	<span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> <span class="token_ok">LATERAL</span>
+	<span class="token_error">(</span>
+		SELECT SLNO, AlertType FROM <span class="token_error">UserGenerateAlertType</span> WHERE UGR_ID <span class="token_error">=</span> A.ReportID
+	<span class="token_error">)</span><span class="token_error">B</span> ON <span class="token_error"><span class="token_num">1</span></span> <span class="token_error">=</span> <span class="token_num">1</span>
+    <span class="token_error">ORDER</span> BY B.SLNO;
+<span class="token_kw">END</span></pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">CREATE OR REPLACE</span></span></span><span class="tooltiptext"><b>CREATE</b> - Create procedure</span></span>  <span class="token_kw">PROCEDURE</span> <span class="token_ok">GetGenerateRequestReport</span>(
+	P_CongiTime <span class="token_kw">INT</span><span class="token_kw"><span class="token_ok">, </span></span><span class="token_kw"><span class="token_ok">IN OUT </span></span><span class="token_kw"><span class="token_ok">cur</span></span><span class="token_kw"><span class="token_ok"> REFCURSOR</span></span><span class="token_kw"><span class="token_ok">, </span></span><span class="token_kw"><span class="token_ok">IN OUT </span></span><span class="token_kw"><span class="token_ok">cur2</span></span><span class="token_kw"><span class="token_ok"> REFCURSOR</span></span><span class="token_kw"><span class="token_ok">, </span></span><span class="token_kw"><span class="token_ok">IN OUT </span></span><span class="token_kw"><span class="token_ok">cur3</span></span><span class="token_kw"><span class="token_ok"> REFCURSOR</span></span>
+)
+<span class="token_kw"><span class="token_ok">AS $$
+</span></span><span class="token_kw"><span class="token_ok">DECLARE
+v_handler_invoked TEXT;
+</span></span><span class="token_kw">BEGIN</span>
+	<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+    <span class="token_error"><span class="token_kw">BEGIN</span></span>
+	</span><span class="token_ok">v_handler_invoked</span> <span class="token_ok">:</span>= <span class="token_num">1</span>;
+    <span class="token_error"><span class="token_kw">END</span></span>;
+    
+	<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>, <span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@p2 = <span class="token_error">Message_TEXT</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName, Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'GetGenerateRequestReport'</span>, @p2);
+	<span class="token_error"><span class="token_kw">END</span></span>;
+	<span class="token_kw"><span class="token_ok">OPEN cur FOR </span></span><span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> A.ReportID, A.ExportType, A.ReportType, A.FromTime, A.ToTime, A.UserID, B.UserName, C.AdminID, C.AdminName, 
+    C.Password, A.FromTimeEpoch, A.ToTimeEpoch, A.CreatedOn <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> 
+	(
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> UGR_ID <span class="token_kw">AS</span> ReportID, UserID, AdminID, ExportType, ReportType,
+		<span class="token_ok"><span class="token_udf">"CAST"</span></span>(UNIX_TIMESTAMP<span class="token_error">(</span>DATE_ADD<span class="token_error">(</span>DATE_ADD<span class="token_error">(</span>CreatedOn, <span class="token_udf">INTERVAL</span> (<span class="token_num">-330</span>) MINUTE), <span class="token_udf">INTERVAL</span> (<span class="token_error">-</span>P_CongiTime) MINUTE)<span class="token_ok"> s</span><span class="token_error">)</span> <span class="token_error">*</span> <span class="token_num">1000</span>  <span class="token_error">as</span> UNSIGNED INTEGER<span class="token_error">)</span> AS FromTime<span class="token_error">,</span> 
+		<span class="token_ok"><span class="token_udf">"CAST"</span></span>(UNIX_TIMESTAMP<span class="token_error">(</span>DATE_ADD<span class="token_error">(</span>DATE_ADD<span class="token_error">(</span>CreatedOn, <span class="token_udf">INTERVAL</span> (<span class="token_num">-330</span>) MINUTE)<span class="token_error">,</span> <span class="token_udf">INTERVAL</span> (P_CongiTime) <span class="token_error">MINUTE</span><span class="token_error">)</span><span class="token_error">)</span> <span class="token_error">*</span> <span class="token_num">1000</span> as UNSIGNED INTEGER<span class="token_error">)</span> AS ToTime<span class="token_error">,</span>
+		<span class="token_error">FromTimeEpoch</span><span class="token_error">,</span> ToTimeEpoch<span class="token_error">,</span> CreatedOn FROM UserGeneratedReports
+		<span class="token_error">WHERE</span> ReportStatus <span class="token_error">=</span><span class="token_num">1</span> 
+	<span class="token_error">)</span><span class="token_error">A</span>
+	<span class="token_error">LEFT</span> JOIN <span class="token_ok">"LATERAL"</span>
+	<span class="token_error">(</span>
+		SELECT <span class="token_error">UserName</span> FROM UserDetail WHERE UserId <span class="token_error">=</span> A.UserID 
+	<span class="token_error">)</span><span class="token_error">B</span> ON <span class="token_error"><span class="token_num">1</span></span> <span class="token_error">=</span> <span class="token_num">1</span>
+	<span class="token_error">LEFT</span> JOIN <span class="token_ok">"LATERAL"</span>
+	<span class="token_error">(</span>
+		SELECT <span class="token_error">UserID</span> AS AdminID<span class="token_error">,</span> UserName AS AdminName<span class="token_error">,</span> ApiPassword AS "Password" FROM UserDetail WHERE UserName <span class="token_error">=</span> A.AdminID 
+	<span class="token_error">)</span><span class="token_error">C</span> ON <span class="token_error"><span class="token_num">1</span></span> <span class="token_error">=</span> <span class="token_num">1</span>
+    <span class="token_error">ORDER</span> BY ReportID;
+
+	<span class="token_kw"><span class="token_ok">OPEN cur2 FOR </span></span><span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> A.ReportID, B.PDID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> 
+	(
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> UGR_ID <span class="token_kw">AS</span> ReportID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> UserGeneratedReports	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Subquery in SELECT statement</span></span> ReportStatus = <span class="token_num">1</span>
+	)A
+	<span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> <span class="token_ok">"LATERAL"</span>
+	<span class="token_error">(</span>
+		SELECT PDID <span class="token_error">FROM</span> GenerateServiceRequestPdids WHERE UGR_ID <span class="token_error">=</span> A.ReportID
+	<span class="token_error">)</span><span class="token_error">B</span> ON <span class="token_error"><span class="token_num">1</span></span> <span class="token_error">=</span> <span class="token_num">1</span>
+    <span class="token_error">ORDER</span> BY B.PDID;
+
+	<span class="token_kw"><span class="token_ok">OPEN cur3 FOR </span></span><span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> A.ReportID, B.AlertType <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> 
+	(
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> UGR_ID <span class="token_kw">AS</span> ReportID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> UserGeneratedReports
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Subquery in SELECT statement</span></span> ReportStatus =<span class="token_num">1</span>
+	)A
+	<span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> <span class="token_ok">"LATERAL"</span>
+	<span class="token_error">(</span>
+		SELECT SLNO, AlertType FROM <span class="token_error">UserGenerateAlertType</span> WHERE UGR_ID <span class="token_error">=</span> A.ReportID
+	<span class="token_error">)</span><span class="token_error">B</span> ON <span class="token_error"><span class="token_num">1</span></span> <span class="token_error">=</span> <span class="token_num">1</span>
+    <span class="token_error">ORDER</span> BY B.SLNO;
+<span class="token_kw">END</span><span class="token_kw"><span class="token_ok">;</span></span><span class="token_ok">
+</span><span class="token_kw"><span class="token_ok">$$ LANGUAGE</span></span><span class="token_kw"><span class="token_ok"> plpgsql;</span></span></pre></td></tr>
+</tbody></table><a name="statements_table_CREATE_PROCEDURE_issues"></a><p>CREATE PROCEDURE - Create procedure - Issues</p><table class="snippet_tab"><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpk4me14lw.sql:5</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+    <span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+    <span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td>2</td><td>tmpk4me14lw.sql:10</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>, <span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@p2 = <span class="token_error">Message_TEXT</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName, Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'GetGenerateRequestReport'</span>, @p2);
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+</table><a name="statements_table_INSERT"></a><p>INSERT - Insert rows</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpk4me14lw.sql:14) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName, Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'GetGenerateRequestReport'</span>, @p2);</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName, Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'GetGenerateRequestReport'</span>, @p2);</pre></td></tr>
+</tbody></table><a name="statements_table_SELECT"></a><p>SELECT - Execute query</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpk4me14lw.sql:16) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> A.ReportID, A.ExportType, A.ReportType, A.FromTime, A.ToTime, A.UserID, B.UserName, C.AdminID, C.AdminName, 
+    C.Password, A.FromTimeEpoch, A.ToTimeEpoch, A.CreatedOn <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> 
+	(
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> UGR_ID <span class="token_kw">AS</span> ReportID, UserID, AdminID, ExportType, ReportType,
+		<span class="token_ok"><span class="token_udf">CAST</span></span>(UNIX_TIMESTAMP<span class="token_error">(</span>DATE_ADD<span class="token_error">(</span>DATE_ADD<span class="token_error">(</span>CreatedOn, <span class="token_udf">INTERVAL</span> (<span class="token_num">-330</span>) MINUTE), <span class="token_udf">INTERVAL</span> (<span class="token_error">-</span>P_CongiTime) MINUTE)</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> A.ReportID, A.ExportType, A.ReportType, A.FromTime, A.ToTime, A.UserID, B.UserName, C.AdminID, C.AdminName, 
+    C.Password, A.FromTimeEpoch, A.ToTimeEpoch, A.CreatedOn <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> 
+	(
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> UGR_ID <span class="token_kw">AS</span> ReportID, UserID, AdminID, ExportType, ReportType,
+		<span class="token_ok"><span class="token_udf">"CAST"</span></span>(UNIX_TIMESTAMP<span class="token_error">(</span>DATE_ADD<span class="token_error">(</span>DATE_ADD<span class="token_error">(</span>CreatedOn, <span class="token_udf">INTERVAL</span> (<span class="token_num">-330</span>) MINUTE), <span class="token_udf">INTERVAL</span> (<span class="token_error">-</span>P_CongiTime) MINUTE)<span class="token_ok"> s</span></pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpk4me14lw.sql:35) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> A.ReportID, B.PDID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> 
+	(
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> UGR_ID <span class="token_kw">AS</span> ReportID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> UserGeneratedReports	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Subquery in SELECT statement</span></span> ReportStatus = <span class="token_num">1</span>
+	)A
+	<span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> <span class="token_ok">LATERAL</span>
+	<span class="token_error">(</span>
+		SELECT PDID</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> A.ReportID, B.PDID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> 
+	(
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> UGR_ID <span class="token_kw">AS</span> ReportID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> UserGeneratedReports	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Subquery in SELECT statement</span></span> ReportStatus = <span class="token_num">1</span>
+	)A
+	<span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> <span class="token_ok">"LATERAL"</span>
+	<span class="token_error">(</span>
+		SELECT PDID</pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpk4me14lw.sql:45) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> A.ReportID, B.AlertType <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> 
+	(
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> UGR_ID <span class="token_kw">AS</span> ReportID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> UserGeneratedReports
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Subquery in SELECT statement</span></span> ReportStatus =<span class="token_num">1</span>
+	)A
+	<span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> <span class="token_ok">LATERAL</span>
+	<span class="token_error">(</span>
+		SELECT SLNO, AlertType FROM</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> A.ReportID, B.AlertType <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> 
+	(
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> UGR_ID <span class="token_kw">AS</span> ReportID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> UserGeneratedReports
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Subquery in SELECT statement</span></span> ReportStatus =<span class="token_num">1</span>
+	)A
+	<span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> <span class="token_ok">"LATERAL"</span>
+	<span class="token_error">(</span>
+		SELECT SLNO, AlertType FROM</pre></td></tr>
+</tbody></table>
+  
+  
+  
+  
+  <p>SELECT statements details:</p><a name="select_stmt_table_SELECT"></a><p>SELECT - Subquery in SELECT statement</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpk4me14lw.sql:19) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> UGR_ID <span class="token_kw">AS</span> ReportID, UserID, AdminID, ExportType, ReportType,
+		<span class="token_ok"><span class="token_udf">CAST</span></span>(UNIX_TIMESTAMP<span class="token_error">(</span>DATE_ADD<span class="token_error">(</span>DATE_ADD<span class="token_error">(</span>CreatedOn, <span class="token_udf">INTERVAL</span> (<span class="token_num">-330</span>) MINUTE), <span class="token_udf">INTERVAL</span> (<span class="token_error">-</span>P_CongiTime) MINUTE</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> UGR_ID <span class="token_kw">AS</span> ReportID, UserID, AdminID, ExportType, ReportType,
+		<span class="token_ok"><span class="token_udf">"CAST"</span></span>(UNIX_TIMESTAMP<span class="token_error">(</span>DATE_ADD<span class="token_error">(</span>DATE_ADD<span class="token_error">(</span>CreatedOn, <span class="token_udf">INTERVAL</span> (<span class="token_num">-330</span>) MINUTE), <span class="token_udf">INTERVAL</span> (<span class="token_error">-</span>P_CongiTime) MINUTE</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpk4me14lw.sql:37) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> UGR_ID <span class="token_kw">AS</span> ReportID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> UserGeneratedReports	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Subquery in SELECT statement</span></span> ReportStatus = <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> UGR_ID <span class="token_kw">AS</span> ReportID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> UserGeneratedReports	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Subquery in SELECT statement</span></span> ReportStatus = <span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpk4me14lw.sql:47) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> UGR_ID <span class="token_kw">AS</span> ReportID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> UserGeneratedReports
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Subquery in SELECT statement</span></span> ReportStatus =<span class="token_num">1</span></pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> UGR_ID <span class="token_kw">AS</span> ReportID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> UserGeneratedReports
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Subquery in SELECT statement</span></span> ReportStatus =<span class="token_num">1</span></pre></td></tr>
+</tbody></table><a name="select_stmt_table_SELECT_without_alias"></a><p>SELECT without alias - Subquery without alias in SELECT statement</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpk4me14lw.sql:20) */</span>
+<span class="token_error">)</span></pre></td><td valign="top"><pre> 
+<span class="token_ok"> s</span><span class="token_error">)</span></pre></td></tr>
+</tbody></table>
+  
+  
+  
+
+
+<!------------------------------->
+
+<h2>Data Types</h2>
+
+<p>All built-in data types:</p><a name="datatypes_table_INT"></a><p>INT - Integer number</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpk4me14lw.sql:2) */</span>
+<span class="token_kw">INT</span></pre></td><td valign="top"><pre> 
+<span class="token_kw">INT</span></pre></td></tr>
+</tbody></table>
+  
+  
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<h2>Procedural Language Statements</h2>
+
+<p>All procedural SQL statements and constructs:</p><a name="pl_statements_DECLARE_HANDLER"></a><p>DECLARE HANDLER - Declare condition handler</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpk4me14lw.sql:5) */</span>
+<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+    <span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+    <span class="token_error"><span class="token_kw">END</span></span></pre></td><td valign="top"><pre> 
+<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+    <span class="token_error"><span class="token_kw">BEGIN</span></span>
+	</span><span class="token_ok">v_handler_invoked</span> <span class="token_ok">:</span>= <span class="token_num">1</span>;
+    <span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpk4me14lw.sql:10) */</span>
+<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>, <span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@p2 = <span class="token_error">Message_TEXT</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName, Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'GetGenerateRequestReport'</span>, @p2);
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td><td valign="top"><pre> 
+<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>, <span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@p2 = <span class="token_error">Message_TEXT</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName, Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'GetGenerateRequestReport'</span>, @p2);
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+</tbody></table><a name="pl_statements_GET_DIAGNOSTICS"></a><p>GET DIAGNOSTICS - Get information</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpk4me14lw.sql:12) */</span>
+<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@p2 = <span class="token_error">Message_TEXT</span></pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@p2 = <span class="token_error">Message_TEXT</span></pre></td></tr>
+</tbody></table><a name="pl_statements_SET"></a><p>SET - Assign value</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpk4me14lw.sql:7) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span><span class="token_ok">v_handler_invoked</span> <span class="token_ok">:</span>= <span class="token_num">1</span></pre></td></tr>
+</tbody></table>
+  
+  
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<a name="conversion_issues"></a>
+<h2>Conversion Issues</h2>
+
+<p>Conversion issues that require review:</p><a name="conversion_issues_DECLARE_HANDLER"></a><p>DECLARE HANDLER - Declare condition handler</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpk4me14lw.sql:5</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+    <span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+    <span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td>2</td><td>tmpk4me14lw.sql:10</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>, <span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@p2 = <span class="token_error">Message_TEXT</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName, Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'GetGenerateRequestReport'</span>, @p2);
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+</table>
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<a name="conversion_syntax_errors"></a>
+<h2>Syntax Errors or Unexpected Tokens</h2>
+
+<p>Syntax errors or unexpected tokens in the input file(s):</p><a name="syntax_errors_unexpected_tokens_Unexpected_token:_A"></a><p>Unexpected token: A</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpk4me14lw.sql:24</td><td><pre><span class="token_error">)</span><span class="token_error">A</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_B"></a><p>Unexpected token: B</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpk4me14lw.sql:28</td><td><pre><span class="token_error">)</span><span class="token_error">B</span> <span class="token_error">ON</span></pre></td></tr>
+<tr><td>2</td><td>tmpk4me14lw.sql:42</td><td><pre><span class="token_error">)</span><span class="token_error">B</span> <span class="token_error">ON</span></pre></td></tr>
+<tr><td>3</td><td>tmpk4me14lw.sql:53</td><td><pre><span class="token_error">)</span><span class="token_error">B</span> <span class="token_error">ON</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_C"></a><p>Unexpected token: C</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpk4me14lw.sql:32</td><td><pre><span class="token_error">)</span><span class="token_error">C</span> <span class="token_error">ON</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_FROM"></a><p>Unexpected token: FROM</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpk4me14lw.sql:41</td><td><pre>SELECT PDID <span class="token_error">FROM</span> <span class="token_error">GenerateServiceRequestPdids</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_FromTimeEpoch"></a><p>Unexpected token: FromTimeEpoch</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpk4me14lw.sql:22</td><td><pre><span class="token_error">FromTimeEpoch</span><span class="token_error">,</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_LEFT"></a><p>Unexpected token: LEFT</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpk4me14lw.sql:25</td><td><pre><span class="token_error">LEFT</span> <span class="token_error">JOIN</span></pre></td></tr>
+<tr><td>2</td><td>tmpk4me14lw.sql:29</td><td><pre><span class="token_error">LEFT</span> <span class="token_error">JOIN</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_MINUTE"></a><p>Unexpected token: MINUTE</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpk4me14lw.sql:21</td><td><pre><span class="token_ok"><span class="token_udf">CAST</span></span>(UNIX_TIMESTAMP<span class="token_error">(</span>DATE_ADD<span class="token_error">(</span>DATE_ADD<span class="token_error">(</span>CreatedOn, <span class="token_udf">INTERVAL</span> (<span class="token_num">-330</span>) MINUTE)<span class="token_error">,</span> <span class="token_udf">INTERVAL</span> (P_CongiTime) <span class="token_error">MINUTE</span><span class="token_error">)</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_ORDER"></a><p>Unexpected token: ORDER</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpk4me14lw.sql:33</td><td><pre><span class="token_error">ORDER</span> <span class="token_error">BY</span></pre></td></tr>
+<tr><td>2</td><td>tmpk4me14lw.sql:43</td><td><pre><span class="token_error">ORDER</span> <span class="token_error">BY</span></pre></td></tr>
+<tr><td>3</td><td>tmpk4me14lw.sql:54</td><td><pre><span class="token_error">ORDER</span> <span class="token_error">BY</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_UserGenerateAlertType"></a><p>Unexpected token: UserGenerateAlertType</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpk4me14lw.sql:52</td><td><pre>SELECT SLNO, AlertType FROM <span class="token_error">UserGenerateAlertType</span> <span class="token_error">WHERE</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_UserID"></a><p>Unexpected token: UserID</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpk4me14lw.sql:31</td><td><pre>SELECT <span class="token_error">UserID</span> <span class="token_error">AS</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_UserName"></a><p>Unexpected token: UserName</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpk4me14lw.sql:27</td><td><pre>SELECT <span class="token_error">UserName</span> <span class="token_error">FROM</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_WHERE"></a><p>Unexpected token: WHERE</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpk4me14lw.sql:23</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">ReportStatus</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_as"></a><p>Unexpected token: as</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpk4me14lw.sql:20</td><td><pre><span class="token_ok"><span class="token_udf">CAST</span></span>(UNIX_TIMESTAMP<span class="token_error">(</span>DATE_ADD<span class="token_error">(</span>DATE_ADD<span class="token_error">(</span>CreatedOn, <span class="token_udf">INTERVAL</span> (<span class="token_num">-330</span>) MINUTE), <span class="token_udf">INTERVAL</span> (<span class="token_error">-</span>P_CongiTime) MINUTE)<span class="token_error">)</span> <span class="token_error">*</span> <span class="token_num">1000</span>  <span class="token_error">as</span> <span class="token_error">UNSIGNED</span></pre></td></tr>
+</table>
+
+
+<!------------------------------->
+

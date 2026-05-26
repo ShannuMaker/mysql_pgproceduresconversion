@@ -1,0 +1,169 @@
+<style type="text/css">
+body { font-family: verdana; }
+h1 { font-family: trebuchet ms, verdana; font-size: 20px; color: #000000; border-bottom:1px solid grey; }
+h2 { font-family: trebuchet ms, verdana; font-size: 18px; color: #000000; border-bottom:1px solid grey; }
+p { font-size: 13px; }
+table { font-size: 13px; border: 1px solid; border-collapse:collapse; }
+.report_tab tr:hover td { background-color: #A4BBFE; }
+.snippet_tab { width:100%; table-layout:fixed; overflow-wrap:break-word; word-wrap: break-word; word-break: break-word; }
+.snippet_num_col { width:auto; min-width: 10px;}
+.snippet_col { width:48%; }
+th { background: #FFFFFF; padding: 0px 10px 0px 10px; border: 1px solid grey; }
+td { padding: 0px 10px 0px 10px; border: 1px solid grey; }
+.td_warn { background:yellow; }
+.td_error { background:lightpink; }
+a:link { text-decoration: none; color: #0000A0;}
+a:visited { text-decoration: none; color: #0000A0;}
+a:active { text-decoration: none; color: #0000A0;}
+a:hover { text-decoration: none; color: #800517;}
+pre { white-space: pre-wrap; } 
+.token_kw { color:blue }
+.token_str { color:green }
+.token_num { color:brown }
+.token_dtype { color:maroon  }
+.token_symb { color:darkblue }
+.token_comment { color:grey }
+.token_func { color:blue }
+.token_udf { color:#8B0000 }
+.token_ok { background-color:#E0FFD2 }
+.token_error { background-color:#FFCCCB }
+.token_warn { background-color:#FFF380 }
+
+.dotted-underline {
+  display: inline-block; /* Required for width control */
+  position: relative;
+  padding-bottom: 1px; /* Space for the underline */
+}
+
+.dotted-underline::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 25%; /* Underline covers 25% of text width */
+  border-bottom: 1px dotted #333; /* Adjust color/style */
+}
+
+.tooltip { position: relative; display: inline-block; cursor: pointer; }
+.tooltip .tooltiptext {
+  visibility: hidden;
+  background-color: #fff;
+  color: #555;
+  font-family: verdana;
+  font-size: 11px; 
+  border-style: ridge;
+  border-radius: 6px;
+  padding: 5px 5px;
+  position: absolute;
+  z-index: 1;
+  left: 100%;           /* tooltip is placed on the right without any padding */
+  white-space: normal;
+  top: 50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+  width: max-content;
+  margin-left: -10px;  /* tooltip sligthly overlaps on the right so we can easily go to link */
+  user-select: none;
+}
+.tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
+
+</style><a name="pl_statements_SET"></a><p>SET - Assign value</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpiee1f27u.sql:11) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span><span class="token_ok">v_handler_invoked</span> <span class="token_ok">:</span>= <span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpiee1f27u.sql:85) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpiee1f27u.sql:113) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpiee1f27u.sql:139) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">5</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpiee1f27u.sql:163) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+</tbody></table>
+  
+  
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<a name="conversion_issues"></a>
+<h2>Conversion Issues</h2>
+
+<p>Conversion issues that require review:</p><a name="conversion_issues_BOOLEAN"></a><p>BOOLEAN - Logical value</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpiee1f27u.sql:4</td><td><pre><span class="token_error">BOOLEAN</span></pre></td></tr>
+</table><a name="conversion_issues_DECLARE_HANDLER"></a><p>DECLARE HANDLER - Declare condition handler</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpiee1f27u.sql:9</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+    <span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+    <span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td>2</td><td>tmpiee1f27u.sql:14</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>, <span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@p2 = <span class="token_error">MESSAGE_TEXT</span>;
+        <span class="token_kw">ROLLBACK</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName, Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'JHS_Get_GlobalSettingParam_V8'</span>, @p2);
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status", <span class="token_str">'Please try again'</span> <span class="token_kw">AS</span> "Message";        
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+</table><a name="conversion_issues_IFNULL"></a><p>IFNULL - Replace NULL value</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpiee1f27u.sql:90</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(ETA_Threshold,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>2</td><td>tmpiee1f27u.sql:118</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(ETA_Threshold,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>3</td><td>tmpiee1f27u.sql:187</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(C.ParamValue,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>4</td><td>tmpiee1f27u.sql:196</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(C.ParamValue,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>5</td><td>tmpiee1f27u.sql:215</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(C.ParamValue,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>6</td><td>tmpiee1f27u.sql:224</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(C.ParamValue,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>7</td><td>tmpiee1f27u.sql:242</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(C.ParamValue,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>8</td><td>tmpiee1f27u.sql:251</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(C.ParamValue,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>9</td><td>tmpiee1f27u.sql:270</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(C.ParamValue,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>10</td><td>tmpiee1f27u.sql:279</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(C.ParamValue,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>11</td><td>tmpiee1f27u.sql:298</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(C.FromTime,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>12</td><td>tmpiee1f27u.sql:299</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(C.ToTime,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>13</td><td>tmpiee1f27u.sql:308</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(C.FromTime,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>14</td><td>tmpiee1f27u.sql:309</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(C.ToTime,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>15</td><td>tmpiee1f27u.sql:327</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(C.ParamValue,G.DefaultValue)</pre></td></tr>
+<tr><td>16</td><td>tmpiee1f27u.sql:356</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(C.ParamValue,G.DefaultValue)</pre></td></tr>
+<tr><td>17</td><td>tmpiee1f27u.sql:381</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(C.ParamValue,G.DefaultValue)</pre></td></tr>
+<tr><td>18</td><td>tmpiee1f27u.sql:392</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(C.ParamValue,G.DefaultValue)</pre></td></tr>
+<tr><td>19</td><td>tmpiee1f27u.sql:447</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(C.ParamValue,G.DefaultValue)</pre></td></tr>
+<tr><td>20</td><td>tmpiee1f27u.sql:459</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(C.ParamValue,G.DefaultValue)</pre></td></tr>
+<tr><td>21</td><td>tmpiee1f27u.sql:504</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(C.ParamValue,G.Default_Threshold)</pre></td></tr>
+<tr><td>22</td><td>tmpiee1f27u.sql:515</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(C.ParamValue,G.Default_Threshold)</pre></td></tr>
+</table><a name="conversion_issues_NOW"></a><p>NOW - Get current date and time</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpiee1f27u.sql:34</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>2</td><td>tmpiee1f27u.sql:62</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>3</td><td>tmpiee1f27u.sql:81</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>4</td><td>tmpiee1f27u.sql:111</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>5</td><td>tmpiee1f27u.sql:136</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>6</td><td>tmpiee1f27u.sql:161</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>7</td><td>tmpiee1f27u.sql:183</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>8</td><td>tmpiee1f27u.sql:211</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>9</td><td>tmpiee1f27u.sql:238</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>10</td><td>tmpiee1f27u.sql:266</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>11</td><td>tmpiee1f27u.sql:294</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>12</td><td>tmpiee1f27u.sql:323</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>13</td><td>tmpiee1f27u.sql:341</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>14</td><td>tmpiee1f27u.sql:376</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>15</td><td>tmpiee1f27u.sql:405</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>16</td><td>tmpiee1f27u.sql:434</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>17</td><td>tmpiee1f27u.sql:473</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>18</td><td>tmpiee1f27u.sql:501</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>19</td><td>tmpiee1f27u.sql:529</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+</table><a name="conversion_issues_START_TRANSACTION"></a><p>START TRANSACTION - Start transaction</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpiee1f27u.sql:79</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>2</td><td>tmpiee1f27u.sql:109</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>3</td><td>tmpiee1f27u.sql:134</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>4</td><td>tmpiee1f27u.sql:159</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+</table>
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+

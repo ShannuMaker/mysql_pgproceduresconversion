@@ -1,0 +1,190 @@
+<style type="text/css">
+body { font-family: verdana; }
+h1 { font-family: trebuchet ms, verdana; font-size: 20px; color: #000000; border-bottom:1px solid grey; }
+h2 { font-family: trebuchet ms, verdana; font-size: 18px; color: #000000; border-bottom:1px solid grey; }
+p { font-size: 13px; }
+table { font-size: 13px; border: 1px solid; border-collapse:collapse; }
+.report_tab tr:hover td { background-color: #A4BBFE; }
+.snippet_tab { width:100%; table-layout:fixed; overflow-wrap:break-word; word-wrap: break-word; word-break: break-word; }
+.snippet_num_col { width:auto; min-width: 10px;}
+.snippet_col { width:48%; }
+th { background: #FFFFFF; padding: 0px 10px 0px 10px; border: 1px solid grey; }
+td { padding: 0px 10px 0px 10px; border: 1px solid grey; }
+.td_warn { background:yellow; }
+.td_error { background:lightpink; }
+a:link { text-decoration: none; color: #0000A0;}
+a:visited { text-decoration: none; color: #0000A0;}
+a:active { text-decoration: none; color: #0000A0;}
+a:hover { text-decoration: none; color: #800517;}
+pre { white-space: pre-wrap; } 
+.token_kw { color:blue }
+.token_str { color:green }
+.token_num { color:brown }
+.token_dtype { color:maroon  }
+.token_symb { color:darkblue }
+.token_comment { color:grey }
+.token_func { color:blue }
+.token_udf { color:#8B0000 }
+.token_ok { background-color:#E0FFD2 }
+.token_error { background-color:#FFCCCB }
+.token_warn { background-color:#FFF380 }
+
+.dotted-underline {
+  display: inline-block; /* Required for width control */
+  position: relative;
+  padding-bottom: 1px; /* Space for the underline */
+}
+
+.dotted-underline::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 25%; /* Underline covers 25% of text width */
+  border-bottom: 1px dotted #333; /* Adjust color/style */
+}
+
+.tooltip { position: relative; display: inline-block; cursor: pointer; }
+.tooltip .tooltiptext {
+  visibility: hidden;
+  background-color: #fff;
+  color: #555;
+  font-family: verdana;
+  font-size: 11px; 
+  border-style: ridge;
+  border-radius: 6px;
+  padding: 5px 5px;
+  position: absolute;
+  z-index: 1;
+  left: 100%;           /* tooltip is placed on the right without any padding */
+  white-space: normal;
+  top: 50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+  width: max-content;
+  margin-left: -10px;  /* tooltip sligthly overlaps on the right so we can easily go to link */
+  user-select: none;
+}
+.tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
+
+</style><a name="pl_statements_SET"></a><p>SET - Assign value</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpoj256yrw.sql:39) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span><span class="token_ok">v_handler_invoked</span> <span class="token_ok">:</span>= <span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpoj256yrw.sql:57) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpoj256yrw.sql:83) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_AIS_GeofenceID = <span class="token_num">10000</span></pre></td><td valign="top"><pre> 
+</span>V_AIS_GeofenceID <span class="token_ok">:</span>= <span class="token_num">10000</span></pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpoj256yrw.sql:87) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_AIS_GeofenceID = V_AIS_GeofenceID <span class="token_error">+</span> <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span>V_AIS_GeofenceID <span class="token_ok">:</span>= V_AIS_GeofenceID <span class="token_error">+</span> <span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">5</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpoj256yrw.sql:100) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">6</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpoj256yrw.sql:121) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> P_GeofenceID = <span class="token_udf">LAST_INSERT_ID</span>()</pre></td><td valign="top"><pre> 
+</span>P_GeofenceID <span class="token_ok">:</span>= <span class="token_udf">LAST_INSERT_ID</span>()</pre></td></tr>
+</tbody></table>
+  
+  
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<a name="conversion_issues"></a>
+<h2>Conversion Issues</h2>
+
+<p>Conversion issues that require review:</p><a name="conversion_issues_DECLARE_HANDLER"></a><p>DECLARE HANDLER - Declare condition handler</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpoj256yrw.sql:37</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td>2</td><td>tmpoj256yrw.sql:42</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>, <span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@p2 = <span class="token_error">Message_TEXT</span>;
+		<span class="token_kw">ROLLBACK</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName, Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'AIS_Insert_PolygonMaster_KL'</span>, @p2);
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_str">'400'</span> <span class="token_kw">AS</span> Sts, <span class="token_str">'Polygon is not created, please try again after sometime'</span> <span class="token_kw">AS</span> Msg;
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+</table><a name="conversion_issues_IFNULL"></a><p>IFNULL - Replace NULL value</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpoj256yrw.sql:53</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_UserType,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>2</td><td>tmpoj256yrw.sql:55</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_nostoppedzone,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>3</td><td>tmpoj256yrw.sql:74</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(<span class="token_udf">JSON_LENGTH</span>(P_PD_ID), <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>4</td><td>tmpoj256yrw.sql:81</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_AIS_GeofenceID, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>5</td><td>tmpoj256yrw.sql:85</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_AIS_GeofenceID, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>6</td><td>tmpoj256yrw.sql:111</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_AIS_GeofenceID, <span class="token_num">0</span>)</pre></td></tr>
+</table><a name="conversion_issues_JSON"></a><p>JSON - JSON data</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpoj256yrw.sql:10</td><td><pre><span class="token_error">JSON</span></pre></td></tr>
+<tr><td>2</td><td>tmpoj256yrw.sql:18</td><td><pre><span class="token_error">JSON</span></pre></td></tr>
+<tr><td>3</td><td>tmpoj256yrw.sql:20</td><td><pre><span class="token_error">JSON</span></pre></td></tr>
+<tr><td>4</td><td>tmpoj256yrw.sql:29</td><td><pre><span class="token_error">JSON</span></pre></td></tr>
+<tr><td>5</td><td>tmpoj256yrw.sql:31</td><td><pre><span class="token_error">JSON</span></pre></td></tr>
+</table><a name="conversion_issues_LENGTH"></a><p>LENGTH - Get string length</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpoj256yrw.sql:81</td><td><pre><span class="token_error"><span class="token_kw">LENGTH</span></span>(<span class="token_error"><span class="token_func">IFNULL</span></span>(V_AIS_GeofenceID, <span class="token_num">0</span>))</pre></td></tr>
+<tr><td>2</td><td>tmpoj256yrw.sql:85</td><td><pre><span class="token_error"><span class="token_kw">LENGTH</span></span>(<span class="token_error"><span class="token_func">IFNULL</span></span>(V_AIS_GeofenceID, <span class="token_num">0</span>))</pre></td></tr>
+</table><a name="conversion_issues_NOW"></a><p>NOW - Get current date and time</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpoj256yrw.sql:103</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>(</pre></td></tr>
+<tr><td>2</td><td>tmpoj256yrw.sql:136</td><td><pre><span class="token_error"><span class="token_kw">now</span></span>()</pre></td></tr>
+<tr><td>3</td><td>tmpoj256yrw.sql:211</td><td><pre><span class="token_error"><span class="token_kw">now</span></span>()</pre></td></tr>
+</table><a name="conversion_issues_START_TRANSACTION"></a><p>START TRANSACTION - Start transaction</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpoj256yrw.sql:113</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>2</td><td>tmpoj256yrw.sql:173</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+</table>
+
+
+<!------------------------------->
+
+<a name="conversion_warnings"></a>
+<h2>Conversion Warnings</h2>
+
+<p>Conversion warnings that require review (conversion can be ok but some functionality can be restricted):</p><a name="conversion_warnings_JSON_TABLE_-_Function"></a><p>JSON_TABLE - Function - Produce tabular data from JSON data</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpoj256yrw.sql:60) */</span>
+<span class="token_warn"><span class="token_kw">JSON_TABLE</span></span> 
+            (<span class="token_ok">P_PD_ID</span><span class="token_ok">,</span> <span class="token_ok">"$[*]"</span> <span class="token_ok"><span class="token_kw">COLUMNS</span></span> <span class="token_ok">(</span><span class="token_ok">IMEI</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.PD_ID"</span>, <span class="token_ok">FleetID</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.FleetID"</span><span class="token_ok">)</span>)</pre></td><td valign="top"><pre> 
+<span class="token_warn"><span class="token_kw">LATERAL</span></span> 
+            ( <span class="token_ok"><span class="token_kw">SELECT</span></span>  <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">IMEI</span>, <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">FleetID</span><span class="token_ok">FROM (SELECT JSONB_PATH_QUERY(P_PD_ID::JSONB, "$[*]") json_data) t</span>)</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpoj256yrw.sql:124) */</span>
+<span class="token_warn"><span class="token_kw">JSON_TABLE</span></span>
+							(
+								<span class="token_ok">P_GeofenceDataType</span><span class="token_ok">,</span> <span class="token_ok">"$[*]"</span> <span class="token_ok"><span class="token_kw">COLUMNS</span></span><span class="token_ok">(</span><span class="token_ok">SequenceNumber</span> <span class="token_kw">INT</span> <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.SequenceNumber"</span>, 
+																	<span class="token_ok">Latitude</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.Latitude"</span>,
+																	<span class="token_ok">Longitude</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.Longitude"</span>, 
+																	<span class="token_ok">TotalPoints</span> <span class="token_kw">INT</span> <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.TotalPoints"</span><span class="token_ok">)</span>
+							)</pre></td><td valign="top"><pre> 
+<span class="token_warn"><span class="token_kw">LATERAL</span></span>
+							(
+ <span class="token_ok"><span class="token_kw">SELECT</span></span> <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">INT</span><span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">SequenceNumber</span>, 
+																 <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">Latitude</span>,
+																 <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">Longitude</span>, 
+																 <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">INT</span><span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">TotalPoints</span>
+							<span class="token_ok">FROM (SELECT JSONB_PATH_QUERY(P_GeofenceDataType::JSONB, "$[*]") json_data) t</span>)</pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpoj256yrw.sql:199) */</span>
+<span class="token_warn"><span class="token_kw">JSON_TABLE</span></span>
+						(
+							<span class="token_ok">P_GeofenceDataType</span><span class="token_ok">,</span> <span class="token_ok">"$[*]"</span> <span class="token_ok"><span class="token_kw">COLUMNS</span></span><span class="token_ok">(</span><span class="token_ok">SequenceNumber</span> <span class="token_kw">INT</span> <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.SequenceNumber"</span>, 
+																<span class="token_ok">Latitude</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.Latitude"</span>,
+																<span class="token_ok">Longitude</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.Longitude"</span>, 
+																<span class="token_ok">TotalPoints</span> <span class="token_kw">INT</span> <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.TotalPoints"</span><span class="token_ok">)</span>
+						)</pre></td><td valign="top"><pre> 
+<span class="token_warn"><span class="token_kw">LATERAL</span></span>
+						(
+ <span class="token_ok"><span class="token_kw">SELECT</span></span> <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">INT</span><span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">SequenceNumber</span>, 
+															 <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">Latitude</span>,
+															 <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">Longitude</span>, 
+															 <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">INT</span><span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">TotalPoints</span>
+						<span class="token_ok">FROM (SELECT JSONB_PATH_QUERY(P_GeofenceDataType::JSONB, "$[*]") json_data) t</span>)</pre></td></tr>
+</tbody></table>
+
+
+<!------------------------------->
+
+<a name="conversion_syntax_errors"></a>
+<h2>Syntax Errors or Unexpected Tokens</h2>
+
+<p>Syntax errors or unexpected tokens in the input file(s):</p><a name="syntax_errors_unexpected_tokens_Unexpected_token:_WHERE"></a><p>Unexpected token: WHERE</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpoj256yrw.sql:104</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">GMH_ID</span></pre></td></tr>
+</table>
+
+
+<!------------------------------->
+

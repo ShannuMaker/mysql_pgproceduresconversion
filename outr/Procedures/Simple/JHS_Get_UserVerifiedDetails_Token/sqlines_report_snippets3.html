@@ -1,0 +1,292 @@
+<style type="text/css">
+body { font-family: verdana; }
+h1 { font-family: trebuchet ms, verdana; font-size: 20px; color: #000000; border-bottom:1px solid grey; }
+h2 { font-family: trebuchet ms, verdana; font-size: 18px; color: #000000; border-bottom:1px solid grey; }
+p { font-size: 13px; }
+table { font-size: 13px; border: 1px solid; border-collapse:collapse; }
+.report_tab tr:hover td { background-color: #A4BBFE; }
+.snippet_tab { width:100%; table-layout:fixed; overflow-wrap:break-word; word-wrap: break-word; word-break: break-word; }
+.snippet_num_col { width:auto; min-width: 10px;}
+.snippet_col { width:48%; }
+th { background: #FFFFFF; padding: 0px 10px 0px 10px; border: 1px solid grey; }
+td { padding: 0px 10px 0px 10px; border: 1px solid grey; }
+.td_warn { background:yellow; }
+.td_error { background:lightpink; }
+a:link { text-decoration: none; color: #0000A0;}
+a:visited { text-decoration: none; color: #0000A0;}
+a:active { text-decoration: none; color: #0000A0;}
+a:hover { text-decoration: none; color: #800517;}
+pre { white-space: pre-wrap; } 
+.token_kw { color:blue }
+.token_str { color:green }
+.token_num { color:brown }
+.token_dtype { color:maroon  }
+.token_symb { color:darkblue }
+.token_comment { color:grey }
+.token_func { color:blue }
+.token_udf { color:#8B0000 }
+.token_ok { background-color:#E0FFD2 }
+.token_error { background-color:#FFCCCB }
+.token_warn { background-color:#FFF380 }
+
+.dotted-underline {
+  display: inline-block; /* Required for width control */
+  position: relative;
+  padding-bottom: 1px; /* Space for the underline */
+}
+
+.dotted-underline::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 25%; /* Underline covers 25% of text width */
+  border-bottom: 1px dotted #333; /* Adjust color/style */
+}
+
+.tooltip { position: relative; display: inline-block; cursor: pointer; }
+.tooltip .tooltiptext {
+  visibility: hidden;
+  background-color: #fff;
+  color: #555;
+  font-family: verdana;
+  font-size: 11px; 
+  border-style: ridge;
+  border-radius: 6px;
+  padding: 5px 5px;
+  position: absolute;
+  z-index: 1;
+  left: 100%;           /* tooltip is placed on the right without any padding */
+  white-space: normal;
+  top: 50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+  width: max-content;
+  margin-left: -10px;  /* tooltip sligthly overlaps on the right so we can easily go to link */
+  user-select: none;
+}
+.tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
+
+</style><a name="pl_statements_SET"></a><p>SET - Assign value</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpxqax5thd.sql:46) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span><span class="token_ok">v_handler_invoked</span> <span class="token_ok">:</span>= <span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpxqax5thd.sql:66) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_ValidUser = <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span>V_ValidUser <span class="token_ok">:</span>= <span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpxqax5thd.sql:83) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpxqax5thd.sql:91) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_ActiveStatus = <span class="token_str">'1'</span></pre></td><td valign="top"><pre> 
+</span>V_ActiveStatus <span class="token_ok">:</span>= <span class="token_str">'1'</span></pre></td></tr>
+<tr><td valign="top">5</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpxqax5thd.sql:95) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_ActiveStatus = <span class="token_str">'0'</span></pre></td><td valign="top"><pre> 
+</span>V_ActiveStatus <span class="token_ok">:</span>= <span class="token_str">'0'</span></pre></td></tr>
+<tr><td valign="top">6</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpxqax5thd.sql:221) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">7</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpxqax5thd.sql:235) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">8</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpxqax5thd.sql:250) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">9</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpxqax5thd.sql:266) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_ValidUser = <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span>V_ValidUser <span class="token_ok">:</span>= <span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">10</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpxqax5thd.sql:285) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">11</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpxqax5thd.sql:292) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_ActiveStatus = <span class="token_str">'1'</span></pre></td><td valign="top"><pre> 
+</span>V_ActiveStatus <span class="token_ok">:</span>= <span class="token_str">'1'</span></pre></td></tr>
+<tr><td valign="top">12</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpxqax5thd.sql:296) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_ActiveStatus = <span class="token_str">'0'</span></pre></td><td valign="top"><pre> 
+</span>V_ActiveStatus <span class="token_ok">:</span>= <span class="token_str">'0'</span></pre></td></tr>
+<tr><td valign="top">13</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpxqax5thd.sql:416) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">14</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpxqax5thd.sql:429) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">15</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpxqax5thd.sql:444) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+</tbody></table>
+  
+  
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<a name="conversion_issues"></a>
+<h2>Conversion Issues</h2>
+
+<p>Conversion issues that require review:</p><a name="conversion_issues_DATETIME"></a><p>DATETIME - Date and time with fraction</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpxqax5thd.sql:25</td><td><pre><span class="token_ok">DATETIME</span><span class="token_error">(</span><span class="token_error"><span class="token_num">3</span></span><span class="token_error">)</span></pre></td></tr>
+</table><a name="conversion_issues_DECLARE_HANDLER"></a><p>DECLARE HANDLER - Declare condition handler</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpxqax5thd.sql:44</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+    <span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+    <span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td>2</td><td>tmpxqax5thd.sql:49</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>, <span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@p2 = <span class="token_error">Message_TEXT</span>;
+        <span class="token_kw">ROLLBACK</span> ;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName, Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'JHS_Get_UserVerifiedDetails_Token'</span>, @p2);
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+</table><a name="conversion_issues_DOUBLE"></a><p>DOUBLE - Double precision floating-point number</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpxqax5thd.sql:31</td><td><pre><span class="token_kw">DOUBLE</span></pre></td></tr>
+</table><a name="conversion_issues_IF"></a><p>IF - IF statement</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpxqax5thd.sql:584</td><td><pre><span class="token_kw">IF</span><span class="token_error">;</span></pre></td></tr>
+<tr><td>2</td><td>tmpxqax5thd.sql:585</td><td><pre><span class="token_kw">IF</span><span class="token_error">;</span></pre></td></tr>
+</table><a name="conversion_issues_IFNULL"></a><p>IFNULL - Replace NULL value</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpxqax5thd.sql:61</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_UserName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>2</td><td>tmpxqax5thd.sql:69</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(User_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>3</td><td>tmpxqax5thd.sql:72</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(OTP_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>4</td><td>tmpxqax5thd.sql:76</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_User_Fail_Count, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>5</td><td>tmpxqax5thd.sql:78</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_OTP_Fail_Count, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>6</td><td>tmpxqax5thd.sql:80</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_OTP,<span class="token_str">'0'</span>)</pre></td></tr>
+<tr><td>7</td><td>tmpxqax5thd.sql:111</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>8</td><td>tmpxqax5thd.sql:111</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>9</td><td>tmpxqax5thd.sql:112</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>10</td><td>tmpxqax5thd.sql:112</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>11</td><td>tmpxqax5thd.sql:113</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_Lat, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>12</td><td>tmpxqax5thd.sql:114</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_Lng, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>13</td><td>tmpxqax5thd.sql:136</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(Lat, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>14</td><td>tmpxqax5thd.sql:137</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(Lon, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>15</td><td>tmpxqax5thd.sql:140</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(A.ZoomLevel,<span class="token_num">12</span>)</pre></td></tr>
+<tr><td>16</td><td>tmpxqax5thd.sql:146</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(U.FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>17</td><td>tmpxqax5thd.sql:146</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(U.LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>18</td><td>tmpxqax5thd.sql:147</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(U.FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>19</td><td>tmpxqax5thd.sql:147</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(U.LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>20</td><td>tmpxqax5thd.sql:165</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(C_ID, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>21</td><td>tmpxqax5thd.sql:166</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>22</td><td>tmpxqax5thd.sql:166</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>23</td><td>tmpxqax5thd.sql:167</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>24</td><td>tmpxqax5thd.sql:167</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>25</td><td>tmpxqax5thd.sql:169</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_Lat, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>26</td><td>tmpxqax5thd.sql:170</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_Lng, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>27</td><td>tmpxqax5thd.sql:183</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(C_ID, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>28</td><td>tmpxqax5thd.sql:184</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>29</td><td>tmpxqax5thd.sql:184</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>30</td><td>tmpxqax5thd.sql:185</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>31</td><td>tmpxqax5thd.sql:185</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>32</td><td>tmpxqax5thd.sql:199</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(C_ID, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>33</td><td>tmpxqax5thd.sql:200</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>34</td><td>tmpxqax5thd.sql:200</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>35</td><td>tmpxqax5thd.sql:201</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>36</td><td>tmpxqax5thd.sql:201</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>37</td><td>tmpxqax5thd.sql:218</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_OTP_Fail_Count, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>38</td><td>tmpxqax5thd.sql:224</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_OTP_Fail_Count, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>39</td><td>tmpxqax5thd.sql:238</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_OTP_Fail_Count, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>40</td><td>tmpxqax5thd.sql:269</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(User_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>41</td><td>tmpxqax5thd.sql:272</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(OTP_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>42</td><td>tmpxqax5thd.sql:278</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_User_Fail_Count, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>43</td><td>tmpxqax5thd.sql:280</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_OTP_Fail_Count, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>44</td><td>tmpxqax5thd.sql:282</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_OTP,<span class="token_str">'0'</span>)</pre></td></tr>
+<tr><td>45</td><td>tmpxqax5thd.sql:310</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>46</td><td>tmpxqax5thd.sql:310</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>47</td><td>tmpxqax5thd.sql:311</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>48</td><td>tmpxqax5thd.sql:311</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>49</td><td>tmpxqax5thd.sql:312</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_Lat, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>50</td><td>tmpxqax5thd.sql:313</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_Lng, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>51</td><td>tmpxqax5thd.sql:333</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(Lat, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>52</td><td>tmpxqax5thd.sql:334</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(Lon, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>53</td><td>tmpxqax5thd.sql:337</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(A.ZoomLevel,<span class="token_num">12</span>)</pre></td></tr>
+<tr><td>54</td><td>tmpxqax5thd.sql:343</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(U.FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>55</td><td>tmpxqax5thd.sql:343</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(U.LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>56</td><td>tmpxqax5thd.sql:344</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(U.FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>57</td><td>tmpxqax5thd.sql:344</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(U.LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>58</td><td>tmpxqax5thd.sql:362</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(C_ID, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>59</td><td>tmpxqax5thd.sql:363</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>60</td><td>tmpxqax5thd.sql:363</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>61</td><td>tmpxqax5thd.sql:364</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>62</td><td>tmpxqax5thd.sql:364</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>63</td><td>tmpxqax5thd.sql:366</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_Lat, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>64</td><td>tmpxqax5thd.sql:367</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_Lng, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>65</td><td>tmpxqax5thd.sql:380</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(C_ID, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>66</td><td>tmpxqax5thd.sql:381</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>67</td><td>tmpxqax5thd.sql:381</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>68</td><td>tmpxqax5thd.sql:382</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>69</td><td>tmpxqax5thd.sql:382</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>70</td><td>tmpxqax5thd.sql:396</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(C_ID, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>71</td><td>tmpxqax5thd.sql:397</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>72</td><td>tmpxqax5thd.sql:397</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>73</td><td>tmpxqax5thd.sql:398</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>74</td><td>tmpxqax5thd.sql:398</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>75</td><td>tmpxqax5thd.sql:414</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_OTP_Fail_Count, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>76</td><td>tmpxqax5thd.sql:419</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_OTP_Fail_Count, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>77</td><td>tmpxqax5thd.sql:432</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_OTP_Fail_Count, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>78</td><td>tmpxqax5thd.sql:524</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_RoleID,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>79</td><td>tmpxqax5thd.sql:564</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_P_RoleID,<span class="token_str">''</span>)</pre></td></tr>
+</table><a name="conversion_issues_NOW"></a><p>NOW - Get current date and time</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpxqax5thd.sql:69</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>2</td><td>tmpxqax5thd.sql:69</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>3</td><td>tmpxqax5thd.sql:72</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>4</td><td>tmpxqax5thd.sql:72</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>5</td><td>tmpxqax5thd.sql:224</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>6</td><td>tmpxqax5thd.sql:238</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>7</td><td>tmpxqax5thd.sql:269</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>8</td><td>tmpxqax5thd.sql:269</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>9</td><td>tmpxqax5thd.sql:272</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>10</td><td>tmpxqax5thd.sql:272</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>11</td><td>tmpxqax5thd.sql:419</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>12</td><td>tmpxqax5thd.sql:432</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>13</td><td>tmpxqax5thd.sql:550</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>(</pre></td></tr>
+<tr><td>14</td><td>tmpxqax5thd.sql:569</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>(</pre></td></tr>
+<tr><td>15</td><td>tmpxqax5thd.sql:601</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>(</pre></td></tr>
+</table><a name="conversion_issues_START_TRANSACTION"></a><p>START TRANSACTION - Start transaction</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpxqax5thd.sql:84</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>2</td><td>tmpxqax5thd.sql:222</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>3</td><td>tmpxqax5thd.sql:236</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>4</td><td>tmpxqax5thd.sql:251</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>5</td><td>tmpxqax5thd.sql:286</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>6</td><td>tmpxqax5thd.sql:417</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>7</td><td>tmpxqax5thd.sql:430</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>8</td><td>tmpxqax5thd.sql:445</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>9</td><td>tmpxqax5thd.sql:515</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>10</td><td>tmpxqax5thd.sql:547</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>11</td><td>tmpxqax5thd.sql:566</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>12</td><td>tmpxqax5thd.sql:599</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+</table><a name="conversion_issues_TIMESTAMPDIFF"></a><p>TIMESTAMPDIFF</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpxqax5thd.sql:69</td><td><pre><span class="token_error"><span class="token_kw">TIMESTAMPDIFF</span></span>(MINUTE, <span class="token_error"><span class="token_func">IFNULL</span></span>(User_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>()), <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>2</td><td>tmpxqax5thd.sql:72</td><td><pre><span class="token_error"><span class="token_kw">TIMESTAMPDIFF</span></span>(MINUTE, <span class="token_error"><span class="token_func">IFNULL</span></span>(OTP_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>()), <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>3</td><td>tmpxqax5thd.sql:269</td><td><pre><span class="token_error"><span class="token_kw">TIMESTAMPDIFF</span></span>(MINUTE, <span class="token_error"><span class="token_func">IFNULL</span></span>(User_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>()), <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>4</td><td>tmpxqax5thd.sql:272</td><td><pre><span class="token_error"><span class="token_kw">TIMESTAMPDIFF</span></span>(MINUTE, <span class="token_error"><span class="token_func">IFNULL</span></span>(OTP_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>()), <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+</table>
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<a name="conversion_syntax_errors"></a>
+<h2>Syntax Errors or Unexpected Tokens</h2>
+
+<p>Syntax errors or unexpected tokens in the input file(s):</p><a name="syntax_errors_unexpected_tokens_Unexpected_token:_ELSE"></a><p>Unexpected token: ELSE</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpxqax5thd.sql:564</td><td><pre><span class="token_error">ELSE</span> <span class="token_error">IF</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_END"></a><p>Unexpected token: END</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpxqax5thd.sql:585</td><td><pre><span class="token_error">END</span> <span class="token_error">IF</span></pre></td></tr>
+<tr><td>2</td><td>tmpxqax5thd.sql:586</td><td><pre><span class="token_error">END</span><span class="token_error">;</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_EXISTS"></a><p>Unexpected token: EXISTS</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpxqax5thd.sql:551</td><td><pre>M.ModuleName,CASE WHEN <span class="token_error">EXISTS</span><span class="token_error">(</span>SELECT <span class="token_error">S.Featureid</span></pre></td></tr>
+<tr><td>2</td><td>tmpxqax5thd.sql:570</td><td><pre>M.ModuleName,CASE WHEN <span class="token_error">EXISTS</span><span class="token_error">(</span>SELECT <span class="token_error">S.Featureid</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_FROM"></a><p>Unexpected token: FROM</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpxqax5thd.sql:554</td><td><pre><span class="token_error">FROM</span> <span class="token_error">Feature</span></pre></td></tr>
+<tr><td>2</td><td>tmpxqax5thd.sql:573</td><td><pre><span class="token_error">FROM</span> <span class="token_error">Feature</span></pre></td></tr>
+<tr><td>3</td><td>tmpxqax5thd.sql:601</td><td><pre><span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in INSERT statement</span></span> PropertyID,PropertyName,V_C_ID,<span class="token_kw">CASE</span> <span class="token_kw">WHEN</span> PropertyName = <span class="token_str">'Unauthorised Halt'</span> <span class="token_kw">THEN</span> <span class="token_str">'1'</span> <span class="token_kw">ELSE</span> <span class="token_str">'0'</span> <span class="token_kw">END</span> <span class="token_kw">AS</span> IsAccess,<span class="token_error"><span class="token_func">NOW</span></span>(3<span class="token_error">)</span> <span class="token_error">FROM</span> <span class="token_error">FeatureAvalability</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_INNER"></a><p>Unexpected token: INNER</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpxqax5thd.sql:555</td><td><pre><span class="token_error">INNER</span> <span class="token_error">JOIN</span></pre></td></tr>
+<tr><td>2</td><td>tmpxqax5thd.sql:556</td><td><pre><span class="token_error">INNER</span> <span class="token_error">JOIN</span></pre></td></tr>
+<tr><td>3</td><td>tmpxqax5thd.sql:574</td><td><pre><span class="token_error">INNER</span> <span class="token_error">JOIN</span></pre></td></tr>
+<tr><td>4</td><td>tmpxqax5thd.sql:575</td><td><pre><span class="token_error">INNER</span> <span class="token_error">JOIN</span></pre></td></tr>
+<tr><td>5</td><td>tmpxqax5thd.sql:576</td><td><pre><span class="token_error">INNER</span> <span class="token_error">JOIN</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_THEN"></a><p>Unexpected token: THEN</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpxqax5thd.sql:553</td><td><pre><span class="token_error">THEN</span> <span class="token_error"><span class="token_num">1</span></span></pre></td></tr>
+<tr><td>2</td><td>tmpxqax5thd.sql:572</td><td><pre><span class="token_error">THEN</span> <span class="token_error"><span class="token_num">1</span></span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_WHERE"></a><p>Unexpected token: WHERE</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpxqax5thd.sql:552</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">S.FeatureID</span></pre></td></tr>
+<tr><td>2</td><td>tmpxqax5thd.sql:557</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">F.RowStatus</span></pre></td></tr>
+<tr><td>3</td><td>tmpxqax5thd.sql:571</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">S.FeatureID</span></pre></td></tr>
+<tr><td>4</td><td>tmpxqax5thd.sql:577</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">F.RowStatus</span></pre></td></tr>
+<tr><td>5</td><td>tmpxqax5thd.sql:602</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">RowStatuss</span></pre></td></tr>
+</table>
+
+
+<!------------------------------->
+

@@ -1,0 +1,1302 @@
+<style type="text/css">
+body { font-family: verdana; }
+h1 { font-family: trebuchet ms, verdana; font-size: 20px; color: #000000; border-bottom:1px solid grey; }
+h2 { font-family: trebuchet ms, verdana; font-size: 18px; color: #000000; border-bottom:1px solid grey; }
+p { font-size: 13px; }
+table { font-size: 13px; border: 1px solid; border-collapse:collapse; }
+.report_tab tr:hover td { background-color: #A4BBFE; }
+.snippet_tab { width:100%; table-layout:fixed; overflow-wrap:break-word; word-wrap: break-word; word-break: break-word; }
+.snippet_num_col { width:auto; min-width: 10px;}
+.snippet_col { width:48%; }
+th { background: #FFFFFF; padding: 0px 10px 0px 10px; border: 1px solid grey; }
+td { padding: 0px 10px 0px 10px; border: 1px solid grey; }
+.td_warn { background:yellow; }
+.td_error { background:lightpink; }
+a:link { text-decoration: none; color: #0000A0;}
+a:visited { text-decoration: none; color: #0000A0;}
+a:active { text-decoration: none; color: #0000A0;}
+a:hover { text-decoration: none; color: #800517;}
+pre { white-space: pre-wrap; } 
+.token_kw { color:blue }
+.token_str { color:green }
+.token_num { color:brown }
+.token_dtype { color:maroon  }
+.token_symb { color:darkblue }
+.token_comment { color:grey }
+.token_func { color:blue }
+.token_udf { color:#8B0000 }
+.token_ok { background-color:#E0FFD2 }
+.token_error { background-color:#FFCCCB }
+.token_warn { background-color:#FFF380 }
+
+.dotted-underline {
+  display: inline-block; /* Required for width control */
+  position: relative;
+  padding-bottom: 1px; /* Space for the underline */
+}
+
+.dotted-underline::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 25%; /* Underline covers 25% of text width */
+  border-bottom: 1px dotted #333; /* Adjust color/style */
+}
+
+.tooltip { position: relative; display: inline-block; cursor: pointer; }
+.tooltip .tooltiptext {
+  visibility: hidden;
+  background-color: #fff;
+  color: #555;
+  font-family: verdana;
+  font-size: 11px; 
+  border-style: ridge;
+  border-radius: 6px;
+  padding: 5px 5px;
+  position: absolute;
+  z-index: 1;
+  left: 100%;           /* tooltip is placed on the right without any padding */
+  white-space: normal;
+  top: 50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+  width: max-content;
+  margin-left: -10px;  /* tooltip sligthly overlaps on the right so we can easily go to link */
+  user-select: none;
+}
+.tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
+
+</style>
+
+<!------------------------------->
+
+<h2>Top-Level Statements by Type</h2>
+
+<p>Standalone top-level SQL statements by type excluding nested statements that appear inside other statements 
+(CREATE TABLE or INSERT inside CREATE PROCEDURE i.e.):</p>
+<a name="top_statements_by_type_table_Stored_Procedure"></a><p>Stored Procedure</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:1) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">CREATE</span></span></span><span class="tooltiptext"><b>CREATE</b> - Create procedure</span></span> <span class="token_ok">DEFINER</span><span class="token_ok">=</span><span class="token_ok">`JMTK`</span><span class="token_ok">@</span><span class="token_ok">`%`</span> <span class="token_kw">PROCEDURE</span> <span class="token_ok">`JHS_Generate_GuestCode`</span>()
+<span class="token_ok"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_GuestCode <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>);
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_N_ID   <span class="token_kw">BIGINT</span>;
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> D_N_ID   <span class="token_kw">BIGINT</span> <span class="token_error"><span class="token_kw">DEFAULT</span></span> NULL;
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_MaxNumber <span class="token_kw">BIGINT</span>;
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_NextCodePrefix <span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>);
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_NumPrefix <span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>);
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DEClARE</span></span></span><span class="tooltiptext"><b>DEClARE</b> - Declare variable</span></span> V_TableName <span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>);
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_LastIID <span class="token_kw">BIGINT</span>;
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_TExists <span class="token_ok"><span class="token_kw">BIT</span></span>; 
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_CTable <span class="token_kw">VARCHAR</span>(<span class="token_num">1000</span>);
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_Table_Flag <span class="token_ok"><span class="token_kw">BIT</span></span> <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_num">0</span>;
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_Data_Flag <span class="token_ok"><span class="token_kw">BIT</span></span> <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_num">0</span>;
+    
+	<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+	<span class="token_error"><span class="token_kw">END</span></span>;
+    
+	<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>,<span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@Var_Msg = <span class="token_error">MESSAGE_TEXT</span>;
+		<span class="token_kw">ROLLBACK</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName,Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'JHS_Generate_GuestCode'</span>, @Var_Msg);
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status", @Var_Msg <span class="token_kw">AS</span> "Message";
+	<span class="token_error"><span class="token_kw">END</span></span>;
+    
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span>  N_ID, NumPrefix, MaxNumber, NextCodePrefix 
+    <span class="token_kw">INTO</span> V_N_ID, V_NumPrefix, V_MaxNumber, V_NextCodePrefix 
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> NumberGenerator 
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> IsRunningCode = <span class="token_num">1</span> <span class="token_kw">AND</span> NumCategory = <span class="token_str">'GuestCode'</span> <span class="token_kw">AND</span> RecordStatus = <span class="token_str">'A'</span> 
+    <span class="token_kw">ORDER</span> <span class="token_kw">BY</span> N_ID <span class="token_kw">DESC</span>
+    <span class="token_error">LIMIT</span> <span class="token_error"><span class="token_num">1</span></span>;
+    
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_TableName = <span class="token_func">CONCAT</span>(<span class="token_str">'GuestCodeGeneration_'</span>, V_NumPrefix);
+
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_TExists = EXISTS <span class="token_error">(</span>SELECT <span class="token_str">'X'</span> <span class="token_error">FROM</span> information_schema.tables WHERE table_schema <span class="token_error">=</span> <span class="token_str">'JMTK_6_12'</span> <span class="token_kw">AND</span> table_name <span class="token_error">=</span> V_TableName<span class="token_error">)</span>;
+    
+    <span class="token_kw">IF</span>(V_TExists = <span class="token_num">1</span>) <span class="token_kw">THEN</span>
+    <span class="token_kw">BEGIN</span>
+		<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@SQL8</span>= <span class="token_func">CONCAT</span>(<span class="token_str">'SELECT MAX(TG_ID) INTO @V_TG_ID FROM '</span>,V_TableName);
+        <span class="token_ok">PREPARE</span> <span class="token_ok">s8</span> <span class="token_ok"><span class="token_kw">FROM</span></span> <span class="token_ok">@SQL8</span><span class="token_ok">;</span>
+		<span class="token_error"><span class="token_kw">EXECUTE</span></span> <span class="token_error">s8</span>;
+		<span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s8;
+        
+        <span class="token_kw">IF</span>(@V_TG_ID = V_MaxNumber)  <span class="token_kw">THEN</span>
+		<span class="token_kw">BEGIN</span>
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_error"><span class="token_func">IFNULL</span></span>(N_ID, <span class="token_num">0</span>) <span class="token_kw">INTO</span> D_N_ID
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> NumberGenerator 
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> NumPrefix = V_NextCodePrefix <span class="token_kw">AND</span> NumCategory = <span class="token_str">'GuestCode'</span> <span class="token_kw">AND</span> RecordStatus = <span class="token_str">'A'</span> <span class="token_error">LIMIT</span> <span class="token_error"><span class="token_num">1</span></span>;
+				
+			<span class="token_kw">IF</span>(<span class="token_error"><span class="token_func">IFNULL</span></span>(D_N_ID, <span class="token_num">0</span>) &lt;&gt; <span class="token_num">0</span>) <span class="token_kw">THEN</span>
+			<span class="token_kw">BEGIN</span>
+				<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span>;
+				<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> NumberGenerator
+				<span class="token_kw">SET</span> IsRunningCode = <span class="token_num">1</span>
+				<span class="token_kw">WHERE</span> N_ID = D_N_ID;     
+			<span class="token_kw">END</span><span class="token_error">;</span>
+            <span class="token_kw">END</span> <span class="token_kw">IF</span>;
+			
+			<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span>;			
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span>  NumberGenerator
+			<span class="token_kw">SET</span> IsMaxReached = <span class="token_num">1</span>,
+				IsRunningCode = <span class="token_num">0</span>
+			<span class="token_kw">WHERE</span> N_ID = V_N_ID;
+
+			<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_TableName = <span class="token_func">CONCAT</span>(<span class="token_str">'GuestCodeGeneration_'</span>, V_NextCodePrefix);
+			<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_NumPrefix = V_NextCodePrefix;
+			<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_Table_Flag = <span class="token_num">1</span>;
+		<span class="token_kw">END</span><span class="token_error">;</span>
+		<span class="token_kw">ELSE</span>
+		<span class="token_kw">BEGIN</span>
+			<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_Data_Flag = <span class="token_num">1</span>;   
+		<span class="token_kw">END</span><span class="token_error">;</span>
+		<span class="token_kw">END</span> <span class="token_kw">IF</span>;
+    <span class="token_kw">END</span><span class="token_error">;</span>
+    <span class="token_kw">ELSE</span>
+    <span class="token_kw">BEGIN</span>
+		<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_TableName = <span class="token_func">CONCAT</span>(<span class="token_str">'GuestCodeGeneration_'</span>, V_NumPrefix);
+		<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_Table_Flag = <span class="token_num">1</span>;
+    <span class="token_kw">END</span><span class="token_error">;</span>
+    <span class="token_kw">END</span> <span class="token_kw">IF</span>;  
+    
+    <span class="token_kw">IF</span>(V_Table_Flag = <span class="token_num">1</span>) <span class="token_kw">THEN</span>
+    <span class="token_kw">BEGIN</span>
+		<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@sql</span> = <span class="token_func">CONCAT</span> (<span class="token_str">'CREATE TABLE '</span> ,V_TableName,<span class="token_str">'(
+		`TG_ID` BIGINT NOT NULL AUTO_INCREMENT,
+		`NumPrefix` varchar(50) DEFAULT NULL,
+		`GeneratedGuestCode` varchar(50) DEFAULT NULL,
+		PRIMARY KEY (`TG_ID`),
+		UNIQUE KEY `GeneratedGuestCode_UNIQUE` (`GeneratedGuestCode`)
+		) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci'</span>);
+		<span class="token_ok">PREPARE</span> <span class="token_ok">s</span> <span class="token_ok"><span class="token_kw">FROM</span></span> <span class="token_ok">@sql</span><span class="token_ok">;</span>
+		<span class="token_error"><span class="token_kw">EXECUTE</span></span> <span class="token_error">s</span>;
+		<span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s;
+        
+        <span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_Data_Flag = <span class="token_num">1</span>;
+    <span class="token_kw">END</span><span class="token_error">;</span>
+    <span class="token_kw">END</span> <span class="token_kw">IF</span>;
+    
+    <span class="token_kw">IF</span>(V_Data_Flag = <span class="token_num">1</span>) <span class="token_kw">THEN</span>
+    <span class="token_kw">BEGIN</span>
+		<span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;
+			<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@SQL1</span> = <span class="token_func">CONCAT</span>(<span class="token_str">'INSERT INTO '</span>, V_TableName, <span class="token_str">'(NumPrefix) VALUES('</span>,"'", V_NumPrefix, "'",<span class="token_str">')'</span>);
+			<span class="token_ok">PREPARE</span> <span class="token_ok">s1</span> <span class="token_ok"><span class="token_kw">FROM</span></span> <span class="token_ok">@SQL1</span><span class="token_ok">;</span>
+			<span class="token_error"><span class="token_kw">EXECUTE</span></span> <span class="token_error">s1</span>;
+			<span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s1;
+			
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_udf">LAST_INSERT_ID</span>() <span class="token_kw">INTO</span> V_LastIID;
+			
+			<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_GuestCode = <span class="token_func">CONCAT</span>(V_NumPrefix,<span class="token_error"><span class="token_func">LPAD</span></span>(V_LastIID, <span class="token_num">6</span>, <span class="token_num">0</span>));
+			
+			<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span>;
+			<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@SQL2</span> = <span class="token_func">CONCAT</span>(<span class="token_str">'UPDATE '</span>, V_TableName, <span class="token_str">' SET GeneratedGuestCode = '</span>,"'", V_GuestCode, "'",<span class="token_str">' WHERE TG_ID = '</span>, V_LastIID);
+			<span class="token_ok">PREPARE</span> <span class="token_ok">s2</span> <span class="token_ok"><span class="token_kw">FROM</span></span> <span class="token_ok">@SQL2</span><span class="token_ok">;</span>
+			<span class="token_error"><span class="token_kw">EXECUTE</span></span> <span class="token_error">s2</span>;
+			<span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s2;
+            
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">200</span> <span class="token_kw">AS</span> "Status", "Success" <span class="token_kw">AS</span> "Message", V_GuestCode <span class="token_kw">AS</span> "GuestCode";	
+        <span class="token_kw">COMMIT</span>;
+    <span class="token_kw">END</span><span class="token_error">;</span>
+    <span class="token_kw">END</span> <span class="token_kw">IF</span>;
+
+<span class="token_kw">END</span></pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">CREATE OR REPLACE</span></span></span><span class="tooltiptext"><b>CREATE</b> - Create procedure</span></span>  <span class="token_kw">PROCEDURE</span> <span class="token_ok">JHS_Generate_GuestCode</span>(<span class="token_kw"><span class="token_ok">IN OUT </span></span><span class="token_ok">cur</span><span class="token_kw"><span class="token_ok"> REFCURSOR</span></span>)
+<span class="token_kw"><span class="token_ok">AS $$
+</span></span>
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_GuestCode <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>);
+   </span> V_N_ID   <span class="token_kw">BIGINT</span>;
+   </span> D_N_ID   <span class="token_kw">BIGINT</span> <span class="token_error"><span class="token_kw">DEFAULT</span></span> NULL;
+   </span> V_MaxNumber <span class="token_kw">BIGINT</span>;
+   </span> V_NextCodePrefix <span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>);
+</span> V_NumPrefix <span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>);
+   </span> V_TableName <span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>);
+   </span> V_LastIID <span class="token_kw">BIGINT</span>;
+   </span> V_TExists <span class="token_ok"><span class="token_kw">BOOLEAN</span></span>; 
+   </span> V_CTable <span class="token_kw">VARCHAR</span>(<span class="token_num">1000</span>);
+   </span> V_Table_Flag <span class="token_ok"><span class="token_kw">BOOLEAN</span></span> <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_num">0</span>;
+   </span> V_Data_Flag <span class="token_ok"><span class="token_kw">BOOLEAN</span></span> <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_num">0</span>;<span class="token_ok">
+v_handler_invoked TEXT;
+v_SQL8 TEXT;
+v_sql TEXT;
+v_SQL1 TEXT;
+v_SQL2 TEXT;
+</span><span class="token_ok">
+</span><span class="token_kw"><span class="token_ok">BEGIN</span></span>
+    
+	<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		</span><span class="token_ok">v_handler_invoked</span> <span class="token_ok">:</span>= <span class="token_num">1</span>;
+	<span class="token_error"><span class="token_kw">END</span></span>;
+    
+	<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>,<span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@Var_Msg = <span class="token_error">MESSAGE_TEXT</span>;
+		<span class="token_kw">ROLLBACK</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName,Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'JHS_Generate_GuestCode'</span>, @Var_Msg);
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status", @Var_Msg <span class="token_kw">AS</span> "Message";
+	<span class="token_error"><span class="token_kw">END</span></span>;
+    
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span>  N_ID, NumPrefix, MaxNumber, NextCodePrefix 
+    <span class="token_kw">INTO</span> V_N_ID, V_NumPrefix, V_MaxNumber, V_NextCodePrefix 
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> NumberGenerator 
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> IsRunningCode = <span class="token_num">1</span> <span class="token_kw">AND</span> NumCategory = <span class="token_str">'GuestCode'</span> <span class="token_kw">AND</span> RecordStatus = <span class="token_str">'A'</span> 
+    <span class="token_kw">ORDER</span> <span class="token_kw">BY</span> N_ID <span class="token_kw">DESC</span>
+    <span class="token_error">LIMIT</span> <span class="token_error"><span class="token_num">1</span></span>;
+    
+    </span>V_TableName <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(<span class="token_str">'GuestCodeGeneration_'</span>, V_NumPrefix);
+
+	</span>V_TExists <span class="token_ok">:</span>= EXISTS <span class="token_error">(</span>SELECT <span class="token_str">'X'</span> <span class="token_error">FROM</span> information_schema.tables WHERE table_schema <span class="token_error">=</span> <span class="token_str">'JMTK_6_12'</span> <span class="token_kw">AND</span> table_name <span class="token_error">=</span> V_TableName<span class="token_error">)</span>;
+    
+    <span class="token_kw">IF</span>(V_TExists = <span class="token_num">1</span>) <span class="token_kw">THEN</span>
+    <span class="token_kw">BEGIN</span>
+		</span><span class="token_ok">v_SQL8</span><span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(<span class="token_str">'SELECT MAX(TG_ID) INTO @V_TG_ID FROM '</span>,V_TableName);
+
+		<span class="token_error"><span class="token_kw">EXECUTE</span></span> <span class="token_error">s8</span>;
+		<span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s8;
+        
+        <span class="token_kw">IF</span>(@V_TG_ID = V_MaxNumber)  <span class="token_kw">THEN</span>
+		<span class="token_kw">BEGIN</span>
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_error"><span class="token_func">IFNULL</span></span>(N_ID, <span class="token_num">0</span>) <span class="token_kw">INTO</span> D_N_ID
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> NumberGenerator 
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> NumPrefix = V_NextCodePrefix <span class="token_kw">AND</span> NumCategory = <span class="token_str">'GuestCode'</span> <span class="token_kw">AND</span> RecordStatus = <span class="token_str">'A'</span> <span class="token_error">LIMIT</span> <span class="token_error"><span class="token_num">1</span></span>;
+				
+			<span class="token_kw">IF</span>(<span class="token_error"><span class="token_func">IFNULL</span></span>(D_N_ID, <span class="token_num">0</span>) &lt;&gt; <span class="token_num">0</span>) <span class="token_kw">THEN</span>
+			<span class="token_kw">BEGIN</span>
+				</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span>;
+				<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> NumberGenerator
+				<span class="token_kw">SET</span> IsRunningCode = <span class="token_num">1</span>
+				<span class="token_kw">WHERE</span> N_ID = D_N_ID;     
+			<span class="token_kw">END</span><span class="token_error">;</span>
+            <span class="token_kw">END</span> <span class="token_kw">IF</span>;
+			
+			</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span>;			
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span>  NumberGenerator
+			<span class="token_kw">SET</span> IsMaxReached = <span class="token_num">1</span>,
+				IsRunningCode = <span class="token_num">0</span>
+			<span class="token_kw">WHERE</span> N_ID = V_N_ID;
+
+			</span>V_TableName <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(<span class="token_str">'GuestCodeGeneration_'</span>, V_NextCodePrefix);
+			</span>V_NumPrefix <span class="token_ok">:</span>= V_NextCodePrefix;
+			</span>V_Table_Flag <span class="token_ok">:</span>= <span class="token_num">1</span>;
+		<span class="token_kw">END</span><span class="token_error">;</span>
+		<span class="token_kw">ELSE</span>
+		<span class="token_kw">BEGIN</span>
+			</span>V_Data_Flag <span class="token_ok">:</span>= <span class="token_num">1</span>;   
+		<span class="token_kw">END</span><span class="token_error">;</span>
+		<span class="token_kw">END</span> <span class="token_kw">IF</span>;
+    <span class="token_kw">END</span><span class="token_error">;</span>
+    <span class="token_kw">ELSE</span>
+    <span class="token_kw">BEGIN</span>
+		</span>V_TableName <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(<span class="token_str">'GuestCodeGeneration_'</span>, V_NumPrefix);
+		</span>V_Table_Flag <span class="token_ok">:</span>= <span class="token_num">1</span>;
+    <span class="token_kw">END</span><span class="token_error">;</span>
+    <span class="token_kw">END</span> <span class="token_kw">IF</span>;  
+    
+    <span class="token_kw">IF</span>(V_Table_Flag = <span class="token_num">1</span>) <span class="token_kw">THEN</span>
+    <span class="token_kw">BEGIN</span>
+		</span><span class="token_ok">v_sql</span> <span class="token_ok">:</span>= <span class="token_func">CONCAT</span> (<span class="token_str">'CREATE TABLE '</span> ,V_TableName,<span class="token_str">'(
+		`TG_ID` BIGINT NOT NULL AUTO_INCREMENT,
+		`NumPrefix` varchar(50) DEFAULT NULL,
+		`GeneratedGuestCode` varchar(50) DEFAULT NULL,
+		PRIMARY KEY (`TG_ID`),
+		UNIQUE KEY `GeneratedGuestCode_UNIQUE` (`GeneratedGuestCode`)
+		) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci'</span>);
+
+		<span class="token_error"><span class="token_kw">EXECUTE</span></span> <span class="token_error">s</span>;
+		<span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s;
+        
+        </span>V_Data_Flag <span class="token_ok">:</span>= <span class="token_num">1</span>;
+    <span class="token_kw">END</span><span class="token_error">;</span>
+    <span class="token_kw">END</span> <span class="token_kw">IF</span>;
+    
+    <span class="token_kw">IF</span>(V_Data_Flag = <span class="token_num">1</span>) <span class="token_kw">THEN</span>
+    <span class="token_kw">BEGIN</span>
+		<span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;
+			</span><span class="token_ok">v_SQL1</span> <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(<span class="token_str">'INSERT INTO '</span>, V_TableName, <span class="token_str">'(NumPrefix) VALUES('</span>,"'", V_NumPrefix, "'",<span class="token_str">')'</span>);
+
+			<span class="token_error"><span class="token_kw">EXECUTE</span></span> <span class="token_error">s1</span>;
+			<span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s1;
+			
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_udf">LAST_INSERT_ID</span>() <span class="token_kw">INTO</span> V_LastIID;
+			
+			</span>V_GuestCode <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(V_NumPrefix,<span class="token_error"><span class="token_func">LPAD</span></span>(V_LastIID, <span class="token_num">6</span>, <span class="token_num">0</span>));
+			
+			</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span>;
+			</span><span class="token_ok">v_SQL2</span> <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(<span class="token_str">'UPDATE '</span>, V_TableName, <span class="token_str">' SET GeneratedGuestCode = '</span>,"'", V_GuestCode, "'",<span class="token_str">' WHERE TG_ID = '</span>, V_LastIID);
+
+			<span class="token_error"><span class="token_kw">EXECUTE</span></span> <span class="token_error">s2</span>;
+			<span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s2;
+            
+			<span class="token_kw"><span class="token_ok">OPEN cur FOR </span></span><span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">200</span> <span class="token_kw">AS</span> "Status", "Success" <span class="token_kw">AS</span> "Message", V_GuestCode <span class="token_kw">AS</span> "GuestCode";	
+        <span class="token_kw">COMMIT</span>;
+    <span class="token_kw">END</span><span class="token_error">;</span>
+    <span class="token_kw">END</span> <span class="token_kw">IF</span>;
+
+<span class="token_kw">END</span><span class="token_kw"><span class="token_ok">;</span></span><span class="token_ok">
+</span><span class="token_kw"><span class="token_ok">$$ LANGUAGE</span></span><span class="token_kw"><span class="token_ok"> plpgsql;</span></span></pre></td></tr>
+</tbody></table><a name="top_statements_by_type_table_Stored_Procedure_issues"></a><p>Stored Procedure - Issues</p><table class="snippet_tab"><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpuhtidvn7.sql:46</td><td><pre><span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s8</pre></td></tr>
+<tr><td>2</td><td>tmpuhtidvn7.sql:97</td><td><pre><span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s</pre></td></tr>
+<tr><td>3</td><td>tmpuhtidvn7.sql:109</td><td><pre><span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s1</pre></td></tr>
+<tr><td>4</td><td>tmpuhtidvn7.sql:119</td><td><pre><span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s2</pre></td></tr>
+<tr><td>5</td><td>tmpuhtidvn7.sql:16</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td>6</td><td>tmpuhtidvn7.sql:21</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>,<span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@Var_Msg = <span class="token_error">MESSAGE_TEXT</span>;
+		<span class="token_kw">ROLLBACK</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName,Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'JHS_Generate_GuestCode'</span>, @Var_Msg);
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status", @Var_Msg <span class="token_kw">AS</span> "Message";
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td>7</td><td>tmpuhtidvn7.sql:50</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(N_ID, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>8</td><td>tmpuhtidvn7.sql:54</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(D_N_ID, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>9</td><td>tmpuhtidvn7.sql:113</td><td><pre><span class="token_error"><span class="token_kw">LPAD</span></span>(V_LastIID, <span class="token_num">6</span>, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>10</td><td>tmpuhtidvn7.sql:44</td><td><pre><span class="token_ok">PREPARE</span> <span class="token_ok">s8</span> <span class="token_ok"><span class="token_kw">FROM</span></span> <span class="token_ok">@SQL8</span><span class="token_ok">;</span></pre></td></tr>
+<tr><td>11</td><td>tmpuhtidvn7.sql:95</td><td><pre><span class="token_ok">PREPARE</span> <span class="token_ok">s</span> <span class="token_ok"><span class="token_kw">FROM</span></span> <span class="token_ok">@sql</span><span class="token_ok">;</span></pre></td></tr>
+<tr><td>12</td><td>tmpuhtidvn7.sql:107</td><td><pre><span class="token_ok">PREPARE</span> <span class="token_ok">s1</span> <span class="token_ok"><span class="token_kw">FROM</span></span> <span class="token_ok">@SQL1</span><span class="token_ok">;</span></pre></td></tr>
+<tr><td>13</td><td>tmpuhtidvn7.sql:117</td><td><pre><span class="token_ok">PREPARE</span> <span class="token_ok">s2</span> <span class="token_ok"><span class="token_kw">FROM</span></span> <span class="token_ok">@SQL2</span><span class="token_ok">;</span></pre></td></tr>
+<tr><td>14</td><td>tmpuhtidvn7.sql:105</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+</table>
+
+
+<!------------------------------->
+
+<h2>All SQL Statements</h2>
+
+<p>Note that some statements can be nested within others (CREATE TABLE or INSERT inside CREATE PROCEDURE i.e. so issues, lines and other metrics cannot be summed): </p>
+<a name="statements_table_COMMIT"></a><p>COMMIT - Commit transaction</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:122) */</span>
+<span class="token_kw">COMMIT</span></pre></td><td valign="top"><pre> 
+<span class="token_kw">COMMIT</span></pre></td></tr>
+</tbody></table><a name="statements_table_CREATE_PROCEDURE"></a><p>CREATE PROCEDURE - Create procedure</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:1) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">CREATE</span></span></span><span class="tooltiptext"><b>CREATE</b> - Create procedure</span></span> <span class="token_ok">DEFINER</span><span class="token_ok">=</span><span class="token_ok">`JMTK`</span><span class="token_ok">@</span><span class="token_ok">`%`</span> <span class="token_kw">PROCEDURE</span> <span class="token_ok">`JHS_Generate_GuestCode`</span>()
+<span class="token_ok"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_GuestCode <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>);
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_N_ID   <span class="token_kw">BIGINT</span>;
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> D_N_ID   <span class="token_kw">BIGINT</span> <span class="token_error"><span class="token_kw">DEFAULT</span></span> NULL;
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_MaxNumber <span class="token_kw">BIGINT</span>;
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_NextCodePrefix <span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>);
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_NumPrefix <span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>);
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DEClARE</span></span></span><span class="tooltiptext"><b>DEClARE</b> - Declare variable</span></span> V_TableName <span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>);
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_LastIID <span class="token_kw">BIGINT</span>;
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_TExists <span class="token_ok"><span class="token_kw">BIT</span></span>; 
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_CTable <span class="token_kw">VARCHAR</span>(<span class="token_num">1000</span>);
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_Table_Flag <span class="token_ok"><span class="token_kw">BIT</span></span> <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_num">0</span>;
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_Data_Flag <span class="token_ok"><span class="token_kw">BIT</span></span> <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_num">0</span>;
+    
+	<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+	<span class="token_error"><span class="token_kw">END</span></span>;
+    
+	<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>,<span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@Var_Msg = <span class="token_error">MESSAGE_TEXT</span>;
+		<span class="token_kw">ROLLBACK</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName,Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'JHS_Generate_GuestCode'</span>, @Var_Msg);
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status", @Var_Msg <span class="token_kw">AS</span> "Message";
+	<span class="token_error"><span class="token_kw">END</span></span>;
+    
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span>  N_ID, NumPrefix, MaxNumber, NextCodePrefix 
+    <span class="token_kw">INTO</span> V_N_ID, V_NumPrefix, V_MaxNumber, V_NextCodePrefix 
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> NumberGenerator 
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> IsRunningCode = <span class="token_num">1</span> <span class="token_kw">AND</span> NumCategory = <span class="token_str">'GuestCode'</span> <span class="token_kw">AND</span> RecordStatus = <span class="token_str">'A'</span> 
+    <span class="token_kw">ORDER</span> <span class="token_kw">BY</span> N_ID <span class="token_kw">DESC</span>
+    <span class="token_error">LIMIT</span> <span class="token_error"><span class="token_num">1</span></span>;
+    
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_TableName = <span class="token_func">CONCAT</span>(<span class="token_str">'GuestCodeGeneration_'</span>, V_NumPrefix);
+
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_TExists = EXISTS <span class="token_error">(</span>SELECT <span class="token_str">'X'</span> <span class="token_error">FROM</span> information_schema.tables WHERE table_schema <span class="token_error">=</span> <span class="token_str">'JMTK_6_12'</span> <span class="token_kw">AND</span> table_name <span class="token_error">=</span> V_TableName<span class="token_error">)</span>;
+    
+    <span class="token_kw">IF</span>(V_TExists = <span class="token_num">1</span>) <span class="token_kw">THEN</span>
+    <span class="token_kw">BEGIN</span>
+		<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@SQL8</span>= <span class="token_func">CONCAT</span>(<span class="token_str">'SELECT MAX(TG_ID) INTO @V_TG_ID FROM '</span>,V_TableName);
+        <span class="token_ok">PREPARE</span> <span class="token_ok">s8</span> <span class="token_ok"><span class="token_kw">FROM</span></span> <span class="token_ok">@SQL8</span><span class="token_ok">;</span>
+		<span class="token_error"><span class="token_kw">EXECUTE</span></span> <span class="token_error">s8</span>;
+		<span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s8;
+        
+        <span class="token_kw">IF</span>(@V_TG_ID = V_MaxNumber)  <span class="token_kw">THEN</span>
+		<span class="token_kw">BEGIN</span>
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_error"><span class="token_func">IFNULL</span></span>(N_ID, <span class="token_num">0</span>) <span class="token_kw">INTO</span> D_N_ID
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> NumberGenerator 
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> NumPrefix = V_NextCodePrefix <span class="token_kw">AND</span> NumCategory = <span class="token_str">'GuestCode'</span> <span class="token_kw">AND</span> RecordStatus = <span class="token_str">'A'</span> <span class="token_error">LIMIT</span> <span class="token_error"><span class="token_num">1</span></span>;
+				
+			<span class="token_kw">IF</span>(<span class="token_error"><span class="token_func">IFNULL</span></span>(D_N_ID, <span class="token_num">0</span>) &lt;&gt; <span class="token_num">0</span>) <span class="token_kw">THEN</span>
+			<span class="token_kw">BEGIN</span>
+				<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span>;
+				<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> NumberGenerator
+				<span class="token_kw">SET</span> IsRunningCode = <span class="token_num">1</span>
+				<span class="token_kw">WHERE</span> N_ID = D_N_ID;     
+			<span class="token_kw">END</span><span class="token_error">;</span>
+            <span class="token_kw">END</span> <span class="token_kw">IF</span>;
+			
+			<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span>;			
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span>  NumberGenerator
+			<span class="token_kw">SET</span> IsMaxReached = <span class="token_num">1</span>,
+				IsRunningCode = <span class="token_num">0</span>
+			<span class="token_kw">WHERE</span> N_ID = V_N_ID;
+
+			<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_TableName = <span class="token_func">CONCAT</span>(<span class="token_str">'GuestCodeGeneration_'</span>, V_NextCodePrefix);
+			<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_NumPrefix = V_NextCodePrefix;
+			<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_Table_Flag = <span class="token_num">1</span>;
+		<span class="token_kw">END</span><span class="token_error">;</span>
+		<span class="token_kw">ELSE</span>
+		<span class="token_kw">BEGIN</span>
+			<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_Data_Flag = <span class="token_num">1</span>;   
+		<span class="token_kw">END</span><span class="token_error">;</span>
+		<span class="token_kw">END</span> <span class="token_kw">IF</span>;
+    <span class="token_kw">END</span><span class="token_error">;</span>
+    <span class="token_kw">ELSE</span>
+    <span class="token_kw">BEGIN</span>
+		<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_TableName = <span class="token_func">CONCAT</span>(<span class="token_str">'GuestCodeGeneration_'</span>, V_NumPrefix);
+		<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_Table_Flag = <span class="token_num">1</span>;
+    <span class="token_kw">END</span><span class="token_error">;</span>
+    <span class="token_kw">END</span> <span class="token_kw">IF</span>;  
+    
+    <span class="token_kw">IF</span>(V_Table_Flag = <span class="token_num">1</span>) <span class="token_kw">THEN</span>
+    <span class="token_kw">BEGIN</span>
+		<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@sql</span> = <span class="token_func">CONCAT</span> (<span class="token_str">'CREATE TABLE '</span> ,V_TableName,<span class="token_str">'(
+		`TG_ID` BIGINT NOT NULL AUTO_INCREMENT,
+		`NumPrefix` varchar(50) DEFAULT NULL,
+		`GeneratedGuestCode` varchar(50) DEFAULT NULL,
+		PRIMARY KEY (`TG_ID`),
+		UNIQUE KEY `GeneratedGuestCode_UNIQUE` (`GeneratedGuestCode`)
+		) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci'</span>);
+		<span class="token_ok">PREPARE</span> <span class="token_ok">s</span> <span class="token_ok"><span class="token_kw">FROM</span></span> <span class="token_ok">@sql</span><span class="token_ok">;</span>
+		<span class="token_error"><span class="token_kw">EXECUTE</span></span> <span class="token_error">s</span>;
+		<span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s;
+        
+        <span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_Data_Flag = <span class="token_num">1</span>;
+    <span class="token_kw">END</span><span class="token_error">;</span>
+    <span class="token_kw">END</span> <span class="token_kw">IF</span>;
+    
+    <span class="token_kw">IF</span>(V_Data_Flag = <span class="token_num">1</span>) <span class="token_kw">THEN</span>
+    <span class="token_kw">BEGIN</span>
+		<span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;
+			<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@SQL1</span> = <span class="token_func">CONCAT</span>(<span class="token_str">'INSERT INTO '</span>, V_TableName, <span class="token_str">'(NumPrefix) VALUES('</span>,"'", V_NumPrefix, "'",<span class="token_str">')'</span>);
+			<span class="token_ok">PREPARE</span> <span class="token_ok">s1</span> <span class="token_ok"><span class="token_kw">FROM</span></span> <span class="token_ok">@SQL1</span><span class="token_ok">;</span>
+			<span class="token_error"><span class="token_kw">EXECUTE</span></span> <span class="token_error">s1</span>;
+			<span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s1;
+			
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_udf">LAST_INSERT_ID</span>() <span class="token_kw">INTO</span> V_LastIID;
+			
+			<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_GuestCode = <span class="token_func">CONCAT</span>(V_NumPrefix,<span class="token_error"><span class="token_func">LPAD</span></span>(V_LastIID, <span class="token_num">6</span>, <span class="token_num">0</span>));
+			
+			<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span>;
+			<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@SQL2</span> = <span class="token_func">CONCAT</span>(<span class="token_str">'UPDATE '</span>, V_TableName, <span class="token_str">' SET GeneratedGuestCode = '</span>,"'", V_GuestCode, "'",<span class="token_str">' WHERE TG_ID = '</span>, V_LastIID);
+			<span class="token_ok">PREPARE</span> <span class="token_ok">s2</span> <span class="token_ok"><span class="token_kw">FROM</span></span> <span class="token_ok">@SQL2</span><span class="token_ok">;</span>
+			<span class="token_error"><span class="token_kw">EXECUTE</span></span> <span class="token_error">s2</span>;
+			<span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s2;
+            
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">200</span> <span class="token_kw">AS</span> "Status", "Success" <span class="token_kw">AS</span> "Message", V_GuestCode <span class="token_kw">AS</span> "GuestCode";	
+        <span class="token_kw">COMMIT</span>;
+    <span class="token_kw">END</span><span class="token_error">;</span>
+    <span class="token_kw">END</span> <span class="token_kw">IF</span>;
+
+<span class="token_kw">END</span></pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">CREATE OR REPLACE</span></span></span><span class="tooltiptext"><b>CREATE</b> - Create procedure</span></span>  <span class="token_kw">PROCEDURE</span> <span class="token_ok">JHS_Generate_GuestCode</span>(<span class="token_kw"><span class="token_ok">IN OUT </span></span><span class="token_ok">cur</span><span class="token_kw"><span class="token_ok"> REFCURSOR</span></span>)
+<span class="token_kw"><span class="token_ok">AS $$
+</span></span>
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_GuestCode <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>);
+   </span> V_N_ID   <span class="token_kw">BIGINT</span>;
+   </span> D_N_ID   <span class="token_kw">BIGINT</span> <span class="token_error"><span class="token_kw">DEFAULT</span></span> NULL;
+   </span> V_MaxNumber <span class="token_kw">BIGINT</span>;
+   </span> V_NextCodePrefix <span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>);
+</span> V_NumPrefix <span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>);
+   </span> V_TableName <span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>);
+   </span> V_LastIID <span class="token_kw">BIGINT</span>;
+   </span> V_TExists <span class="token_ok"><span class="token_kw">BOOLEAN</span></span>; 
+   </span> V_CTable <span class="token_kw">VARCHAR</span>(<span class="token_num">1000</span>);
+   </span> V_Table_Flag <span class="token_ok"><span class="token_kw">BOOLEAN</span></span> <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_num">0</span>;
+   </span> V_Data_Flag <span class="token_ok"><span class="token_kw">BOOLEAN</span></span> <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_num">0</span>;<span class="token_ok">
+v_handler_invoked TEXT;
+v_SQL8 TEXT;
+v_sql TEXT;
+v_SQL1 TEXT;
+v_SQL2 TEXT;
+</span><span class="token_ok">
+</span><span class="token_kw"><span class="token_ok">BEGIN</span></span>
+    
+	<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		</span><span class="token_ok">v_handler_invoked</span> <span class="token_ok">:</span>= <span class="token_num">1</span>;
+	<span class="token_error"><span class="token_kw">END</span></span>;
+    
+	<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>,<span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@Var_Msg = <span class="token_error">MESSAGE_TEXT</span>;
+		<span class="token_kw">ROLLBACK</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName,Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'JHS_Generate_GuestCode'</span>, @Var_Msg);
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status", @Var_Msg <span class="token_kw">AS</span> "Message";
+	<span class="token_error"><span class="token_kw">END</span></span>;
+    
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span>  N_ID, NumPrefix, MaxNumber, NextCodePrefix 
+    <span class="token_kw">INTO</span> V_N_ID, V_NumPrefix, V_MaxNumber, V_NextCodePrefix 
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> NumberGenerator 
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> IsRunningCode = <span class="token_num">1</span> <span class="token_kw">AND</span> NumCategory = <span class="token_str">'GuestCode'</span> <span class="token_kw">AND</span> RecordStatus = <span class="token_str">'A'</span> 
+    <span class="token_kw">ORDER</span> <span class="token_kw">BY</span> N_ID <span class="token_kw">DESC</span>
+    <span class="token_error">LIMIT</span> <span class="token_error"><span class="token_num">1</span></span>;
+    
+    </span>V_TableName <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(<span class="token_str">'GuestCodeGeneration_'</span>, V_NumPrefix);
+
+	</span>V_TExists <span class="token_ok">:</span>= EXISTS <span class="token_error">(</span>SELECT <span class="token_str">'X'</span> <span class="token_error">FROM</span> information_schema.tables WHERE table_schema <span class="token_error">=</span> <span class="token_str">'JMTK_6_12'</span> <span class="token_kw">AND</span> table_name <span class="token_error">=</span> V_TableName<span class="token_error">)</span>;
+    
+    <span class="token_kw">IF</span>(V_TExists = <span class="token_num">1</span>) <span class="token_kw">THEN</span>
+    <span class="token_kw">BEGIN</span>
+		</span><span class="token_ok">v_SQL8</span><span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(<span class="token_str">'SELECT MAX(TG_ID) INTO @V_TG_ID FROM '</span>,V_TableName);
+
+		<span class="token_error"><span class="token_kw">EXECUTE</span></span> <span class="token_error">s8</span>;
+		<span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s8;
+        
+        <span class="token_kw">IF</span>(@V_TG_ID = V_MaxNumber)  <span class="token_kw">THEN</span>
+		<span class="token_kw">BEGIN</span>
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_error"><span class="token_func">IFNULL</span></span>(N_ID, <span class="token_num">0</span>) <span class="token_kw">INTO</span> D_N_ID
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> NumberGenerator 
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> NumPrefix = V_NextCodePrefix <span class="token_kw">AND</span> NumCategory = <span class="token_str">'GuestCode'</span> <span class="token_kw">AND</span> RecordStatus = <span class="token_str">'A'</span> <span class="token_error">LIMIT</span> <span class="token_error"><span class="token_num">1</span></span>;
+				
+			<span class="token_kw">IF</span>(<span class="token_error"><span class="token_func">IFNULL</span></span>(D_N_ID, <span class="token_num">0</span>) &lt;&gt; <span class="token_num">0</span>) <span class="token_kw">THEN</span>
+			<span class="token_kw">BEGIN</span>
+				</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span>;
+				<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> NumberGenerator
+				<span class="token_kw">SET</span> IsRunningCode = <span class="token_num">1</span>
+				<span class="token_kw">WHERE</span> N_ID = D_N_ID;     
+			<span class="token_kw">END</span><span class="token_error">;</span>
+            <span class="token_kw">END</span> <span class="token_kw">IF</span>;
+			
+			</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span>;			
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span>  NumberGenerator
+			<span class="token_kw">SET</span> IsMaxReached = <span class="token_num">1</span>,
+				IsRunningCode = <span class="token_num">0</span>
+			<span class="token_kw">WHERE</span> N_ID = V_N_ID;
+
+			</span>V_TableName <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(<span class="token_str">'GuestCodeGeneration_'</span>, V_NextCodePrefix);
+			</span>V_NumPrefix <span class="token_ok">:</span>= V_NextCodePrefix;
+			</span>V_Table_Flag <span class="token_ok">:</span>= <span class="token_num">1</span>;
+		<span class="token_kw">END</span><span class="token_error">;</span>
+		<span class="token_kw">ELSE</span>
+		<span class="token_kw">BEGIN</span>
+			</span>V_Data_Flag <span class="token_ok">:</span>= <span class="token_num">1</span>;   
+		<span class="token_kw">END</span><span class="token_error">;</span>
+		<span class="token_kw">END</span> <span class="token_kw">IF</span>;
+    <span class="token_kw">END</span><span class="token_error">;</span>
+    <span class="token_kw">ELSE</span>
+    <span class="token_kw">BEGIN</span>
+		</span>V_TableName <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(<span class="token_str">'GuestCodeGeneration_'</span>, V_NumPrefix);
+		</span>V_Table_Flag <span class="token_ok">:</span>= <span class="token_num">1</span>;
+    <span class="token_kw">END</span><span class="token_error">;</span>
+    <span class="token_kw">END</span> <span class="token_kw">IF</span>;  
+    
+    <span class="token_kw">IF</span>(V_Table_Flag = <span class="token_num">1</span>) <span class="token_kw">THEN</span>
+    <span class="token_kw">BEGIN</span>
+		</span><span class="token_ok">v_sql</span> <span class="token_ok">:</span>= <span class="token_func">CONCAT</span> (<span class="token_str">'CREATE TABLE '</span> ,V_TableName,<span class="token_str">'(
+		`TG_ID` BIGINT NOT NULL AUTO_INCREMENT,
+		`NumPrefix` varchar(50) DEFAULT NULL,
+		`GeneratedGuestCode` varchar(50) DEFAULT NULL,
+		PRIMARY KEY (`TG_ID`),
+		UNIQUE KEY `GeneratedGuestCode_UNIQUE` (`GeneratedGuestCode`)
+		) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci'</span>);
+
+		<span class="token_error"><span class="token_kw">EXECUTE</span></span> <span class="token_error">s</span>;
+		<span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s;
+        
+        </span>V_Data_Flag <span class="token_ok">:</span>= <span class="token_num">1</span>;
+    <span class="token_kw">END</span><span class="token_error">;</span>
+    <span class="token_kw">END</span> <span class="token_kw">IF</span>;
+    
+    <span class="token_kw">IF</span>(V_Data_Flag = <span class="token_num">1</span>) <span class="token_kw">THEN</span>
+    <span class="token_kw">BEGIN</span>
+		<span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;
+			</span><span class="token_ok">v_SQL1</span> <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(<span class="token_str">'INSERT INTO '</span>, V_TableName, <span class="token_str">'(NumPrefix) VALUES('</span>,"'", V_NumPrefix, "'",<span class="token_str">')'</span>);
+
+			<span class="token_error"><span class="token_kw">EXECUTE</span></span> <span class="token_error">s1</span>;
+			<span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s1;
+			
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_udf">LAST_INSERT_ID</span>() <span class="token_kw">INTO</span> V_LastIID;
+			
+			</span>V_GuestCode <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(V_NumPrefix,<span class="token_error"><span class="token_func">LPAD</span></span>(V_LastIID, <span class="token_num">6</span>, <span class="token_num">0</span>));
+			
+			</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span>;
+			</span><span class="token_ok">v_SQL2</span> <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(<span class="token_str">'UPDATE '</span>, V_TableName, <span class="token_str">' SET GeneratedGuestCode = '</span>,"'", V_GuestCode, "'",<span class="token_str">' WHERE TG_ID = '</span>, V_LastIID);
+
+			<span class="token_error"><span class="token_kw">EXECUTE</span></span> <span class="token_error">s2</span>;
+			<span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s2;
+            
+			<span class="token_kw"><span class="token_ok">OPEN cur FOR </span></span><span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">200</span> <span class="token_kw">AS</span> "Status", "Success" <span class="token_kw">AS</span> "Message", V_GuestCode <span class="token_kw">AS</span> "GuestCode";	
+        <span class="token_kw">COMMIT</span>;
+    <span class="token_kw">END</span><span class="token_error">;</span>
+    <span class="token_kw">END</span> <span class="token_kw">IF</span>;
+
+<span class="token_kw">END</span><span class="token_kw"><span class="token_ok">;</span></span><span class="token_ok">
+</span><span class="token_kw"><span class="token_ok">$$ LANGUAGE</span></span><span class="token_kw"><span class="token_ok"> plpgsql;</span></span></pre></td></tr>
+</tbody></table><a name="statements_table_CREATE_PROCEDURE_issues"></a><p>CREATE PROCEDURE - Create procedure - Issues</p><table class="snippet_tab"><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpuhtidvn7.sql:46</td><td><pre><span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s8</pre></td></tr>
+<tr><td>2</td><td>tmpuhtidvn7.sql:97</td><td><pre><span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s</pre></td></tr>
+<tr><td>3</td><td>tmpuhtidvn7.sql:109</td><td><pre><span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s1</pre></td></tr>
+<tr><td>4</td><td>tmpuhtidvn7.sql:119</td><td><pre><span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s2</pre></td></tr>
+<tr><td>5</td><td>tmpuhtidvn7.sql:16</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td>6</td><td>tmpuhtidvn7.sql:21</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>,<span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@Var_Msg = <span class="token_error">MESSAGE_TEXT</span>;
+		<span class="token_kw">ROLLBACK</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName,Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'JHS_Generate_GuestCode'</span>, @Var_Msg);
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status", @Var_Msg <span class="token_kw">AS</span> "Message";
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td>7</td><td>tmpuhtidvn7.sql:50</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(N_ID, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>8</td><td>tmpuhtidvn7.sql:54</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(D_N_ID, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>9</td><td>tmpuhtidvn7.sql:113</td><td><pre><span class="token_error"><span class="token_kw">LPAD</span></span>(V_LastIID, <span class="token_num">6</span>, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>10</td><td>tmpuhtidvn7.sql:44</td><td><pre><span class="token_ok">PREPARE</span> <span class="token_ok">s8</span> <span class="token_ok"><span class="token_kw">FROM</span></span> <span class="token_ok">@SQL8</span><span class="token_ok">;</span></pre></td></tr>
+<tr><td>11</td><td>tmpuhtidvn7.sql:95</td><td><pre><span class="token_ok">PREPARE</span> <span class="token_ok">s</span> <span class="token_ok"><span class="token_kw">FROM</span></span> <span class="token_ok">@sql</span><span class="token_ok">;</span></pre></td></tr>
+<tr><td>12</td><td>tmpuhtidvn7.sql:107</td><td><pre><span class="token_ok">PREPARE</span> <span class="token_ok">s1</span> <span class="token_ok"><span class="token_kw">FROM</span></span> <span class="token_ok">@SQL1</span><span class="token_ok">;</span></pre></td></tr>
+<tr><td>13</td><td>tmpuhtidvn7.sql:117</td><td><pre><span class="token_ok">PREPARE</span> <span class="token_ok">s2</span> <span class="token_ok"><span class="token_kw">FROM</span></span> <span class="token_ok">@SQL2</span><span class="token_ok">;</span></pre></td></tr>
+<tr><td>14</td><td>tmpuhtidvn7.sql:105</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+</table><a name="statements_table_INSERT"></a><p>INSERT - Insert rows</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:26) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName,Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'JHS_Generate_GuestCode'</span>, @Var_Msg);</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName,Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'JHS_Generate_GuestCode'</span>, @Var_Msg);</pre></td></tr>
+</tbody></table><a name="statements_table_ROLLBACK"></a><p>ROLLBACK - Rollback transaction</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:25) */</span>
+<span class="token_kw">ROLLBACK</span></pre></td><td valign="top"><pre> 
+<span class="token_kw">ROLLBACK</span></pre></td></tr>
+</tbody></table><a name="statements_table_SELECT"></a><p>SELECT - Execute query</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:27) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status", @Var_Msg <span class="token_kw">AS</span> "Message"</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status", @Var_Msg <span class="token_kw">AS</span> "Message"</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:30) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span>  N_ID, NumPrefix, MaxNumber, NextCodePrefix 
+    <span class="token_kw">INTO</span> V_N_ID, V_NumPrefix, V_MaxNumber, V_NextCodePrefix 
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> NumberGenerator 
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> IsRunningCode = <span class="token_num">1</span> <span class="token_kw">AND</span> NumCategory = <span class="token_str">'GuestCode'</span> <span class="token_kw">AND</span> RecordStatus = <span class="token_str">'A'</span> 
+    <span class="token_kw">ORDER</span> <span class="token_kw">BY</span> N_ID <span class="token_kw">DESC</span>
+    <span class="token_error">LIMIT</span> <span class="token_error"><span class="token_num">1</span></span></pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span>  N_ID, NumPrefix, MaxNumber, NextCodePrefix 
+    <span class="token_kw">INTO</span> V_N_ID, V_NumPrefix, V_MaxNumber, V_NextCodePrefix 
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> NumberGenerator 
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> IsRunningCode = <span class="token_num">1</span> <span class="token_kw">AND</span> NumCategory = <span class="token_str">'GuestCode'</span> <span class="token_kw">AND</span> RecordStatus = <span class="token_str">'A'</span> 
+    <span class="token_kw">ORDER</span> <span class="token_kw">BY</span> N_ID <span class="token_kw">DESC</span>
+    <span class="token_error">LIMIT</span> <span class="token_error"><span class="token_num">1</span></span></pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:50) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_error"><span class="token_func">IFNULL</span></span>(N_ID, <span class="token_num">0</span>) <span class="token_kw">INTO</span> D_N_ID
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> NumberGenerator 
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> NumPrefix = V_NextCodePrefix <span class="token_kw">AND</span> NumCategory = <span class="token_str">'GuestCode'</span> <span class="token_kw">AND</span> RecordStatus = <span class="token_str">'A'</span> <span class="token_error">LIMIT</span> <span class="token_error"><span class="token_num">1</span></span></pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_error"><span class="token_func">IFNULL</span></span>(N_ID, <span class="token_num">0</span>) <span class="token_kw">INTO</span> D_N_ID
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> NumberGenerator 
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> NumPrefix = V_NextCodePrefix <span class="token_kw">AND</span> NumCategory = <span class="token_str">'GuestCode'</span> <span class="token_kw">AND</span> RecordStatus = <span class="token_str">'A'</span> <span class="token_error">LIMIT</span> <span class="token_error"><span class="token_num">1</span></span></pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:111) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_udf">LAST_INSERT_ID</span>() <span class="token_kw">INTO</span> V_LastIID</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_udf">LAST_INSERT_ID</span>() <span class="token_kw">INTO</span> V_LastIID</pre></td></tr>
+<tr><td valign="top">5</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:121) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">200</span> <span class="token_kw">AS</span> "Status", "Success" <span class="token_kw">AS</span> "Message", V_GuestCode <span class="token_kw">AS</span> "GuestCode"</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">200</span> <span class="token_kw">AS</span> "Status", "Success" <span class="token_kw">AS</span> "Message", V_GuestCode <span class="token_kw">AS</span> "GuestCode"</pre></td></tr>
+</tbody></table><a name="statements_table_SELECT_issues"></a><p>SELECT - Execute query - Issues</p><table class="snippet_tab"><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpuhtidvn7.sql:50</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(N_ID, <span class="token_num">0</span>)</pre></td></tr>
+</table><a name="statements_table_START_TRANSACTION"></a><p>START TRANSACTION - Start transaction</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:105) */</span>
+<span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td><td valign="top"><pre> 
+<span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+</tbody></table><a name="statements_table_UPDATE"></a><p>UPDATE - Update rows</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:57) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> NumberGenerator
+				<span class="token_kw">SET</span> IsRunningCode = <span class="token_num">1</span>
+				<span class="token_kw">WHERE</span> N_ID = D_N_ID;</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> NumberGenerator
+				<span class="token_kw">SET</span> IsRunningCode = <span class="token_num">1</span>
+				<span class="token_kw">WHERE</span> N_ID = D_N_ID;</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:64) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span>  NumberGenerator
+			<span class="token_kw">SET</span> IsMaxReached = <span class="token_num">1</span>,
+				IsRunningCode = <span class="token_num">0</span>
+			<span class="token_kw">WHERE</span> N_ID = V_N_ID;</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span>  NumberGenerator
+			<span class="token_kw">SET</span> IsMaxReached = <span class="token_num">1</span>,
+				IsRunningCode = <span class="token_num">0</span>
+			<span class="token_kw">WHERE</span> N_ID = V_N_ID;</pre></td></tr>
+</tbody></table>
+  
+  
+  
+  
+  
+  
+  
+  
+
+
+<!------------------------------->
+
+<h2>Data Types</h2>
+
+<p>All built-in data types:</p><a name="datatypes_table_BIGINT"></a><p>BIGINT - 64-bit integer number</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:4) */</span>
+<span class="token_kw">BIGINT</span></pre></td><td valign="top"><pre> 
+<span class="token_kw">BIGINT</span></pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:5) */</span>
+<span class="token_kw">BIGINT</span></pre></td><td valign="top"><pre> 
+<span class="token_kw">BIGINT</span></pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:6) */</span>
+<span class="token_kw">BIGINT</span></pre></td><td valign="top"><pre> 
+<span class="token_kw">BIGINT</span></pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:10) */</span>
+<span class="token_kw">BIGINT</span></pre></td><td valign="top"><pre> 
+<span class="token_kw">BIGINT</span></pre></td></tr>
+</tbody></table><a name="datatypes_table_BIT"></a><p>BIT - Value of 0, 1 or NULL</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:11) */</span>
+<span class="token_ok"><span class="token_kw">BIT</span></span></pre></td><td valign="top"><pre> 
+<span class="token_ok"><span class="token_kw">BOOLEAN</span></span></pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:13) */</span>
+<span class="token_ok"><span class="token_kw">BIT</span></span></pre></td><td valign="top"><pre> 
+<span class="token_ok"><span class="token_kw">BOOLEAN</span></span></pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:14) */</span>
+<span class="token_ok"><span class="token_kw">BIT</span></span></pre></td><td valign="top"><pre> 
+<span class="token_ok"><span class="token_kw">BOOLEAN</span></span></pre></td></tr>
+</tbody></table><a name="datatypes_table_VARCHAR"></a><p>VARCHAR - Variable-length string</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:3) */</span>
+<span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)</pre></td><td valign="top"><pre> 
+<span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:7) */</span>
+<span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>)</pre></td><td valign="top"><pre> 
+<span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>)</pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:8) */</span>
+<span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>)</pre></td><td valign="top"><pre> 
+<span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>)</pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:9) */</span>
+<span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>)</pre></td><td valign="top"><pre> 
+<span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>)</pre></td></tr>
+<tr><td valign="top">5</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:12) */</span>
+<span class="token_kw">VARCHAR</span>(<span class="token_num">1000</span>)</pre></td><td valign="top"><pre> 
+<span class="token_kw">VARCHAR</span>(<span class="token_num">1000</span>)</pre></td></tr>
+</tbody></table>
+  <p>Built-in data type details:</p><a name="datatype_dtl_table_VARCHAR(<=255)"></a><p>VARCHAR(<=255)</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpuhtidvn7.sql:3</td><td><pre><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)</pre></td></tr>
+<tr><td>2</td><td>tmpuhtidvn7.sql:7</td><td><pre><span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>)</pre></td></tr>
+<tr><td>3</td><td>tmpuhtidvn7.sql:8</td><td><pre><span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>)</pre></td></tr>
+<tr><td>4</td><td>tmpuhtidvn7.sql:9</td><td><pre><span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>)</pre></td></tr>
+</table><a name="datatype_dtl_table_VARCHAR(>255)"></a><p>VARCHAR(>255)</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpuhtidvn7.sql:12</td><td><pre><span class="token_kw">VARCHAR</span>(<span class="token_num">1000</span>)</pre></td></tr>
+</table>
+  
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<h2>Functions</h2>
+
+<p>All built-in functions:</p><a name="builtin_func_table_CONCAT"></a><p>CONCAT - Concatenate strings</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:37) */</span>
+<span class="token_kw">CONCAT</span>(<span class="token_str">'GuestCodeGeneration_'</span>, V_NumPrefix)</pre></td><td valign="top"><pre> 
+<span class="token_kw">CONCAT</span>(<span class="token_str">'GuestCodeGeneration_'</span>, V_NumPrefix)</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:43) */</span>
+<span class="token_kw">CONCAT</span>(<span class="token_str">'SELECT MAX(TG_ID) INTO @V_TG_ID FROM '</span>,V_TableName)</pre></td><td valign="top"><pre> 
+<span class="token_kw">CONCAT</span>(<span class="token_str">'SELECT MAX(TG_ID) INTO @V_TG_ID FROM '</span>,V_TableName)</pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:69) */</span>
+<span class="token_kw">CONCAT</span>(<span class="token_str">'GuestCodeGeneration_'</span>, V_NextCodePrefix)</pre></td><td valign="top"><pre> 
+<span class="token_kw">CONCAT</span>(<span class="token_str">'GuestCodeGeneration_'</span>, V_NextCodePrefix)</pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:81) */</span>
+<span class="token_kw">CONCAT</span>(<span class="token_str">'GuestCodeGeneration_'</span>, V_NumPrefix)</pre></td><td valign="top"><pre> 
+<span class="token_kw">CONCAT</span>(<span class="token_str">'GuestCodeGeneration_'</span>, V_NumPrefix)</pre></td></tr>
+<tr><td valign="top">5</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:88) */</span>
+<span class="token_kw">CONCAT</span> (<span class="token_str">'CREATE TABLE '</span> ,V_TableName,<span class="token_str">'(
+		`TG_ID` BIGINT NOT NULL AUTO_INCREMENT,
+		`NumPrefix` varchar(50) DEFAULT NULL,
+		`GeneratedGuestCode` varchar(50) DEFAULT NULL,
+		PRIMARY KEY (`TG_ID`),
+		UNIQUE KEY `GeneratedGuestCode_UNIQUE` (`GeneratedGuestCode`)
+		) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci'</span>)</pre></td><td valign="top"><pre> 
+<span class="token_kw">CONCAT</span> (<span class="token_str">'CREATE TABLE '</span> ,V_TableName,<span class="token_str">'(
+		`TG_ID` BIGINT NOT NULL AUTO_INCREMENT,
+		`NumPrefix` varchar(50) DEFAULT NULL,
+		`GeneratedGuestCode` varchar(50) DEFAULT NULL,
+		PRIMARY KEY (`TG_ID`),
+		UNIQUE KEY `GeneratedGuestCode_UNIQUE` (`GeneratedGuestCode`)
+		) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci'</span>)</pre></td></tr>
+<tr><td valign="top">6</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:106) */</span>
+<span class="token_kw">CONCAT</span>(<span class="token_str">'INSERT INTO '</span>, V_TableName, <span class="token_str">'(NumPrefix) VALUES('</span>,"'", V_NumPrefix, "'",<span class="token_str">')'</span>)</pre></td><td valign="top"><pre> 
+<span class="token_kw">CONCAT</span>(<span class="token_str">'INSERT INTO '</span>, V_TableName, <span class="token_str">'(NumPrefix) VALUES('</span>,"'", V_NumPrefix, "'",<span class="token_str">')'</span>)</pre></td></tr>
+<tr><td valign="top">7</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:113) */</span>
+<span class="token_kw">CONCAT</span>(V_NumPrefix,<span class="token_error"><span class="token_func">LPAD</span></span>(V_LastIID, <span class="token_num">6</span>, <span class="token_num">0</span>))</pre></td><td valign="top"><pre> 
+<span class="token_kw">CONCAT</span>(V_NumPrefix,<span class="token_error"><span class="token_func">LPAD</span></span>(V_LastIID, <span class="token_num">6</span>, <span class="token_num">0</span>))</pre></td></tr>
+<tr><td valign="top">8</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:116) */</span>
+<span class="token_kw">CONCAT</span>(<span class="token_str">'UPDATE '</span>, V_TableName, <span class="token_str">' SET GeneratedGuestCode = '</span>,"'", V_GuestCode, "'",<span class="token_str">' WHERE TG_ID = '</span>, V_LastIID)</pre></td><td valign="top"><pre> 
+<span class="token_kw">CONCAT</span>(<span class="token_str">'UPDATE '</span>, V_TableName, <span class="token_str">' SET GeneratedGuestCode = '</span>,"'", V_GuestCode, "'",<span class="token_str">' WHERE TG_ID = '</span>, V_LastIID)</pre></td></tr>
+</tbody></table><a name="builtin_func_table_IFNULL"></a><p>IFNULL - Replace NULL value</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:50) */</span>
+<span class="token_error"><span class="token_kw">IFNULL</span></span>(N_ID, <span class="token_num">0</span>)</pre></td><td valign="top"><pre> 
+<span class="token_error"><span class="token_kw">IFNULL</span></span>(N_ID, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:54) */</span>
+<span class="token_error"><span class="token_kw">IFNULL</span></span>(D_N_ID, <span class="token_num">0</span>)</pre></td><td valign="top"><pre> 
+<span class="token_error"><span class="token_kw">IFNULL</span></span>(D_N_ID, <span class="token_num">0</span>)</pre></td></tr>
+</tbody></table><a name="builtin_func_table_LPAD"></a><p>LPAD - Pad the left-side of string</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:113) */</span>
+<span class="token_error"><span class="token_kw">LPAD</span></span>(V_LastIID, <span class="token_num">6</span>, <span class="token_num">0</span>)</pre></td><td valign="top"><pre> 
+<span class="token_error"><span class="token_kw">LPAD</span></span>(V_LastIID, <span class="token_num">6</span>, <span class="token_num">0</span>)</pre></td></tr>
+</tbody></table>
+  
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<h2>Procedural Language Statements</h2>
+
+<p>All procedural SQL statements and constructs:</p><a name="pl_statements_DEALLOCATE_PREPARE"></a><p>DEALLOCATE PREPARE - Deallocate statement</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:46) */</span>
+<span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s8</pre></td><td valign="top"><pre> 
+<span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s8</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:97) */</span>
+<span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s</pre></td><td valign="top"><pre> 
+<span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s</pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:109) */</span>
+<span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s1</pre></td><td valign="top"><pre> 
+<span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s1</pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:119) */</span>
+<span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s2</pre></td><td valign="top"><pre> 
+<span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s2</pre></td></tr>
+</tbody></table><a name="pl_statements_DECLARE_HANDLER"></a><p>DECLARE HANDLER - Declare condition handler</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:16) */</span>
+<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td><td valign="top"><pre> 
+<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		</span><span class="token_ok">v_handler_invoked</span> <span class="token_ok">:</span>= <span class="token_num">1</span>;
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:21) */</span>
+<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>,<span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@Var_Msg = <span class="token_error">MESSAGE_TEXT</span>;
+		<span class="token_kw">ROLLBACK</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName,Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'JHS_Generate_GuestCode'</span>, @Var_Msg);
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status", @Var_Msg <span class="token_kw">AS</span> "Message";
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td><td valign="top"><pre> 
+<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>,<span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@Var_Msg = <span class="token_error">MESSAGE_TEXT</span>;
+		<span class="token_kw">ROLLBACK</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName,Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'JHS_Generate_GuestCode'</span>, @Var_Msg);
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status", @Var_Msg <span class="token_kw">AS</span> "Message";
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+</tbody></table><a name="pl_statements_DECLARE_VAR"></a><p>DECLARE VAR - Declare variable</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:3) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_GuestCode <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>);</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_GuestCode <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>);</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:4) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_N_ID   <span class="token_kw">BIGINT</span>;</pre></td><td valign="top"><pre> 
+</span> V_N_ID   <span class="token_kw">BIGINT</span>;</pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:5) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> D_N_ID   <span class="token_kw">BIGINT</span> <span class="token_error"><span class="token_kw">DEFAULT</span></span> NULL;</pre></td><td valign="top"><pre> 
+</span> D_N_ID   <span class="token_kw">BIGINT</span> <span class="token_error"><span class="token_kw">DEFAULT</span></span> NULL;</pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:6) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_MaxNumber <span class="token_kw">BIGINT</span>;</pre></td><td valign="top"><pre> 
+</span> V_MaxNumber <span class="token_kw">BIGINT</span>;</pre></td></tr>
+<tr><td valign="top">5</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:7) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_NextCodePrefix <span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>);</pre></td><td valign="top"><pre> 
+</span> V_NextCodePrefix <span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>);</pre></td></tr>
+<tr><td valign="top">6</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:8) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_NumPrefix <span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>);</pre></td><td valign="top"><pre> 
+</span> V_NumPrefix <span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>);</pre></td></tr>
+<tr><td valign="top">7</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:9) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DEClARE</span></span></span><span class="tooltiptext"><b>DEClARE</b> - Declare variable</span></span> V_TableName <span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>);</pre></td><td valign="top"><pre> 
+</span> V_TableName <span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>);</pre></td></tr>
+<tr><td valign="top">8</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:10) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_LastIID <span class="token_kw">BIGINT</span>;</pre></td><td valign="top"><pre> 
+</span> V_LastIID <span class="token_kw">BIGINT</span>;</pre></td></tr>
+<tr><td valign="top">9</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:11) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_TExists <span class="token_ok"><span class="token_kw">BIT</span></span>;</pre></td><td valign="top"><pre> 
+</span> V_TExists <span class="token_ok"><span class="token_kw">BOOLEAN</span></span>;</pre></td></tr>
+<tr><td valign="top">10</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:12) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_CTable <span class="token_kw">VARCHAR</span>(<span class="token_num">1000</span>);</pre></td><td valign="top"><pre> 
+</span> V_CTable <span class="token_kw">VARCHAR</span>(<span class="token_num">1000</span>);</pre></td></tr>
+<tr><td valign="top">11</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:13) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_Table_Flag <span class="token_ok"><span class="token_kw">BIT</span></span> <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_num">0</span>;</pre></td><td valign="top"><pre> 
+</span> V_Table_Flag <span class="token_ok"><span class="token_kw">BOOLEAN</span></span> <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_num">0</span>;</pre></td></tr>
+<tr><td valign="top">12</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:14) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_Data_Flag <span class="token_ok"><span class="token_kw">BIT</span></span> <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_num">0</span>;</pre></td><td valign="top"><pre> 
+</span> V_Data_Flag <span class="token_ok"><span class="token_kw">BOOLEAN</span></span> <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_num">0</span>;</pre></td></tr>
+</tbody></table><a name="pl_statements_GET_DIAGNOSTICS"></a><p>GET DIAGNOSTICS - Get information</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:23) */</span>
+<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@Var_Msg = <span class="token_error">MESSAGE_TEXT</span></pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@Var_Msg = <span class="token_error">MESSAGE_TEXT</span></pre></td></tr>
+</tbody></table><a name="pl_statements_IF"></a><p>IF - IF statement</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:54) */</span>
+<span class="token_kw">IF</span>(<span class="token_error"><span class="token_func">IFNULL</span></span>(D_N_ID, <span class="token_num">0</span>) &lt;&gt; <span class="token_num">0</span>) <span class="token_kw">THEN</span>
+			<span class="token_kw">BEGIN</span>
+				<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span>;
+				<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> NumberGenerator
+				<span class="token_kw">SET</span> IsRunningCode = <span class="token_num">1</span>
+				<span class="token_kw">WHERE</span> N_ID = D_N_ID;     
+			<span class="token_kw">END</span><span class="token_error">;</span>
+            <span class="token_kw">END</span> <span class="token_kw">IF</span>;</pre></td><td valign="top"><pre> 
+<span class="token_kw">IF</span>(<span class="token_error"><span class="token_func">IFNULL</span></span>(D_N_ID, <span class="token_num">0</span>) &lt;&gt; <span class="token_num">0</span>) <span class="token_kw">THEN</span>
+			<span class="token_kw">BEGIN</span>
+				</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span>;
+				<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> NumberGenerator
+				<span class="token_kw">SET</span> IsRunningCode = <span class="token_num">1</span>
+				<span class="token_kw">WHERE</span> N_ID = D_N_ID;     
+			<span class="token_kw">END</span><span class="token_error">;</span>
+            <span class="token_kw">END</span> <span class="token_kw">IF</span>;</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:48) */</span>
+<span class="token_kw">IF</span>(@V_TG_ID = V_MaxNumber)  <span class="token_kw">THEN</span>
+		<span class="token_kw">BEGIN</span>
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_error"><span class="token_func">IFNULL</span></span>(N_ID, <span class="token_num">0</span>) <span class="token_kw">INTO</span> D_N_ID
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> NumberGenerator 
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> NumPrefix = V_NextCodePrefix <span class="token_kw">AND</span> NumCategory = <span class="token_str">'GuestCode'</span> <span class="token_kw">AND</span> RecordStatus = <span class="token_str">'A'</span> <span class="token_error">LIMIT</span> <span class="token_error"><span class="token_num">1</span></span>;
+				
+			<span class="token_kw">IF</span>(<span class="token_error"><span class="token_func">IFNULL</span></span>(D_N_ID, <span class="token_num">0</span>) &lt;&gt; <span class="token_num">0</span>) <span class="token_kw">THEN</span>
+			<span class="token_kw">BEGIN</span>
+				<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span>;
+				<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> NumberGenerator
+				<span class="token_kw">SET</span> IsRunningCode = <span class="token_num">1</span>
+				<span class="token_kw">WHERE</span> N_ID = D_N_ID;     
+			<span class="token_kw">END</span><span class="token_error">;</span>
+            <span class="token_kw">END</span> <span class="token_kw">IF</span>;
+			
+			<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span>;			
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span>  NumberGenerator
+			<span class="token_kw">SET</span> IsMaxReached = <span class="token_num">1</span>,
+				IsRunningCode = <span class="token_num">0</span>
+			<span class="token_kw">WHERE</span> N_ID = V_N_ID;
+
+			<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_TableName = <span class="token_func">CONCAT</span>(<span class="token_str">'GuestCodeGeneration_'</span>, V_NextCodePrefix);
+			<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_NumPrefix = V_NextCodePrefix;
+			<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_Table_Flag = <span class="token_num">1</span>;
+		<span class="token_kw">END</span><span class="token_error">;</span>
+		<span class="token_kw">ELSE</span>
+		<span class="token_kw">BEGIN</span>
+			<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_Data_Flag = <span class="token_num">1</span>;   
+		<span class="token_kw">END</span><span class="token_error">;</span>
+		<span class="token_kw">END</span> <span class="token_kw">IF</span>;</pre></td><td valign="top"><pre> 
+<span class="token_kw">IF</span>(@V_TG_ID = V_MaxNumber)  <span class="token_kw">THEN</span>
+		<span class="token_kw">BEGIN</span>
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_error"><span class="token_func">IFNULL</span></span>(N_ID, <span class="token_num">0</span>) <span class="token_kw">INTO</span> D_N_ID
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> NumberGenerator 
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> NumPrefix = V_NextCodePrefix <span class="token_kw">AND</span> NumCategory = <span class="token_str">'GuestCode'</span> <span class="token_kw">AND</span> RecordStatus = <span class="token_str">'A'</span> <span class="token_error">LIMIT</span> <span class="token_error"><span class="token_num">1</span></span>;
+				
+			<span class="token_kw">IF</span>(<span class="token_error"><span class="token_func">IFNULL</span></span>(D_N_ID, <span class="token_num">0</span>) &lt;&gt; <span class="token_num">0</span>) <span class="token_kw">THEN</span>
+			<span class="token_kw">BEGIN</span>
+				</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span>;
+				<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> NumberGenerator
+				<span class="token_kw">SET</span> IsRunningCode = <span class="token_num">1</span>
+				<span class="token_kw">WHERE</span> N_ID = D_N_ID;     
+			<span class="token_kw">END</span><span class="token_error">;</span>
+            <span class="token_kw">END</span> <span class="token_kw">IF</span>;
+			
+			</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span>;			
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span>  NumberGenerator
+			<span class="token_kw">SET</span> IsMaxReached = <span class="token_num">1</span>,
+				IsRunningCode = <span class="token_num">0</span>
+			<span class="token_kw">WHERE</span> N_ID = V_N_ID;
+
+			</span>V_TableName <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(<span class="token_str">'GuestCodeGeneration_'</span>, V_NextCodePrefix);
+			</span>V_NumPrefix <span class="token_ok">:</span>= V_NextCodePrefix;
+			</span>V_Table_Flag <span class="token_ok">:</span>= <span class="token_num">1</span>;
+		<span class="token_kw">END</span><span class="token_error">;</span>
+		<span class="token_kw">ELSE</span>
+		<span class="token_kw">BEGIN</span>
+			</span>V_Data_Flag <span class="token_ok">:</span>= <span class="token_num">1</span>;   
+		<span class="token_kw">END</span><span class="token_error">;</span>
+		<span class="token_kw">END</span> <span class="token_kw">IF</span>;</pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:41) */</span>
+<span class="token_kw">IF</span>(V_TExists = <span class="token_num">1</span>) <span class="token_kw">THEN</span>
+    <span class="token_kw">BEGIN</span>
+		<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@SQL8</span>= <span class="token_func">CONCAT</span>(<span class="token_str">'SELECT MAX(TG_ID) INTO @V_TG_ID FROM '</span>,V_TableName);
+        <span class="token_ok">PREPARE</span> <span class="token_ok">s8</span> <span class="token_ok"><span class="token_kw">FROM</span></span> <span class="token_ok">@SQL8</span><span class="token_ok">;</span>
+		<span class="token_error"><span class="token_kw">EXECUTE</span></span> <span class="token_error">s8</span>;
+		<span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s8;
+        
+        <span class="token_kw">IF</span>(@V_TG_ID = V_MaxNumber)  <span class="token_kw">THEN</span>
+		<span class="token_kw">BEGIN</span>
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_error"><span class="token_func">IFNULL</span></span>(N_ID, <span class="token_num">0</span>) <span class="token_kw">INTO</span> D_N_ID
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> NumberGenerator 
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> NumPrefix = V_NextCodePrefix <span class="token_kw">AND</span> NumCategory = <span class="token_str">'GuestCode'</span> <span class="token_kw">AND</span> RecordStatus = <span class="token_str">'A'</span> <span class="token_error">LIMIT</span> <span class="token_error"><span class="token_num">1</span></span>;
+				
+			<span class="token_kw">IF</span>(<span class="token_error"><span class="token_func">IFNULL</span></span>(D_N_ID, <span class="token_num">0</span>) &lt;&gt; <span class="token_num">0</span>) <span class="token_kw">THEN</span>
+			<span class="token_kw">BEGIN</span>
+				<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span>;
+				<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> NumberGenerator
+				<span class="token_kw">SET</span> IsRunningCode = <span class="token_num">1</span>
+				<span class="token_kw">WHERE</span> N_ID = D_N_ID;     
+			<span class="token_kw">END</span><span class="token_error">;</span>
+            <span class="token_kw">END</span> <span class="token_kw">IF</span>;
+			
+			<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span>;			
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span>  NumberGenerator
+			<span class="token_kw">SET</span> IsMaxReached = <span class="token_num">1</span>,
+				IsRunningCode = <span class="token_num">0</span>
+			<span class="token_kw">WHERE</span> N_ID = V_N_ID;
+
+			<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_TableName = <span class="token_func">CONCAT</span>(<span class="token_str">'GuestCodeGeneration_'</span>, V_NextCodePrefix);
+			<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_NumPrefix = V_NextCodePrefix;
+			<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_Table_Flag = <span class="token_num">1</span>;
+		<span class="token_kw">END</span><span class="token_error">;</span>
+		<span class="token_kw">ELSE</span>
+		<span class="token_kw">BEGIN</span>
+			<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_Data_Flag = <span class="token_num">1</span>;   
+		<span class="token_kw">END</span><span class="token_error">;</span>
+		<span class="token_kw">END</span> <span class="token_kw">IF</span>;
+    <span class="token_kw">END</span><span class="token_error">;</span>
+    <span class="token_kw">ELSE</span>
+    <span class="token_kw">BEGIN</span>
+		<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_TableName = <span class="token_func">CONCAT</span>(<span class="token_str">'GuestCodeGeneration_'</span>, V_NumPrefix);
+		<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_Table_Flag = <span class="token_num">1</span>;
+    <span class="token_kw">END</span><span class="token_error">;</span>
+    <span class="token_kw">END</span> <span class="token_kw">IF</span>;</pre></td><td valign="top"><pre> 
+<span class="token_kw">IF</span>(V_TExists = <span class="token_num">1</span>) <span class="token_kw">THEN</span>
+    <span class="token_kw">BEGIN</span>
+		</span><span class="token_ok">v_SQL8</span><span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(<span class="token_str">'SELECT MAX(TG_ID) INTO @V_TG_ID FROM '</span>,V_TableName);
+
+		<span class="token_error"><span class="token_kw">EXECUTE</span></span> <span class="token_error">s8</span>;
+		<span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s8;
+        
+        <span class="token_kw">IF</span>(@V_TG_ID = V_MaxNumber)  <span class="token_kw">THEN</span>
+		<span class="token_kw">BEGIN</span>
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_error"><span class="token_func">IFNULL</span></span>(N_ID, <span class="token_num">0</span>) <span class="token_kw">INTO</span> D_N_ID
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> NumberGenerator 
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> NumPrefix = V_NextCodePrefix <span class="token_kw">AND</span> NumCategory = <span class="token_str">'GuestCode'</span> <span class="token_kw">AND</span> RecordStatus = <span class="token_str">'A'</span> <span class="token_error">LIMIT</span> <span class="token_error"><span class="token_num">1</span></span>;
+				
+			<span class="token_kw">IF</span>(<span class="token_error"><span class="token_func">IFNULL</span></span>(D_N_ID, <span class="token_num">0</span>) &lt;&gt; <span class="token_num">0</span>) <span class="token_kw">THEN</span>
+			<span class="token_kw">BEGIN</span>
+				</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span>;
+				<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> NumberGenerator
+				<span class="token_kw">SET</span> IsRunningCode = <span class="token_num">1</span>
+				<span class="token_kw">WHERE</span> N_ID = D_N_ID;     
+			<span class="token_kw">END</span><span class="token_error">;</span>
+            <span class="token_kw">END</span> <span class="token_kw">IF</span>;
+			
+			</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span>;			
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span>  NumberGenerator
+			<span class="token_kw">SET</span> IsMaxReached = <span class="token_num">1</span>,
+				IsRunningCode = <span class="token_num">0</span>
+			<span class="token_kw">WHERE</span> N_ID = V_N_ID;
+
+			</span>V_TableName <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(<span class="token_str">'GuestCodeGeneration_'</span>, V_NextCodePrefix);
+			</span>V_NumPrefix <span class="token_ok">:</span>= V_NextCodePrefix;
+			</span>V_Table_Flag <span class="token_ok">:</span>= <span class="token_num">1</span>;
+		<span class="token_kw">END</span><span class="token_error">;</span>
+		<span class="token_kw">ELSE</span>
+		<span class="token_kw">BEGIN</span>
+			</span>V_Data_Flag <span class="token_ok">:</span>= <span class="token_num">1</span>;   
+		<span class="token_kw">END</span><span class="token_error">;</span>
+		<span class="token_kw">END</span> <span class="token_kw">IF</span>;
+    <span class="token_kw">END</span><span class="token_error">;</span>
+    <span class="token_kw">ELSE</span>
+    <span class="token_kw">BEGIN</span>
+		</span>V_TableName <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(<span class="token_str">'GuestCodeGeneration_'</span>, V_NumPrefix);
+		</span>V_Table_Flag <span class="token_ok">:</span>= <span class="token_num">1</span>;
+    <span class="token_kw">END</span><span class="token_error">;</span>
+    <span class="token_kw">END</span> <span class="token_kw">IF</span>;</pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:86) */</span>
+<span class="token_kw">IF</span>(V_Table_Flag = <span class="token_num">1</span>) <span class="token_kw">THEN</span>
+    <span class="token_kw">BEGIN</span>
+		<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@sql</span> = <span class="token_func">CONCAT</span> (<span class="token_str">'CREATE TABLE '</span> ,V_TableName,<span class="token_str">'(
+		`TG_ID` BIGINT NOT NULL AUTO_INCREMENT,
+		`NumPrefix` varchar(50) DEFAULT NULL,
+		`GeneratedGuestCode` varchar(50) DEFAULT NULL,
+		PRIMARY KEY (`TG_ID`),
+		UNIQUE KEY `GeneratedGuestCode_UNIQUE` (`GeneratedGuestCode`)
+		) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci'</span>);
+		<span class="token_ok">PREPARE</span> <span class="token_ok">s</span> <span class="token_ok"><span class="token_kw">FROM</span></span> <span class="token_ok">@sql</span><span class="token_ok">;</span>
+		<span class="token_error"><span class="token_kw">EXECUTE</span></span> <span class="token_error">s</span>;
+		<span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s;
+        
+        <span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_Data_Flag = <span class="token_num">1</span>;
+    <span class="token_kw">END</span><span class="token_error">;</span>
+    <span class="token_kw">END</span> <span class="token_kw">IF</span>;</pre></td><td valign="top"><pre> 
+<span class="token_kw">IF</span>(V_Table_Flag = <span class="token_num">1</span>) <span class="token_kw">THEN</span>
+    <span class="token_kw">BEGIN</span>
+		</span><span class="token_ok">v_sql</span> <span class="token_ok">:</span>= <span class="token_func">CONCAT</span> (<span class="token_str">'CREATE TABLE '</span> ,V_TableName,<span class="token_str">'(
+		`TG_ID` BIGINT NOT NULL AUTO_INCREMENT,
+		`NumPrefix` varchar(50) DEFAULT NULL,
+		`GeneratedGuestCode` varchar(50) DEFAULT NULL,
+		PRIMARY KEY (`TG_ID`),
+		UNIQUE KEY `GeneratedGuestCode_UNIQUE` (`GeneratedGuestCode`)
+		) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci'</span>);
+
+		<span class="token_error"><span class="token_kw">EXECUTE</span></span> <span class="token_error">s</span>;
+		<span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s;
+        
+        </span>V_Data_Flag <span class="token_ok">:</span>= <span class="token_num">1</span>;
+    <span class="token_kw">END</span><span class="token_error">;</span>
+    <span class="token_kw">END</span> <span class="token_kw">IF</span>;</pre></td></tr>
+<tr><td valign="top">5</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:103) */</span>
+<span class="token_kw">IF</span>(V_Data_Flag = <span class="token_num">1</span>) <span class="token_kw">THEN</span>
+    <span class="token_kw">BEGIN</span>
+		<span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;
+			<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@SQL1</span> = <span class="token_func">CONCAT</span>(<span class="token_str">'INSERT INTO '</span>, V_TableName, <span class="token_str">'(NumPrefix) VALUES('</span>,"'", V_NumPrefix, "'",<span class="token_str">')'</span>);
+			<span class="token_ok">PREPARE</span> <span class="token_ok">s1</span> <span class="token_ok"><span class="token_kw">FROM</span></span> <span class="token_ok">@SQL1</span><span class="token_ok">;</span>
+			<span class="token_error"><span class="token_kw">EXECUTE</span></span> <span class="token_error">s1</span>;
+			<span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s1;
+			
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_udf">LAST_INSERT_ID</span>() <span class="token_kw">INTO</span> V_LastIID;
+			
+			<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_GuestCode = <span class="token_func">CONCAT</span>(V_NumPrefix,<span class="token_error"><span class="token_func">LPAD</span></span>(V_LastIID, <span class="token_num">6</span>, <span class="token_num">0</span>));
+			
+			<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span>;
+			<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@SQL2</span> = <span class="token_func">CONCAT</span>(<span class="token_str">'UPDATE '</span>, V_TableName, <span class="token_str">' SET GeneratedGuestCode = '</span>,"'", V_GuestCode, "'",<span class="token_str">' WHERE TG_ID = '</span>, V_LastIID);
+			<span class="token_ok">PREPARE</span> <span class="token_ok">s2</span> <span class="token_ok"><span class="token_kw">FROM</span></span> <span class="token_ok">@SQL2</span><span class="token_ok">;</span>
+			<span class="token_error"><span class="token_kw">EXECUTE</span></span> <span class="token_error">s2</span>;
+			<span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s2;
+            
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">200</span> <span class="token_kw">AS</span> "Status", "Success" <span class="token_kw">AS</span> "Message", V_GuestCode <span class="token_kw">AS</span> "GuestCode";	
+        <span class="token_kw">COMMIT</span>;
+    <span class="token_kw">END</span><span class="token_error">;</span>
+    <span class="token_kw">END</span> <span class="token_kw">IF</span>;</pre></td><td valign="top"><pre> 
+<span class="token_kw">IF</span>(V_Data_Flag = <span class="token_num">1</span>) <span class="token_kw">THEN</span>
+    <span class="token_kw">BEGIN</span>
+		<span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;
+			</span><span class="token_ok">v_SQL1</span> <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(<span class="token_str">'INSERT INTO '</span>, V_TableName, <span class="token_str">'(NumPrefix) VALUES('</span>,"'", V_NumPrefix, "'",<span class="token_str">')'</span>);
+
+			<span class="token_error"><span class="token_kw">EXECUTE</span></span> <span class="token_error">s1</span>;
+			<span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s1;
+			
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_udf">LAST_INSERT_ID</span>() <span class="token_kw">INTO</span> V_LastIID;
+			
+			</span>V_GuestCode <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(V_NumPrefix,<span class="token_error"><span class="token_func">LPAD</span></span>(V_LastIID, <span class="token_num">6</span>, <span class="token_num">0</span>));
+			
+			</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span>;
+			</span><span class="token_ok">v_SQL2</span> <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(<span class="token_str">'UPDATE '</span>, V_TableName, <span class="token_str">' SET GeneratedGuestCode = '</span>,"'", V_GuestCode, "'",<span class="token_str">' WHERE TG_ID = '</span>, V_LastIID);
+
+			<span class="token_error"><span class="token_kw">EXECUTE</span></span> <span class="token_error">s2</span>;
+			<span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s2;
+            
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">200</span> <span class="token_kw">AS</span> "Status", "Success" <span class="token_kw">AS</span> "Message", V_GuestCode <span class="token_kw">AS</span> "GuestCode";	
+        <span class="token_kw">COMMIT</span>;
+    <span class="token_kw">END</span><span class="token_error">;</span>
+    <span class="token_kw">END</span> <span class="token_kw">IF</span>;</pre></td></tr>
+</tbody></table><a name="pl_statements_PREPARE"></a><p>PREPARE - Prepare dynamic SQL</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:44) */</span>
+<span class="token_ok">PREPARE</span> <span class="token_ok">s8</span> <span class="token_ok"><span class="token_kw">FROM</span></span> <span class="token_ok">@SQL8</span><span class="token_ok">;</span></pre></td><td valign="top"><pre> 
+</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:95) */</span>
+<span class="token_ok">PREPARE</span> <span class="token_ok">s</span> <span class="token_ok"><span class="token_kw">FROM</span></span> <span class="token_ok">@sql</span><span class="token_ok">;</span></pre></td><td valign="top"><pre> 
+</pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:107) */</span>
+<span class="token_ok">PREPARE</span> <span class="token_ok">s1</span> <span class="token_ok"><span class="token_kw">FROM</span></span> <span class="token_ok">@SQL1</span><span class="token_ok">;</span></pre></td><td valign="top"><pre> 
+</pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:117) */</span>
+<span class="token_ok">PREPARE</span> <span class="token_ok">s2</span> <span class="token_ok"><span class="token_kw">FROM</span></span> <span class="token_ok">@SQL2</span><span class="token_ok">;</span></pre></td><td valign="top"><pre> 
+</pre></td></tr>
+</tbody></table><a name="pl_statements_SET"></a><p>SET - Assign value</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:18) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span><span class="token_ok">v_handler_invoked</span> <span class="token_ok">:</span>= <span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:37) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_TableName = <span class="token_func">CONCAT</span>(<span class="token_str">'GuestCodeGeneration_'</span>, V_NumPrefix)</pre></td><td valign="top"><pre> 
+</span>V_TableName <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(<span class="token_str">'GuestCodeGeneration_'</span>, V_NumPrefix)</pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:39) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_TExists = EXISTS <span class="token_error">(</span>SELECT</pre></td><td valign="top"><pre> 
+</span>V_TExists <span class="token_ok">:</span>= EXISTS <span class="token_error">(</span>SELECT</pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:43) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@SQL8</span>= <span class="token_func">CONCAT</span>(<span class="token_str">'SELECT MAX(TG_ID) INTO @V_TG_ID FROM '</span>,V_TableName)</pre></td><td valign="top"><pre> 
+</span><span class="token_ok">v_SQL8</span><span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(<span class="token_str">'SELECT MAX(TG_ID) INTO @V_TG_ID FROM '</span>,V_TableName)</pre></td></tr>
+<tr><td valign="top">5</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:56) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">6</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:63) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">7</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:69) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_TableName = <span class="token_func">CONCAT</span>(<span class="token_str">'GuestCodeGeneration_'</span>, V_NextCodePrefix)</pre></td><td valign="top"><pre> 
+</span>V_TableName <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(<span class="token_str">'GuestCodeGeneration_'</span>, V_NextCodePrefix)</pre></td></tr>
+<tr><td valign="top">8</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:70) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_NumPrefix = V_NextCodePrefix</pre></td><td valign="top"><pre> 
+</span>V_NumPrefix <span class="token_ok">:</span>= V_NextCodePrefix</pre></td></tr>
+<tr><td valign="top">9</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:71) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_Table_Flag = <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span>V_Table_Flag <span class="token_ok">:</span>= <span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">10</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:75) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_Data_Flag = <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span>V_Data_Flag <span class="token_ok">:</span>= <span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">11</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:81) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_TableName = <span class="token_func">CONCAT</span>(<span class="token_str">'GuestCodeGeneration_'</span>, V_NumPrefix)</pre></td><td valign="top"><pre> 
+</span>V_TableName <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(<span class="token_str">'GuestCodeGeneration_'</span>, V_NumPrefix)</pre></td></tr>
+<tr><td valign="top">12</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:82) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_Table_Flag = <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span>V_Table_Flag <span class="token_ok">:</span>= <span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">13</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:88) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@sql</span> = <span class="token_func">CONCAT</span> (<span class="token_str">'CREATE TABLE '</span> ,V_TableName,<span class="token_str">'(
+		`TG_ID` BIGINT NOT NULL AUTO_INCREMENT,
+		`NumPrefix` varchar(50) DEFAULT NULL,
+		`GeneratedGuestCode` varchar(50) DEFAULT NULL,
+		PRIMARY KEY (`TG_ID`),
+		UNIQUE KEY `GeneratedGuestCode_UNIQUE` (`GeneratedGuestCode`)
+		) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci'</span>)</pre></td><td valign="top"><pre> 
+</span><span class="token_ok">v_sql</span> <span class="token_ok">:</span>= <span class="token_func">CONCAT</span> (<span class="token_str">'CREATE TABLE '</span> ,V_TableName,<span class="token_str">'(
+		`TG_ID` BIGINT NOT NULL AUTO_INCREMENT,
+		`NumPrefix` varchar(50) DEFAULT NULL,
+		`GeneratedGuestCode` varchar(50) DEFAULT NULL,
+		PRIMARY KEY (`TG_ID`),
+		UNIQUE KEY `GeneratedGuestCode_UNIQUE` (`GeneratedGuestCode`)
+		) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci'</span>)</pre></td></tr>
+<tr><td valign="top">14</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:99) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_Data_Flag = <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span>V_Data_Flag <span class="token_ok">:</span>= <span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">15</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:106) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@SQL1</span> = <span class="token_func">CONCAT</span>(<span class="token_str">'INSERT INTO '</span>, V_TableName, <span class="token_str">'(NumPrefix) VALUES('</span>,"'", V_NumPrefix, "'",<span class="token_str">')'</span>)</pre></td><td valign="top"><pre> 
+</span><span class="token_ok">v_SQL1</span> <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(<span class="token_str">'INSERT INTO '</span>, V_TableName, <span class="token_str">'(NumPrefix) VALUES('</span>,"'", V_NumPrefix, "'",<span class="token_str">')'</span>)</pre></td></tr>
+<tr><td valign="top">16</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:113) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_GuestCode = <span class="token_func">CONCAT</span>(V_NumPrefix,<span class="token_error"><span class="token_func">LPAD</span></span>(V_LastIID, <span class="token_num">6</span>, <span class="token_num">0</span>))</pre></td><td valign="top"><pre> 
+</span>V_GuestCode <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(V_NumPrefix,<span class="token_error"><span class="token_func">LPAD</span></span>(V_LastIID, <span class="token_num">6</span>, <span class="token_num">0</span>))</pre></td></tr>
+<tr><td valign="top">17</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:115) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">18</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpuhtidvn7.sql:116) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@SQL2</span> = <span class="token_func">CONCAT</span>(<span class="token_str">'UPDATE '</span>, V_TableName, <span class="token_str">' SET GeneratedGuestCode = '</span>,"'", V_GuestCode, "'",<span class="token_str">' WHERE TG_ID = '</span>, V_LastIID)</pre></td><td valign="top"><pre> 
+</span><span class="token_ok">v_SQL2</span> <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(<span class="token_str">'UPDATE '</span>, V_TableName, <span class="token_str">' SET GeneratedGuestCode = '</span>,"'", V_GuestCode, "'",<span class="token_str">' WHERE TG_ID = '</span>, V_LastIID)</pre></td></tr>
+</tbody></table><a name="pl_statements_SET_issues"></a><p>SET - Assign value - Issues</p><table class="snippet_tab"><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpuhtidvn7.sql:113</td><td><pre><span class="token_error"><span class="token_kw">LPAD</span></span>(V_LastIID, <span class="token_num">6</span>, <span class="token_num">0</span>)</pre></td></tr>
+</table>
+  
+  
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<a name="conversion_issues"></a>
+<h2>Conversion Issues</h2>
+
+<p>Conversion issues that require review:</p><a name="conversion_issues_DEALLOCATE_PREPARE"></a><p>DEALLOCATE PREPARE - Deallocate statement</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpuhtidvn7.sql:46</td><td><pre><span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s8</pre></td></tr>
+<tr><td>2</td><td>tmpuhtidvn7.sql:97</td><td><pre><span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s</pre></td></tr>
+<tr><td>3</td><td>tmpuhtidvn7.sql:109</td><td><pre><span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s1</pre></td></tr>
+<tr><td>4</td><td>tmpuhtidvn7.sql:119</td><td><pre><span class="token_error">DEALLOCATE</span> <span class="token_error"><span class="token_kw">PREPARE</span></span> s2</pre></td></tr>
+</table><a name="conversion_issues_DECLARE_HANDLER"></a><p>DECLARE HANDLER - Declare condition handler</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpuhtidvn7.sql:16</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td>2</td><td>tmpuhtidvn7.sql:21</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>,<span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@Var_Msg = <span class="token_error">MESSAGE_TEXT</span>;
+		<span class="token_kw">ROLLBACK</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName,Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'JHS_Generate_GuestCode'</span>, @Var_Msg);
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status", @Var_Msg <span class="token_kw">AS</span> "Message";
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+</table><a name="conversion_issues_IFNULL"></a><p>IFNULL - Replace NULL value</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpuhtidvn7.sql:50</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(N_ID, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>2</td><td>tmpuhtidvn7.sql:54</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(D_N_ID, <span class="token_num">0</span>)</pre></td></tr>
+</table><a name="conversion_issues_LPAD"></a><p>LPAD - Pad the left-side of string</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpuhtidvn7.sql:113</td><td><pre><span class="token_error"><span class="token_kw">LPAD</span></span>(V_LastIID, <span class="token_num">6</span>, <span class="token_num">0</span>)</pre></td></tr>
+</table><a name="conversion_issues_PREPARE"></a><p>PREPARE - Prepare dynamic SQL</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpuhtidvn7.sql:44</td><td><pre><span class="token_ok">PREPARE</span> <span class="token_ok">s8</span> <span class="token_ok"><span class="token_kw">FROM</span></span> <span class="token_ok">@SQL8</span><span class="token_ok">;</span></pre></td></tr>
+<tr><td>2</td><td>tmpuhtidvn7.sql:95</td><td><pre><span class="token_ok">PREPARE</span> <span class="token_ok">s</span> <span class="token_ok"><span class="token_kw">FROM</span></span> <span class="token_ok">@sql</span><span class="token_ok">;</span></pre></td></tr>
+<tr><td>3</td><td>tmpuhtidvn7.sql:107</td><td><pre><span class="token_ok">PREPARE</span> <span class="token_ok">s1</span> <span class="token_ok"><span class="token_kw">FROM</span></span> <span class="token_ok">@SQL1</span><span class="token_ok">;</span></pre></td></tr>
+<tr><td>4</td><td>tmpuhtidvn7.sql:117</td><td><pre><span class="token_ok">PREPARE</span> <span class="token_ok">s2</span> <span class="token_ok"><span class="token_kw">FROM</span></span> <span class="token_ok">@SQL2</span><span class="token_ok">;</span></pre></td></tr>
+</table><a name="conversion_issues_START_TRANSACTION"></a><p>START TRANSACTION - Start transaction</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpuhtidvn7.sql:105</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+</table>
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<a name="conversion_syntax_errors"></a>
+<h2>Syntax Errors or Unexpected Tokens</h2>
+
+<p>Syntax errors or unexpected tokens in the input file(s):</p><a name="syntax_errors_unexpected_tokens_Unexpected_token:_FROM"></a><p>Unexpected token: FROM</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpuhtidvn7.sql:39</td><td><pre><span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_TExists = EXISTS <span class="token_error">(</span>SELECT <span class="token_str">'X'</span> <span class="token_error">FROM</span> <span class="token_error">information_schema.tables</span></pre></td></tr>
+</table>
+
+
+<!------------------------------->
+

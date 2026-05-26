@@ -1,0 +1,67 @@
+tmpktq7_tt7.sql,74,IFNULL,<sqlines>IFNULL(P_GrouploginID,'')</sqlines>,<sqlines>IFNULL(P_GrouploginID,'')</sqlines>,<sqlines>IFNULL(P_GrouploginID,'')</sqlines>,<sqlines>IFNULL(P_GrouploginID,'')</sqlines>
+tmpktq7_tt7.sql,82,IFNULL,<sqlines>IFNULL(P_DefaultMapType,'')</sqlines>,<sqlines>IFNULL(P_DefaultMapType,'')</sqlines>,<sqlines>IFNULL(P_DefaultMapType,'')</sqlines>,<sqlines>IFNULL(P_DefaultMapType,'')</sqlines>
+tmpktq7_tt7.sql,82,IFNULL,<sqlines>IFNULL(P_DefaultMap,'')</sqlines>,<sqlines>IFNULL(P_DefaultMap,'')</sqlines>,<sqlines>IFNULL(P_DefaultMap,'')</sqlines>,<sqlines>IFNULL(P_DefaultMap,'')</sqlines>
+tmpktq7_tt7.sql,88,IFNULL,<sqlines>IFNULL(V_RoleName,'')</sqlines>,<sqlines>IFNULL(V_RoleName,'')</sqlines>,<sqlines>IFNULL(V_RoleName,'')</sqlines>,<sqlines>IFNULL(V_RoleName,'')</sqlines>
+tmpktq7_tt7.sql,90,IFNULL,<sqlines>IFNULL(FCreate,0)</sqlines>,<sqlines>IFNULL(FCreate,0)</sqlines>,<sqlines>IFNULL(expr_null,0)</sqlines>,<sqlines>IFNULL(expr_null,0)</sqlines>
+tmpktq7_tt7.sql,90,IFNULL,<sqlines>IFNULL(FUpdate,0)</sqlines>,<sqlines>IFNULL(FUpdate,0)</sqlines>,<sqlines>IFNULL(expr_null,0)</sqlines>,<sqlines>IFNULL(expr_null,0)</sqlines>
+tmpktq7_tt7.sql,91,IFNULL,<sqlines>IFNULL(P_GrouploginID,'')</sqlines>,<sqlines>IFNULL(P_GrouploginID,'')</sqlines>,<sqlines>IFNULL(P_GrouploginID,'')</sqlines>,<sqlines>IFNULL(P_GrouploginID,'')</sqlines>
+tmpktq7_tt7.sql,91,IFNULL,<sqlines>IFNULL(V_GSA_Id,0)</sqlines>,<sqlines>IFNULL(V_GSA_Id,0)</sqlines>,<sqlines>IFNULL(V_GSA_Id,0)</sqlines>,<sqlines>IFNULL(V_GSA_Id,0)</sqlines>
+tmpktq7_tt7.sql,93,IFNULL,<sqlines>IFNULL(P_GrouploginID,'')</sqlines>,<sqlines>IFNULL(P_GrouploginID,'')</sqlines>,<sqlines>IFNULL(P_GrouploginID,'')</sqlines>,<sqlines>IFNULL(P_GrouploginID,'')</sqlines>
+tmpktq7_tt7.sql,95,LOWER,<sqlines>LOWER(P_SaveMode)</sqlines>,<sqlines>LOWER(P_SaveMode)</sqlines>,<sqlines>LOWER(P_SaveMode)</sqlines>,<sqlines>LOWER(P_SaveMode)</sqlines>
+tmpktq7_tt7.sql,100,IFNULL,<sqlines>IFNULL(C_D_ID,'')</sqlines>,<sqlines>IFNULL(C_D_ID,'')</sqlines>,<sqlines>IFNULL(C_D_ID,'')</sqlines>,<sqlines>IFNULL(C_D_ID,'')</sqlines>
+tmpktq7_tt7.sql,102,IFNULL,<sqlines>IFNULL(C_UD_ID,'')</sqlines>,<sqlines>IFNULL(C_UD_ID,'')</sqlines>,<sqlines>IFNULL(C_UD_ID,'')</sqlines>,<sqlines>IFNULL(C_UD_ID,'')</sqlines>
+tmpktq7_tt7.sql,117,NOW,<sqlines>NOW()</sqlines>,<sqlines>NOW()</sqlines>,<sqlines>NOW()</sqlines>,<sqlines>NOW()</sqlines>
+tmpktq7_tt7.sql,117,NOW,<sqlines>NOW()</sqlines>,<sqlines>NOW()</sqlines>,<sqlines>NOW()</sqlines>,<sqlines>NOW()</sqlines>
+tmpktq7_tt7.sql,122,IFNULL,<sqlines>IFNULL(C_OBP_ID,'')</sqlines>,<sqlines>IFNULL(C_OBP_ID,'')</sqlines>,<sqlines>IFNULL(C_OBP_ID,'')</sqlines>,<sqlines>IFNULL(C_OBP_ID,'')</sqlines>
+tmpktq7_tt7.sql,131,IFNULL,<sqlines>IFNULL(C_OBP_ID,'')</sqlines>,<sqlines>IFNULL(C_OBP_ID,'')</sqlines>,<sqlines>IFNULL(C_OBP_ID,'')</sqlines>,<sqlines>IFNULL(C_OBP_ID,'')</sqlines>
+tmpktq7_tt7.sql,167,LOWER,<sqlines>LOWER(P_SaveMode)</sqlines>,<sqlines>LOWER(P_SaveMode)</sqlines>,<sqlines>LOWER(P_SaveMode)</sqlines>,<sqlines>LOWER(P_SaveMode)</sqlines>
+tmpktq7_tt7.sql,174,IFnull,<sqlines>IFnull(V_UD_ID,'')</sqlines>,<sqlines>IFnull(V_UD_ID,'')</sqlines>,<sqlines>IFnull(V_UD_ID,'')</sqlines>,<sqlines>IFnull(V_UD_ID,'')</sqlines>
+tmpktq7_tt7.sql,182,IFNULL,<sqlines>IFNULL(P_UserName, UserName)</sqlines>,<sqlines>IFNULL(P_UserName, UserName)</sqlines>,<sqlines>IFNULL(P_UserName, expr_null)</sqlines>,<sqlines>IFNULL(P_UserName, expr_null)</sqlines>
+tmpktq7_tt7.sql,183,IFNULL,<sqlines>IFNULL(P_IsApproved,IsApproved)</sqlines>,<sqlines>IFNULL(P_IsApproved,IsApproved)</sqlines>,<sqlines>IFNULL(P_IsApproved,expr_null)</sqlines>,<sqlines>IFNULL(P_IsApproved,expr_null)</sqlines>
+tmpktq7_tt7.sql,184,IFNULL,<sqlines>IFNULL(P_IsLockedOut, IsLockedOut)</sqlines>,<sqlines>IFNULL(P_IsLockedOut, IsLockedOut)</sqlines>,<sqlines>IFNULL(P_IsLockedOut, expr_null)</sqlines>,<sqlines>IFNULL(P_IsLockedOut, expr_null)</sqlines>
+tmpktq7_tt7.sql,185,IFNULL,<sqlines>IFNULL(P_LastLogin,LastLogin)</sqlines>,<sqlines>IFNULL(P_LastLogin,LastLogin)</sqlines>,<sqlines>IFNULL(P_LastLogin,expr_null)</sqlines>,<sqlines>IFNULL(P_LastLogin,expr_null)</sqlines>
+tmpktq7_tt7.sql,186,IFNULL,<sqlines>IFNULL(P_Descr, Descr)</sqlines>,<sqlines>IFNULL(P_Descr, Descr)</sqlines>,<sqlines>IFNULL(P_Descr, expr_null)</sqlines>,<sqlines>IFNULL(P_Descr, expr_null)</sqlines>
+tmpktq7_tt7.sql,187,IFNULL,<sqlines>IFNULL(P_UserType, UserType)</sqlines>,<sqlines>IFNULL(P_UserType, UserType)</sqlines>,<sqlines>IFNULL(P_UserType, expr_null)</sqlines>,<sqlines>IFNULL(P_UserType, expr_null)</sqlines>
+tmpktq7_tt7.sql,188,IFNULL,<sqlines>IFNULL(P_IsLoggedIn, IsLoggedIn)</sqlines>,<sqlines>IFNULL(P_IsLoggedIn, IsLoggedIn)</sqlines>,<sqlines>IFNULL(P_IsLoggedIn, expr_null)</sqlines>,<sqlines>IFNULL(P_IsLoggedIn, expr_null)</sqlines>
+tmpktq7_tt7.sql,189,IFNULL,<sqlines>IFNULL(P_DisplayName, DisplayName)</sqlines>,<sqlines>IFNULL(P_DisplayName, DisplayName)</sqlines>,<sqlines>IFNULL(P_DisplayName, expr_null)</sqlines>,<sqlines>IFNULL(P_DisplayName, expr_null)</sqlines>
+tmpktq7_tt7.sql,190,IFNULL,<sqlines>IFNULL(P_RegisteredSource, RegisteredSource)</sqlines>,<sqlines>IFNULL(P_RegisteredSource, RegisteredSource)</sqlines>,<sqlines>IFNULL(P_RegisteredSource, expr_null)</sqlines>,<sqlines>IFNULL(P_RegisteredSource, expr_null)</sqlines>
+tmpktq7_tt7.sql,191,IFNULL,<sqlines>IFNULL(P_MailID,MailID)</sqlines>,<sqlines>IFNULL(P_MailID,MailID)</sqlines>,<sqlines>IFNULL(P_MailID,expr_null)</sqlines>,<sqlines>IFNULL(P_MailID,expr_null)</sqlines>
+tmpktq7_tt7.sql,193,IFNULL,<sqlines>IFNULL(P_DefaultMap, DefaultMap)</sqlines>,<sqlines>IFNULL(P_DefaultMap, DefaultMap)</sqlines>,<sqlines>IFNULL(P_DefaultMap, expr_null)</sqlines>,<sqlines>IFNULL(P_DefaultMap, expr_null)</sqlines>
+tmpktq7_tt7.sql,194,IFNULL,<sqlines>IFNULL(P_DefaultMapType, DefaultMapType)</sqlines>,<sqlines>IFNULL(P_DefaultMapType, DefaultMapType)</sqlines>,<sqlines>IFNULL(P_DefaultMapType, expr_null)</sqlines>,<sqlines>IFNULL(P_DefaultMapType, expr_null)</sqlines>
+tmpktq7_tt7.sql,195,IFNULL,<sqlines>IFNULL(P_CreatedBy, CreatedBy)</sqlines>,<sqlines>IFNULL(P_CreatedBy, CreatedBy)</sqlines>,<sqlines>IFNULL(P_CreatedBy, expr_null)</sqlines>,<sqlines>IFNULL(P_CreatedBy, expr_null)</sqlines>
+tmpktq7_tt7.sql,196,NOW,<sqlines>NOW(</sqlines>,<sqlines>NOW(</sqlines>,<sqlines>NOW(</sqlines>,<sqlines>NOW(</sqlines>
+tmpktq7_tt7.sql,197,IFNULL,<sqlines>IFNULL(P_RoleID, RoleID)</sqlines>,<sqlines>IFNULL(P_RoleID, RoleID)</sqlines>,<sqlines>IFNULL(P_RoleID, expr_null)</sqlines>,<sqlines>IFNULL(P_RoleID, expr_null)</sqlines>
+tmpktq7_tt7.sql,198,IFNULL,<sqlines>IFNULL(P_SuperID, SuperID)</sqlines>,<sqlines>IFNULL(P_SuperID, SuperID)</sqlines>,<sqlines>IFNULL(P_SuperID, expr_null)</sqlines>,<sqlines>IFNULL(P_SuperID, expr_null)</sqlines>
+tmpktq7_tt7.sql,200,IFNULL,<sqlines>IFNULL(P_HasBranch,HasBranch)</sqlines>,<sqlines>IFNULL(P_HasBranch,HasBranch)</sqlines>,<sqlines>IFNULL(P_HasBranch,expr_null)</sqlines>,<sqlines>IFNULL(P_HasBranch,expr_null)</sqlines>
+tmpktq7_tt7.sql,201,IFNULL,<sqlines>IFNULL(P_Passcode,Passcode)</sqlines>,<sqlines>IFNULL(P_Passcode,Passcode)</sqlines>,<sqlines>IFNULL(P_Passcode,expr_null)</sqlines>,<sqlines>IFNULL(P_Passcode,expr_null)</sqlines>
+tmpktq7_tt7.sql,214,IFNULL,<sqlines>IFNULL(V_UE_ID,'')</sqlines>,<sqlines>IFNULL(V_UE_ID,'')</sqlines>,<sqlines>IFNULL(V_UE_ID,'')</sqlines>,<sqlines>IFNULL(V_UE_ID,'')</sqlines>
+tmpktq7_tt7.sql,216,IFNULL,<sqlines>IFNULL(V_Elock_access_level,0)</sqlines>,<sqlines>IFNULL(V_Elock_access_level,0)</sqlines>,<sqlines>IFNULL(V_Elock_access_level,0)</sqlines>,<sqlines>IFNULL(V_Elock_access_level,0)</sqlines>
+tmpktq7_tt7.sql,220,NOW,<sqlines>NOW()</sqlines>,<sqlines>NOW()</sqlines>,<sqlines>NOW()</sqlines>,<sqlines>NOW()</sqlines>
+tmpktq7_tt7.sql,228,NOW,<sqlines>NOW()</sqlines>,<sqlines>NOW()</sqlines>,<sqlines>NOW()</sqlines>,<sqlines>NOW()</sqlines>
+tmpktq7_tt7.sql,228,NOW,<sqlines>NOW()</sqlines>,<sqlines>NOW()</sqlines>,<sqlines>NOW()</sqlines>,<sqlines>NOW()</sqlines>
+tmpktq7_tt7.sql,269,IFNULL,<sqlines>IFNULL(C_D_ID,'')</sqlines>,<sqlines>IFNULL(C_D_ID,'')</sqlines>,<sqlines>IFNULL(C_D_ID,'')</sqlines>,<sqlines>IFNULL(C_D_ID,'')</sqlines>
+tmpktq7_tt7.sql,277,IFNULL,<sqlines>IFNULL(P_UserName, UserName)</sqlines>,<sqlines>IFNULL(P_UserName, UserName)</sqlines>,<sqlines>IFNULL(P_UserName, expr_null)</sqlines>,<sqlines>IFNULL(P_UserName, expr_null)</sqlines>
+tmpktq7_tt7.sql,278,IFNULL,<sqlines>IFNULL(P_IsApproved,IsApproved)</sqlines>,<sqlines>IFNULL(P_IsApproved,IsApproved)</sqlines>,<sqlines>IFNULL(P_IsApproved,expr_null)</sqlines>,<sqlines>IFNULL(P_IsApproved,expr_null)</sqlines>
+tmpktq7_tt7.sql,279,IFNULL,<sqlines>IFNULL(P_IsLockedOut, IsLockedOut)</sqlines>,<sqlines>IFNULL(P_IsLockedOut, IsLockedOut)</sqlines>,<sqlines>IFNULL(P_IsLockedOut, expr_null)</sqlines>,<sqlines>IFNULL(P_IsLockedOut, expr_null)</sqlines>
+tmpktq7_tt7.sql,280,IFNULL,<sqlines>IFNULL(P_LastLogin,LastLogin)</sqlines>,<sqlines>IFNULL(P_LastLogin,LastLogin)</sqlines>,<sqlines>IFNULL(P_LastLogin,expr_null)</sqlines>,<sqlines>IFNULL(P_LastLogin,expr_null)</sqlines>
+tmpktq7_tt7.sql,281,IFNULL,<sqlines>IFNULL(P_Descr, Descr)</sqlines>,<sqlines>IFNULL(P_Descr, Descr)</sqlines>,<sqlines>IFNULL(P_Descr, expr_null)</sqlines>,<sqlines>IFNULL(P_Descr, expr_null)</sqlines>
+tmpktq7_tt7.sql,282,IFNULL,<sqlines>IFNULL(P_UserType, UserType)</sqlines>,<sqlines>IFNULL(P_UserType, UserType)</sqlines>,<sqlines>IFNULL(P_UserType, expr_null)</sqlines>,<sqlines>IFNULL(P_UserType, expr_null)</sqlines>
+tmpktq7_tt7.sql,283,IFNULL,<sqlines>IFNULL(P_IsLoggedIn, IsLoggedIn)</sqlines>,<sqlines>IFNULL(P_IsLoggedIn, IsLoggedIn)</sqlines>,<sqlines>IFNULL(P_IsLoggedIn, expr_null)</sqlines>,<sqlines>IFNULL(P_IsLoggedIn, expr_null)</sqlines>
+tmpktq7_tt7.sql,284,IFNULL,<sqlines>IFNULL(P_DisplayName, DisplayName)</sqlines>,<sqlines>IFNULL(P_DisplayName, DisplayName)</sqlines>,<sqlines>IFNULL(P_DisplayName, expr_null)</sqlines>,<sqlines>IFNULL(P_DisplayName, expr_null)</sqlines>
+tmpktq7_tt7.sql,285,IFNULL,<sqlines>IFNULL(P_RegisteredSource, RegisteredSource)</sqlines>,<sqlines>IFNULL(P_RegisteredSource, RegisteredSource)</sqlines>,<sqlines>IFNULL(P_RegisteredSource, expr_null)</sqlines>,<sqlines>IFNULL(P_RegisteredSource, expr_null)</sqlines>
+tmpktq7_tt7.sql,286,IFNULL,<sqlines>IFNULL(P_MailID,MailID)</sqlines>,<sqlines>IFNULL(P_MailID,MailID)</sqlines>,<sqlines>IFNULL(P_MailID,expr_null)</sqlines>,<sqlines>IFNULL(P_MailID,expr_null)</sqlines>
+tmpktq7_tt7.sql,288,IFNULL,<sqlines>IFNULL(P_DefaultMap, DefaultMap)</sqlines>,<sqlines>IFNULL(P_DefaultMap, DefaultMap)</sqlines>,<sqlines>IFNULL(P_DefaultMap, expr_null)</sqlines>,<sqlines>IFNULL(P_DefaultMap, expr_null)</sqlines>
+tmpktq7_tt7.sql,289,IFNULL,<sqlines>IFNULL(P_DefaultMapType, DefaultMapType)</sqlines>,<sqlines>IFNULL(P_DefaultMapType, DefaultMapType)</sqlines>,<sqlines>IFNULL(P_DefaultMapType, expr_null)</sqlines>,<sqlines>IFNULL(P_DefaultMapType, expr_null)</sqlines>
+tmpktq7_tt7.sql,290,IFNULL,<sqlines>IFNULL(P_CreatedBy, CreatedBy)</sqlines>,<sqlines>IFNULL(P_CreatedBy, CreatedBy)</sqlines>,<sqlines>IFNULL(P_CreatedBy, expr_null)</sqlines>,<sqlines>IFNULL(P_CreatedBy, expr_null)</sqlines>
+tmpktq7_tt7.sql,291,NOW,<sqlines>NOW(</sqlines>,<sqlines>NOW(</sqlines>,<sqlines>NOW(</sqlines>,<sqlines>NOW(</sqlines>
+tmpktq7_tt7.sql,292,IFNULL,<sqlines>IFNULL(P_RoleID, RoleID)</sqlines>,<sqlines>IFNULL(P_RoleID, RoleID)</sqlines>,<sqlines>IFNULL(P_RoleID, expr_null)</sqlines>,<sqlines>IFNULL(P_RoleID, expr_null)</sqlines>
+tmpktq7_tt7.sql,293,IFNULL,<sqlines>IFNULL(P_SuperID, SuperID)</sqlines>,<sqlines>IFNULL(P_SuperID, SuperID)</sqlines>,<sqlines>IFNULL(P_SuperID, expr_null)</sqlines>,<sqlines>IFNULL(P_SuperID, expr_null)</sqlines>
+tmpktq7_tt7.sql,295,IFNULL,<sqlines>IFNULL(P_HasBranch,HasBranch)</sqlines>,<sqlines>IFNULL(P_HasBranch,HasBranch)</sqlines>,<sqlines>IFNULL(P_HasBranch,expr_null)</sqlines>,<sqlines>IFNULL(P_HasBranch,expr_null)</sqlines>
+tmpktq7_tt7.sql,296,IFNULL,<sqlines>IFNULL(P_Passcode,Passcode)</sqlines>,<sqlines>IFNULL(P_Passcode,Passcode)</sqlines>,<sqlines>IFNULL(P_Passcode,expr_null)</sqlines>,<sqlines>IFNULL(P_Passcode,expr_null)</sqlines>
+tmpktq7_tt7.sql,310,IFNULL,<sqlines>IFNULL(C_OBP_ID,'')</sqlines>,<sqlines>IFNULL(C_OBP_ID,'')</sqlines>,<sqlines>IFNULL(C_OBP_ID,'')</sqlines>,<sqlines>IFNULL(C_OBP_ID,'')</sqlines>
+tmpktq7_tt7.sql,318,IFNULL,<sqlines>IFNULL(C_OBP_ID,'')</sqlines>,<sqlines>IFNULL(C_OBP_ID,'')</sqlines>,<sqlines>IFNULL(C_OBP_ID,'')</sqlines>,<sqlines>IFNULL(C_OBP_ID,'')</sqlines>
+tmpktq7_tt7.sql,338,IFNULL,<sqlines>IFNULL(V_UE_ID,'')</sqlines>,<sqlines>IFNULL(V_UE_ID,'')</sqlines>,<sqlines>IFNULL(V_UE_ID,'')</sqlines>,<sqlines>IFNULL(V_UE_ID,'')</sqlines>
+tmpktq7_tt7.sql,340,IFNULL,<sqlines>IFNULL(V_Elock_access_level,0)</sqlines>,<sqlines>IFNULL(V_Elock_access_level,0)</sqlines>,<sqlines>IFNULL(V_Elock_access_level,0)</sqlines>,<sqlines>IFNULL(V_Elock_access_level,0)</sqlines>
+tmpktq7_tt7.sql,344,NOW,<sqlines>NOW()</sqlines>,<sqlines>NOW()</sqlines>,<sqlines>NOW()</sqlines>,<sqlines>NOW()</sqlines>
+tmpktq7_tt7.sql,352,NOW,<sqlines>NOW()</sqlines>,<sqlines>NOW()</sqlines>,<sqlines>NOW()</sqlines>,<sqlines>NOW()</sqlines>
+tmpktq7_tt7.sql,352,NOW,<sqlines>NOW()</sqlines>,<sqlines>NOW()</sqlines>,<sqlines>NOW()</sqlines>,<sqlines>NOW()</sqlines>

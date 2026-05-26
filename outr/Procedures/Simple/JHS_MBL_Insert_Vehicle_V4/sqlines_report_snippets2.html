@@ -1,0 +1,250 @@
+<style type="text/css">
+body { font-family: verdana; }
+h1 { font-family: trebuchet ms, verdana; font-size: 20px; color: #000000; border-bottom:1px solid grey; }
+h2 { font-family: trebuchet ms, verdana; font-size: 18px; color: #000000; border-bottom:1px solid grey; }
+p { font-size: 13px; }
+table { font-size: 13px; border: 1px solid; border-collapse:collapse; }
+.report_tab tr:hover td { background-color: #A4BBFE; }
+.snippet_tab { width:100%; table-layout:fixed; overflow-wrap:break-word; word-wrap: break-word; word-break: break-word; }
+.snippet_num_col { width:auto; min-width: 10px;}
+.snippet_col { width:48%; }
+th { background: #FFFFFF; padding: 0px 10px 0px 10px; border: 1px solid grey; }
+td { padding: 0px 10px 0px 10px; border: 1px solid grey; }
+.td_warn { background:yellow; }
+.td_error { background:lightpink; }
+a:link { text-decoration: none; color: #0000A0;}
+a:visited { text-decoration: none; color: #0000A0;}
+a:active { text-decoration: none; color: #0000A0;}
+a:hover { text-decoration: none; color: #800517;}
+pre { white-space: pre-wrap; } 
+.token_kw { color:blue }
+.token_str { color:green }
+.token_num { color:brown }
+.token_dtype { color:maroon  }
+.token_symb { color:darkblue }
+.token_comment { color:grey }
+.token_func { color:blue }
+.token_udf { color:#8B0000 }
+.token_ok { background-color:#E0FFD2 }
+.token_error { background-color:#FFCCCB }
+.token_warn { background-color:#FFF380 }
+
+.dotted-underline {
+  display: inline-block; /* Required for width control */
+  position: relative;
+  padding-bottom: 1px; /* Space for the underline */
+}
+
+.dotted-underline::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 25%; /* Underline covers 25% of text width */
+  border-bottom: 1px dotted #333; /* Adjust color/style */
+}
+
+.tooltip { position: relative; display: inline-block; cursor: pointer; }
+.tooltip .tooltiptext {
+  visibility: hidden;
+  background-color: #fff;
+  color: #555;
+  font-family: verdana;
+  font-size: 11px; 
+  border-style: ridge;
+  border-radius: 6px;
+  padding: 5px 5px;
+  position: absolute;
+  z-index: 1;
+  left: 100%;           /* tooltip is placed on the right without any padding */
+  white-space: normal;
+  top: 50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+  width: max-content;
+  margin-left: -10px;  /* tooltip sligthly overlaps on the right so we can easily go to link */
+  user-select: none;
+}
+.tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
+
+</style><a name="pl_statements_SET"></a><p>SET - Assign value</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpi44b61cv.sql:47) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span><span class="token_ok">v_handler_invoked</span> <span class="token_ok">:</span>= <span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpi44b61cv.sql:77) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_IMEI = <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span>V_IMEI <span class="token_ok">:</span>= <span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpi44b61cv.sql:81) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> P_IMEI = <span class="token_kw">CASE</span> <span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">1</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000000'</span>,V_IMEI) 
+							<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">2</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000000'</span>,V_IMEI)
+							<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">3</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000000'</span>,V_IMEI)
+							<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">4</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000'</span>,V_IMEI)
+							<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">5</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000'</span>,V_IMEI)
+							<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">6</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000'</span>,V_IMEI)
+							<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">7</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000'</span>,V_IMEI)
+							<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">8</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000'</span>,V_IMEI)
+							<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">9</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000'</span>,V_IMEI)
+							<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">11</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0'</span>,V_IMEI)
+							<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">12</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,V_IMEI)
+							<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI) &gt; <span class="token_num">12</span> <span class="token_kw">THEN</span> V_IMEI <span class="token_kw">END</span></pre></td><td valign="top"><pre> 
+</span>P_IMEI <span class="token_ok">:</span>= <span class="token_kw">CASE</span> <span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">1</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000000'</span>,V_IMEI) 
+							<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">2</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000000'</span>,V_IMEI)
+							<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">3</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000000'</span>,V_IMEI)
+							<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">4</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000'</span>,V_IMEI)
+							<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">5</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000'</span>,V_IMEI)
+							<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">6</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000'</span>,V_IMEI)
+							<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">7</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000'</span>,V_IMEI)
+							<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">8</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000'</span>,V_IMEI)
+							<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">9</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000'</span>,V_IMEI)
+							<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">11</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0'</span>,V_IMEI)
+							<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">12</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,V_IMEI)
+							<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI) &gt; <span class="token_num">12</span> <span class="token_kw">THEN</span> V_IMEI <span class="token_kw">END</span></pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpi44b61cv.sql:94) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> P_IMSI = P_IMEI</pre></td><td valign="top"><pre> 
+</span>P_IMSI <span class="token_ok">:</span>= P_IMEI</pre></td></tr>
+<tr><td valign="top">5</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpi44b61cv.sql:106) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">6</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpi44b61cv.sql:126) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_FleetID = <span class="token_udf">UUID</span>()</pre></td><td valign="top"><pre> 
+</span>V_FleetID <span class="token_ok">:</span>= <span class="token_udf">UUID</span>()</pre></td></tr>
+<tr><td valign="top">7</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpi44b61cv.sql:137) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">8</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpi44b61cv.sql:146) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">9</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpi44b61cv.sql:201) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">10</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpi44b61cv.sql:230) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">11</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpi44b61cv.sql:280) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">12</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpi44b61cv.sql:310) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+</tbody></table><a name="pl_statements_SET_issues"></a><p>SET - Assign value - Issues</p><table class="snippet_tab"><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpi44b61cv.sql:81</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>2</td><td>tmpi44b61cv.sql:82</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>3</td><td>tmpi44b61cv.sql:83</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>4</td><td>tmpi44b61cv.sql:84</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>5</td><td>tmpi44b61cv.sql:85</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>6</td><td>tmpi44b61cv.sql:86</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>7</td><td>tmpi44b61cv.sql:87</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>8</td><td>tmpi44b61cv.sql:88</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>9</td><td>tmpi44b61cv.sql:89</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>10</td><td>tmpi44b61cv.sql:90</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>11</td><td>tmpi44b61cv.sql:91</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>12</td><td>tmpi44b61cv.sql:92</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+</table>
+  
+  
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<a name="conversion_issues"></a>
+<h2>Conversion Issues</h2>
+
+<p>Conversion issues that require review:</p><a name="conversion_issues_CURRENT_TIMESTAMP"></a><p>CURRENT_TIMESTAMP - Get current date and time</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpi44b61cv.sql:218</td><td><pre><span class="token_error"><span class="token_kw">CURRENT_TIMESTAMP</span></span>(<span class="token_error"><span class="token_num">3</span></span>)</pre></td></tr>
+<tr><td>2</td><td>tmpi44b61cv.sql:247</td><td><pre><span class="token_error"><span class="token_kw">CURRENT_TIMESTAMP</span></span>(<span class="token_error"><span class="token_num">3</span></span>)</pre></td></tr>
+<tr><td>3</td><td>tmpi44b61cv.sql:297</td><td><pre><span class="token_error"><span class="token_kw">CURRENT_TIMESTAMP</span></span>(<span class="token_error"><span class="token_num">3</span></span>)</pre></td></tr>
+<tr><td>4</td><td>tmpi44b61cv.sql:327</td><td><pre><span class="token_error"><span class="token_kw">CURRENT_TIMESTAMP</span></span>(<span class="token_error"><span class="token_num">3</span></span>)</pre></td></tr>
+</table><a name="conversion_issues_DECLARE_HANDLER"></a><p>DECLARE HANDLER - Declare condition handler</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpi44b61cv.sql:45</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+		<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+		<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td>2</td><td>tmpi44b61cv.sql:50</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>,<span class="token_error">SQLWARNING</span>
+		<span class="token_error"><span class="token_kw">BEGIN</span></span>		
+			<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+			@p2 = <span class="token_error">Message_TEXT</span>;
+			<span class="token_kw">ROLLBACK</span>;
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName,Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'JHS_MBL_Insert_Vehicle_V4'</span>, @p2);
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "status","Sorry something went wrong" <span class="token_kw">AS</span> "message";
+		<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+</table><a name="conversion_issues_IFNULL"></a><p>IFNULL - Replace NULL value</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpi44b61cv.sql:68</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_DriverID,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>2</td><td>tmpi44b61cv.sql:70</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_PD_ID,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>3</td><td>tmpi44b61cv.sql:70</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_IMEI,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>4</td><td>tmpi44b61cv.sql:73</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(PD_ID,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>5</td><td>tmpi44b61cv.sql:75</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_IMEI,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>6</td><td>tmpi44b61cv.sql:124</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_DriverID,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>7</td><td>tmpi44b61cv.sql:133</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_DriverID,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>8</td><td>tmpi44b61cv.sql:144</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_DriverID,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>9</td><td>tmpi44b61cv.sql:204</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_AssetName,AssetName)</pre></td></tr>
+<tr><td>10</td><td>tmpi44b61cv.sql:205</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_AssetType,AssetType)</pre></td></tr>
+<tr><td>11</td><td>tmpi44b61cv.sql:206</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_Capacity,Capacity)</pre></td></tr>
+<tr><td>12</td><td>tmpi44b61cv.sql:207</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_AssetModel,AssetModel)</pre></td></tr>
+<tr><td>13</td><td>tmpi44b61cv.sql:208</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_RegNo,RegNo)</pre></td></tr>
+<tr><td>14</td><td>tmpi44b61cv.sql:209</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_AssetMake,AssetMake)</pre></td></tr>
+<tr><td>15</td><td>tmpi44b61cv.sql:211</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_AssetYear,AssetYear)</pre></td></tr>
+<tr><td>16</td><td>tmpi44b61cv.sql:212</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_FuelType,FuelType)</pre></td></tr>
+<tr><td>17</td><td>tmpi44b61cv.sql:213</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_LastUpdatedForJio,LastUpdatedForJio)</pre></td></tr>
+<tr><td>18</td><td>tmpi44b61cv.sql:233</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_AssetName,AssetName)</pre></td></tr>
+<tr><td>19</td><td>tmpi44b61cv.sql:234</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_AssetType,AssetType)</pre></td></tr>
+<tr><td>20</td><td>tmpi44b61cv.sql:235</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_Capacity,Capacity)</pre></td></tr>
+<tr><td>21</td><td>tmpi44b61cv.sql:236</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_AssetModel,AssetModel)</pre></td></tr>
+<tr><td>22</td><td>tmpi44b61cv.sql:237</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_RegNo,RegNo)</pre></td></tr>
+<tr><td>23</td><td>tmpi44b61cv.sql:238</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_AssetMake,AssetMake)</pre></td></tr>
+<tr><td>24</td><td>tmpi44b61cv.sql:240</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_AssetYear,AssetYear)</pre></td></tr>
+<tr><td>25</td><td>tmpi44b61cv.sql:241</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_FuelType,FuelType)</pre></td></tr>
+<tr><td>26</td><td>tmpi44b61cv.sql:242</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_LastUpdatedForJio,LastUpdatedForJio)</pre></td></tr>
+<tr><td>27</td><td>tmpi44b61cv.sql:283</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_AssetName,AssetName)</pre></td></tr>
+<tr><td>28</td><td>tmpi44b61cv.sql:284</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_AssetType,AssetType)</pre></td></tr>
+<tr><td>29</td><td>tmpi44b61cv.sql:285</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_Capacity,Capacity)</pre></td></tr>
+<tr><td>30</td><td>tmpi44b61cv.sql:286</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_AssetModel,AssetModel)</pre></td></tr>
+<tr><td>31</td><td>tmpi44b61cv.sql:287</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_RegNo,RegNo)</pre></td></tr>
+<tr><td>32</td><td>tmpi44b61cv.sql:288</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_AssetMake,AssetMake)</pre></td></tr>
+<tr><td>33</td><td>tmpi44b61cv.sql:290</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_AssetYear,AssetYear)</pre></td></tr>
+<tr><td>34</td><td>tmpi44b61cv.sql:291</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_FuelType,FuelType)</pre></td></tr>
+<tr><td>35</td><td>tmpi44b61cv.sql:292</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_LastUpdatedForJio,LastUpdatedForJio)</pre></td></tr>
+<tr><td>36</td><td>tmpi44b61cv.sql:313</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_AssetName,AssetName)</pre></td></tr>
+<tr><td>37</td><td>tmpi44b61cv.sql:314</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_AssetType,AssetType)</pre></td></tr>
+<tr><td>38</td><td>tmpi44b61cv.sql:315</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_Capacity,Capacity)</pre></td></tr>
+<tr><td>39</td><td>tmpi44b61cv.sql:316</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_AssetModel,AssetModel)</pre></td></tr>
+<tr><td>40</td><td>tmpi44b61cv.sql:317</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_RegNo,RegNo)</pre></td></tr>
+<tr><td>41</td><td>tmpi44b61cv.sql:318</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_AssetMake,AssetMake)</pre></td></tr>
+<tr><td>42</td><td>tmpi44b61cv.sql:320</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_AssetYear,AssetYear)</pre></td></tr>
+<tr><td>43</td><td>tmpi44b61cv.sql:321</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_FuelType,FuelType)</pre></td></tr>
+<tr><td>44</td><td>tmpi44b61cv.sql:322</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_LastUpdatedForJio,LastUpdatedForJio)</pre></td></tr>
+</table><a name="conversion_issues_JSON"></a><p>JSON - JSON data</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpi44b61cv.sql:30</td><td><pre><span class="token_error">JSON</span></pre></td></tr>
+</table><a name="conversion_issues_LENGTH"></a><p>LENGTH - Get string length</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpi44b61cv.sql:81</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>2</td><td>tmpi44b61cv.sql:82</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>3</td><td>tmpi44b61cv.sql:83</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>4</td><td>tmpi44b61cv.sql:84</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>5</td><td>tmpi44b61cv.sql:85</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>6</td><td>tmpi44b61cv.sql:86</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>7</td><td>tmpi44b61cv.sql:87</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>8</td><td>tmpi44b61cv.sql:88</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>9</td><td>tmpi44b61cv.sql:89</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>10</td><td>tmpi44b61cv.sql:90</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>11</td><td>tmpi44b61cv.sql:91</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>12</td><td>tmpi44b61cv.sql:92</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+</table><a name="conversion_issues_START_TRANSACTION"></a><p>START TRANSACTION - Start transaction</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpi44b61cv.sql:99</td><td><pre><span class="token_error">START</span>  <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>2</td><td>tmpi44b61cv.sql:107</td><td><pre><span class="token_error">START</span>  <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>3</td><td>tmpi44b61cv.sql:127</td><td><pre><span class="token_error">START</span>  <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>4</td><td>tmpi44b61cv.sql:138</td><td><pre><span class="token_error">START</span>  <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>5</td><td>tmpi44b61cv.sql:147</td><td><pre><span class="token_error">START</span>  <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>6</td><td>tmpi44b61cv.sql:157</td><td><pre><span class="token_error">START</span>  <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>7</td><td>tmpi44b61cv.sql:202</td><td><pre><span class="token_error">START</span>  <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>8</td><td>tmpi44b61cv.sql:231</td><td><pre><span class="token_error">START</span>  <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>9</td><td>tmpi44b61cv.sql:281</td><td><pre><span class="token_error">START</span>  <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>10</td><td>tmpi44b61cv.sql:311</td><td><pre><span class="token_error">START</span>  <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+</table><a name="conversion_issues_UNSIGNED"></a><p>UNSIGNED - Integer number</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpi44b61cv.sql:73</td><td><pre><span class="token_error"><span class="token_kw">UNSIGNED</span></span><span class="token_error"><span class="token_kw">)</span></span></pre></td></tr>
+</table>
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+

@@ -1,0 +1,464 @@
+<style type="text/css">
+body { font-family: verdana; }
+h1 { font-family: trebuchet ms, verdana; font-size: 20px; color: #000000; border-bottom:1px solid grey; }
+h2 { font-family: trebuchet ms, verdana; font-size: 18px; color: #000000; border-bottom:1px solid grey; }
+p { font-size: 13px; }
+table { font-size: 13px; border: 1px solid; border-collapse:collapse; }
+.report_tab tr:hover td { background-color: #A4BBFE; }
+.snippet_tab { width:100%; table-layout:fixed; overflow-wrap:break-word; word-wrap: break-word; word-break: break-word; }
+.snippet_num_col { width:auto; min-width: 10px;}
+.snippet_col { width:48%; }
+th { background: #FFFFFF; padding: 0px 10px 0px 10px; border: 1px solid grey; }
+td { padding: 0px 10px 0px 10px; border: 1px solid grey; }
+.td_warn { background:yellow; }
+.td_error { background:lightpink; }
+a:link { text-decoration: none; color: #0000A0;}
+a:visited { text-decoration: none; color: #0000A0;}
+a:active { text-decoration: none; color: #0000A0;}
+a:hover { text-decoration: none; color: #800517;}
+pre { white-space: pre-wrap; } 
+.token_kw { color:blue }
+.token_str { color:green }
+.token_num { color:brown }
+.token_dtype { color:maroon  }
+.token_symb { color:darkblue }
+.token_comment { color:grey }
+.token_func { color:blue }
+.token_udf { color:#8B0000 }
+.token_ok { background-color:#E0FFD2 }
+.token_error { background-color:#FFCCCB }
+.token_warn { background-color:#FFF380 }
+
+.dotted-underline {
+  display: inline-block; /* Required for width control */
+  position: relative;
+  padding-bottom: 1px; /* Space for the underline */
+}
+
+.dotted-underline::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 25%; /* Underline covers 25% of text width */
+  border-bottom: 1px dotted #333; /* Adjust color/style */
+}
+
+.tooltip { position: relative; display: inline-block; cursor: pointer; }
+.tooltip .tooltiptext {
+  visibility: hidden;
+  background-color: #fff;
+  color: #555;
+  font-family: verdana;
+  font-size: 11px; 
+  border-style: ridge;
+  border-radius: 6px;
+  padding: 5px 5px;
+  position: absolute;
+  z-index: 1;
+  left: 100%;           /* tooltip is placed on the right without any padding */
+  white-space: normal;
+  top: 50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+  width: max-content;
+  margin-left: -10px;  /* tooltip sligthly overlaps on the right so we can easily go to link */
+  user-select: none;
+}
+.tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
+
+</style>
+
+<!------------------------------->
+
+<h2>Top-Level Statements by Type</h2>
+
+<p>Standalone top-level SQL statements by type excluding nested statements that appear inside other statements 
+(CREATE TABLE or INSERT inside CREATE PROCEDURE i.e.):</p>
+<a name="top_statements_by_type_table_Stored_Procedure"></a><p>Stored Procedure</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpaq0blx4g.sql:1) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">CREATE</span></span></span><span class="tooltiptext"><b>CREATE</b> - Create procedure</span></span> <span class="token_ok">DEFINER</span><span class="token_ok">=</span><span class="token_ok">`JMTK`</span><span class="token_ok">@</span><span class="token_ok">`%`</span> <span class="token_kw">PROCEDURE</span> <span class="token_ok">`JHS_Update_UserPasscode`</span>(
+P_User 	<span class="token_error">JSON</span>
+)
+<span class="token_kw">BEGIN</span>
+		
+	<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+	<span class="token_error"><span class="token_kw">END</span></span>;
+
+	<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>,<span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+	@p2 = <span class="token_error">Message_TEXT</span>;
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName,Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'JHS_Update_UserPasscode'</span>, @p2);
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status","Sorry something went wrong" <span class="token_kw">AS</span> "Message";
+	<span class="token_error"><span class="token_kw">END</span></span>;
+    
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">DROP</span></span><span class="tooltiptext"><b>DROP</b> - Drop table</span></span> <span class="token_error"><span class="token_kw">TEMPORARY</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">TABLE</span></span><span class="tooltiptext"><b>TABLE</b> - Drop table</span></span> <span class="token_kw">IF</span> <span class="token_kw">EXISTS</span> Temp_UserPasscode;
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">CREATE</span></span><span class="tooltiptext"><b>CREATE</b> - Create table</span></span> <span class="token_error">TEMPORARY</span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">TABLE</span></span><span class="tooltiptext"><b>TABLE</b> - Create table</span></span> Temp_UserPasscode
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> UD_ID, UserId, UserName,Passcode,EncryptPasscode <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_warn"><span class="token_kw">JSON_TABLE</span></span>
+	(
+		<span class="token_ok">P_User</span><span class="token_ok">,</span> <span class="token_ok">"$[*]"</span> <span class="token_ok"><span class="token_kw">COLUMNS</span></span><span class="token_ok">(</span><span class="token_ok">UD_ID</span> <span class="token_kw">BIGINT</span> <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.UD_ID"</span>, <span class="token_ok">UserId</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.UserId"</span>, <span class="token_ok">UserName</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.UserName"</span>
+        ,<span class="token_ok">Passcode</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.Passcode"</span>,<span class="token_ok">EncryptPasscode</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.EncryptPasscode"</span><span class="token_ok">)</span>
+	)jt;
+    
+ 
+    
+ 
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span>;
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> UserDetail U
+    <span class="token_ok"><span class="token_kw">INNER</span></span> <span class="token_ok"><span class="token_kw">JOIN</span></span> Temp_UserPasscode T <span class="token_ok"><span class="token_kw">ON</span></span> T.UserId = U.UserId
+    <span class="token_ok"><span class="token_kw">SET</span></span> <span class="token_ok">U.Passcode</span> <span class="token_ok">=</span> <span class="token_ok">T.EncryptPasscode</span>;
+    
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">200</span> <span class="token_kw">AS</span> "Status","Updated Succesfully" <span class="token_kw">AS</span> "Message";    
+
+<span class="token_kw">END</span></pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">CREATE OR REPLACE</span></span></span><span class="tooltiptext"><b>CREATE</b> - Create procedure</span></span>  <span class="token_kw">PROCEDURE</span> <span class="token_ok">JHS_Update_UserPasscode</span>(
+P_User 	<span class="token_error">JSON</span><span class="token_ok">, </span><span class="token_kw"><span class="token_ok">IN OUT </span></span><span class="token_ok">cur</span><span class="token_kw"><span class="token_ok"> REFCURSOR</span></span><span class="token_ok">, </span><span class="token_kw"><span class="token_ok">IN OUT </span></span><span class="token_ok">cur2</span><span class="token_kw"><span class="token_ok"> REFCURSOR</span></span>
+)
+<span class="token_kw"><span class="token_ok">AS $$
+</span></span><span class="token_kw"><span class="token_ok">DECLARE
+v_handler_invoked TEXT;
+</span></span><span class="token_kw">BEGIN</span>
+		
+	<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+	</span><span class="token_ok">v_handler_invoked</span> <span class="token_ok">:</span>= <span class="token_num">1</span>;
+	<span class="token_error"><span class="token_kw">END</span></span>;
+
+	<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>,<span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+	@p2 = <span class="token_error">Message_TEXT</span>;
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName,Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'JHS_Update_UserPasscode'</span>, @p2);
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status","Sorry something went wrong" <span class="token_kw">AS</span> "Message";
+	<span class="token_error"><span class="token_kw">END</span></span>;
+    
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">DROP</span></span><span class="tooltiptext"><b>DROP</b> - Drop table</span></span> <span class="token_error"><span class="token_kw">TEMPORARY</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">TABLE</span></span><span class="tooltiptext"><b>TABLE</b> - Drop table</span></span> <span class="token_kw">IF</span> <span class="token_kw">EXISTS</span> Temp_UserPasscode;
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">CREATE</span></span><span class="tooltiptext"><b>CREATE</b> - Create table</span></span> <span class="token_error">TEMPORARY</span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">TABLE</span></span><span class="tooltiptext"><b>TABLE</b> - Create table</span></span> Temp_UserPasscode
+	<span class="token_kw"><span class="token_ok">OPEN cur FOR </span></span><span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> UD_ID, UserId, UserName,Passcode,EncryptPasscode <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_warn"><span class="token_kw">LATERAL</span></span>
+	(
+ <span class="token_ok"><span class="token_kw">SELECT</span></span> <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">BIGINT</span><span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">UD_ID</span>, <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">UserId</span>, <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">UserName</span>
+        , <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">Passcode</span>, <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">EncryptPasscode</span>
+	<span class="token_ok">FROM (SELECT JSONB_PATH_QUERY(P_User::JSONB, "$[*]") json_data) t</span>)jt;
+    
+ 
+    
+ 
+    </span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span>;
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> UserDetail U
+    <span class="token_kw"><span class="token_ok">SET</span></span><span class="token_ok"> </span><span class="token_ok">Passcode</span><span class="token_ok"> </span><span class="token_ok">=</span><span class="token_ok"> </span><span class="token_ok">T.EncryptPasscode</span><span class="token_kw"><span class="token_ok">
+</span></span><span class="token_ok"> </span><span class="token_ok"> </span><span class="token_ok"> </span><span class="token_ok"> </span><span class="token_ok"><span class="token_kw">FROM</span></span> Temp_UserPasscode T <span class="token_ok"><span class="token_kw">WHERE</span></span> T.UserId = U.UserId
+;
+    
+    <span class="token_kw"><span class="token_ok">OPEN cur2 FOR </span></span><span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">200</span> <span class="token_kw">AS</span> "Status","Updated Succesfully" <span class="token_kw">AS</span> "Message";    
+
+<span class="token_kw">END</span><span class="token_kw"><span class="token_ok">;</span></span><span class="token_ok">
+</span><span class="token_kw"><span class="token_ok">$$ LANGUAGE</span></span><span class="token_kw"><span class="token_ok"> plpgsql;</span></span></pre></td></tr>
+</tbody></table><a name="top_statements_by_type_table_Stored_Procedure_issues"></a><p>Stored Procedure - Issues</p><table class="snippet_tab"><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpaq0blx4g.sql:6</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td>2</td><td>tmpaq0blx4g.sql:11</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>,<span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+	@p2 = <span class="token_error">Message_TEXT</span>;
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName,Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'JHS_Update_UserPasscode'</span>, @p2);
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status","Sorry something went wrong" <span class="token_kw">AS</span> "Message";
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td>3</td><td>tmpaq0blx4g.sql:2</td><td><pre><span class="token_error">JSON</span></pre></td></tr>
+</table>
+
+
+<!------------------------------->
+
+<h2>All SQL Statements</h2>
+
+<p>Note that some statements can be nested within others (CREATE TABLE or INSERT inside CREATE PROCEDURE i.e. so issues, lines and other metrics cannot be summed): </p>
+<a name="statements_table_CREATE_PROCEDURE"></a><p>CREATE PROCEDURE - Create procedure</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpaq0blx4g.sql:1) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">CREATE</span></span></span><span class="tooltiptext"><b>CREATE</b> - Create procedure</span></span> <span class="token_ok">DEFINER</span><span class="token_ok">=</span><span class="token_ok">`JMTK`</span><span class="token_ok">@</span><span class="token_ok">`%`</span> <span class="token_kw">PROCEDURE</span> <span class="token_ok">`JHS_Update_UserPasscode`</span>(
+P_User 	<span class="token_error">JSON</span>
+)
+<span class="token_kw">BEGIN</span>
+		
+	<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+	<span class="token_error"><span class="token_kw">END</span></span>;
+
+	<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>,<span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+	@p2 = <span class="token_error">Message_TEXT</span>;
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName,Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'JHS_Update_UserPasscode'</span>, @p2);
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status","Sorry something went wrong" <span class="token_kw">AS</span> "Message";
+	<span class="token_error"><span class="token_kw">END</span></span>;
+    
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">DROP</span></span><span class="tooltiptext"><b>DROP</b> - Drop table</span></span> <span class="token_error"><span class="token_kw">TEMPORARY</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">TABLE</span></span><span class="tooltiptext"><b>TABLE</b> - Drop table</span></span> <span class="token_kw">IF</span> <span class="token_kw">EXISTS</span> Temp_UserPasscode;
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">CREATE</span></span><span class="tooltiptext"><b>CREATE</b> - Create table</span></span> <span class="token_error">TEMPORARY</span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">TABLE</span></span><span class="tooltiptext"><b>TABLE</b> - Create table</span></span> Temp_UserPasscode
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> UD_ID, UserId, UserName,Passcode,EncryptPasscode <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_warn"><span class="token_kw">JSON_TABLE</span></span>
+	(
+		<span class="token_ok">P_User</span><span class="token_ok">,</span> <span class="token_ok">"$[*]"</span> <span class="token_ok"><span class="token_kw">COLUMNS</span></span><span class="token_ok">(</span><span class="token_ok">UD_ID</span> <span class="token_kw">BIGINT</span> <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.UD_ID"</span>, <span class="token_ok">UserId</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.UserId"</span>, <span class="token_ok">UserName</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.UserName"</span>
+        ,<span class="token_ok">Passcode</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.Passcode"</span>,<span class="token_ok">EncryptPasscode</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.EncryptPasscode"</span><span class="token_ok">)</span>
+	)jt;
+    
+ 
+    
+ 
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span>;
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> UserDetail U
+    <span class="token_ok"><span class="token_kw">INNER</span></span> <span class="token_ok"><span class="token_kw">JOIN</span></span> Temp_UserPasscode T <span class="token_ok"><span class="token_kw">ON</span></span> T.UserId = U.UserId
+    <span class="token_ok"><span class="token_kw">SET</span></span> <span class="token_ok">U.Passcode</span> <span class="token_ok">=</span> <span class="token_ok">T.EncryptPasscode</span>;
+    
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">200</span> <span class="token_kw">AS</span> "Status","Updated Succesfully" <span class="token_kw">AS</span> "Message";    
+
+<span class="token_kw">END</span></pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">CREATE OR REPLACE</span></span></span><span class="tooltiptext"><b>CREATE</b> - Create procedure</span></span>  <span class="token_kw">PROCEDURE</span> <span class="token_ok">JHS_Update_UserPasscode</span>(
+P_User 	<span class="token_error">JSON</span><span class="token_ok">, </span><span class="token_kw"><span class="token_ok">IN OUT </span></span><span class="token_ok">cur</span><span class="token_kw"><span class="token_ok"> REFCURSOR</span></span><span class="token_ok">, </span><span class="token_kw"><span class="token_ok">IN OUT </span></span><span class="token_ok">cur2</span><span class="token_kw"><span class="token_ok"> REFCURSOR</span></span>
+)
+<span class="token_kw"><span class="token_ok">AS $$
+</span></span><span class="token_kw"><span class="token_ok">DECLARE
+v_handler_invoked TEXT;
+</span></span><span class="token_kw">BEGIN</span>
+		
+	<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+	</span><span class="token_ok">v_handler_invoked</span> <span class="token_ok">:</span>= <span class="token_num">1</span>;
+	<span class="token_error"><span class="token_kw">END</span></span>;
+
+	<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>,<span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+	@p2 = <span class="token_error">Message_TEXT</span>;
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName,Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'JHS_Update_UserPasscode'</span>, @p2);
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status","Sorry something went wrong" <span class="token_kw">AS</span> "Message";
+	<span class="token_error"><span class="token_kw">END</span></span>;
+    
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">DROP</span></span><span class="tooltiptext"><b>DROP</b> - Drop table</span></span> <span class="token_error"><span class="token_kw">TEMPORARY</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">TABLE</span></span><span class="tooltiptext"><b>TABLE</b> - Drop table</span></span> <span class="token_kw">IF</span> <span class="token_kw">EXISTS</span> Temp_UserPasscode;
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">CREATE</span></span><span class="tooltiptext"><b>CREATE</b> - Create table</span></span> <span class="token_error">TEMPORARY</span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">TABLE</span></span><span class="tooltiptext"><b>TABLE</b> - Create table</span></span> Temp_UserPasscode
+	<span class="token_kw"><span class="token_ok">OPEN cur FOR </span></span><span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> UD_ID, UserId, UserName,Passcode,EncryptPasscode <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_warn"><span class="token_kw">LATERAL</span></span>
+	(
+ <span class="token_ok"><span class="token_kw">SELECT</span></span> <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">BIGINT</span><span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">UD_ID</span>, <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">UserId</span>, <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">UserName</span>
+        , <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">Passcode</span>, <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">EncryptPasscode</span>
+	<span class="token_ok">FROM (SELECT JSONB_PATH_QUERY(P_User::JSONB, "$[*]") json_data) t</span>)jt;
+    
+ 
+    
+ 
+    </span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span>;
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> UserDetail U
+    <span class="token_kw"><span class="token_ok">SET</span></span><span class="token_ok"> </span><span class="token_ok">Passcode</span><span class="token_ok"> </span><span class="token_ok">=</span><span class="token_ok"> </span><span class="token_ok">T.EncryptPasscode</span><span class="token_kw"><span class="token_ok">
+</span></span><span class="token_ok"> </span><span class="token_ok"> </span><span class="token_ok"> </span><span class="token_ok"> </span><span class="token_ok"><span class="token_kw">FROM</span></span> Temp_UserPasscode T <span class="token_ok"><span class="token_kw">WHERE</span></span> T.UserId = U.UserId
+;
+    
+    <span class="token_kw"><span class="token_ok">OPEN cur2 FOR </span></span><span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">200</span> <span class="token_kw">AS</span> "Status","Updated Succesfully" <span class="token_kw">AS</span> "Message";    
+
+<span class="token_kw">END</span><span class="token_kw"><span class="token_ok">;</span></span><span class="token_ok">
+</span><span class="token_kw"><span class="token_ok">$$ LANGUAGE</span></span><span class="token_kw"><span class="token_ok"> plpgsql;</span></span></pre></td></tr>
+</tbody></table><a name="statements_table_CREATE_PROCEDURE_issues"></a><p>CREATE PROCEDURE - Create procedure - Issues</p><table class="snippet_tab"><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpaq0blx4g.sql:6</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td>2</td><td>tmpaq0blx4g.sql:11</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>,<span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+	@p2 = <span class="token_error">Message_TEXT</span>;
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName,Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'JHS_Update_UserPasscode'</span>, @p2);
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status","Sorry something went wrong" <span class="token_kw">AS</span> "Message";
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td>3</td><td>tmpaq0blx4g.sql:2</td><td><pre><span class="token_error">JSON</span></pre></td></tr>
+</table><a name="statements_table_DROP_TABLE"></a><p>DROP TABLE - Drop table</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpaq0blx4g.sql:19) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">DROP</span></span><span class="tooltiptext"><b>DROP</b> - Drop table</span></span> <span class="token_error"><span class="token_kw">TEMPORARY</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">TABLE</span></span><span class="tooltiptext"><b>TABLE</b> - Drop table</span></span> <span class="token_kw">IF</span> <span class="token_kw">EXISTS</span> Temp_UserPasscode</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">DROP</span></span><span class="tooltiptext"><b>DROP</b> - Drop table</span></span> <span class="token_error"><span class="token_kw">TEMPORARY</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">TABLE</span></span><span class="tooltiptext"><b>TABLE</b> - Drop table</span></span> <span class="token_kw">IF</span> <span class="token_kw">EXISTS</span> Temp_UserPasscode</pre></td></tr>
+</tbody></table><a name="statements_table_INSERT"></a><p>INSERT - Insert rows</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpaq0blx4g.sql:15) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName,Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'JHS_Update_UserPasscode'</span>, @p2);</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName,Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'JHS_Update_UserPasscode'</span>, @p2);</pre></td></tr>
+</tbody></table><a name="statements_table_SELECT"></a><p>SELECT - Execute query</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpaq0blx4g.sql:16) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status","Sorry something went wrong" <span class="token_kw">AS</span> "Message"</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status","Sorry something went wrong" <span class="token_kw">AS</span> "Message"</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpaq0blx4g.sql:21) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> UD_ID, UserId, UserName,Passcode,EncryptPasscode <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_warn"><span class="token_kw">JSON_TABLE</span></span>
+	(
+		<span class="token_ok">P_User</span><span class="token_ok">,</span> <span class="token_ok">"$[*]"</span> <span class="token_ok"><span class="token_kw">COLUMNS</span></span><span class="token_ok">(</span><span class="token_ok">UD_ID</span> <span class="token_kw">BIGINT</span> <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.UD_ID"</span>, <span class="token_ok">UserId</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.UserId"</span>, <span class="token_ok">UserName</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.UserName"</span>
+        ,<span class="token_ok">Passcode</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.Passcode"</span>,<span class="token_ok">EncryptPasscode</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.EncryptPasscode"</span><span class="token_ok">)</span>
+	)jt</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> UD_ID, UserId, UserName,Passcode,EncryptPasscode <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_warn"><span class="token_kw">LATERAL</span></span>
+	(
+ <span class="token_ok"><span class="token_kw">SELECT</span></span> <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">BIGINT</span><span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">UD_ID</span>, <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">UserId</span>, <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">UserName</span>
+        , <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">Passcode</span>, <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">EncryptPasscode</span>
+	<span class="token_ok">FROM (SELECT JSONB_PATH_QUERY(P_User::JSONB, "$[*]") json_data) t</span>)jt</pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpaq0blx4g.sql:35) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">200</span> <span class="token_kw">AS</span> "Status","Updated Succesfully" <span class="token_kw">AS</span> "Message"</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">200</span> <span class="token_kw">AS</span> "Status","Updated Succesfully" <span class="token_kw">AS</span> "Message"</pre></td></tr>
+</tbody></table><a name="statements_table_UPDATE"></a><p>UPDATE - Update rows</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpaq0blx4g.sql:31) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> UserDetail U
+    <span class="token_ok"><span class="token_kw">INNER</span></span> <span class="token_ok"><span class="token_kw">JOIN</span></span> Temp_UserPasscode T <span class="token_ok"><span class="token_kw">ON</span></span> T.UserId = U.UserId
+    <span class="token_ok"><span class="token_kw">SET</span></span> <span class="token_ok">U.Passcode</span> <span class="token_ok">=</span> <span class="token_ok">T.EncryptPasscode</span>;</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> UserDetail U
+    <span class="token_kw"><span class="token_ok">SET</span></span><span class="token_ok"> </span><span class="token_ok">Passcode</span><span class="token_ok"> </span><span class="token_ok">=</span><span class="token_ok"> </span><span class="token_ok">T.EncryptPasscode</span><span class="token_kw"><span class="token_ok">
+</span></span><span class="token_ok"> </span><span class="token_ok"> </span><span class="token_ok"> </span><span class="token_ok"> </span><span class="token_ok"><span class="token_kw">FROM</span></span> Temp_UserPasscode T <span class="token_ok"><span class="token_kw">WHERE</span></span> T.UserId = U.UserId
+;</pre></td></tr>
+</tbody></table>
+  
+  
+  
+  
+  
+  
+  
+  
+
+
+<!------------------------------->
+
+<h2>Data Types</h2>
+
+<p>All built-in data types:</p><a name="datatypes_table_BIGINT"></a><p>BIGINT - 64-bit integer number</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpaq0blx4g.sql:23) */</span>
+<span class="token_kw">BIGINT</span></pre></td><td valign="top"><pre> 
+<span class="token_kw">BIGINT</span></pre></td></tr>
+</tbody></table><a name="datatypes_table_JSON"></a><p>JSON - JSON data</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpaq0blx4g.sql:2) */</span>
+<span class="token_error">JSON</span></pre></td><td valign="top"><pre> 
+<span class="token_error">JSON</span></pre></td></tr>
+</tbody></table><a name="datatypes_table_VARCHAR"></a><p>VARCHAR - Variable-length string</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpaq0blx4g.sql:23) */</span>
+<span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)</pre></td><td valign="top"><pre> 
+<span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpaq0blx4g.sql:23) */</span>
+<span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)</pre></td><td valign="top"><pre> 
+<span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)</pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpaq0blx4g.sql:24) */</span>
+<span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)</pre></td><td valign="top"><pre> 
+<span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)</pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpaq0blx4g.sql:24) */</span>
+<span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)</pre></td><td valign="top"><pre> 
+<span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)</pre></td></tr>
+</tbody></table>
+  <p>Built-in data type details:</p><a name="datatype_dtl_table_VARCHAR(<=255)"></a><p>VARCHAR(<=255)</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpaq0blx4g.sql:23</td><td><pre><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)</pre></td></tr>
+<tr><td>2</td><td>tmpaq0blx4g.sql:23</td><td><pre><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)</pre></td></tr>
+<tr><td>3</td><td>tmpaq0blx4g.sql:24</td><td><pre><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)</pre></td></tr>
+<tr><td>4</td><td>tmpaq0blx4g.sql:24</td><td><pre><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)</pre></td></tr>
+</table>
+  
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<h2>Functions</h2>
+
+<p>All built-in functions:</p><a name="builtin_func_table_JSON_TABLE"></a><p>JSON_TABLE - Produce tabular data from JSON data</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpaq0blx4g.sql:21) */</span>
+<span class="token_warn"><span class="token_kw">JSON_TABLE</span></span>
+	(
+		<span class="token_ok">P_User</span><span class="token_ok">,</span> <span class="token_ok">"$[*]"</span> <span class="token_ok"><span class="token_kw">COLUMNS</span></span><span class="token_ok">(</span><span class="token_ok">UD_ID</span> <span class="token_kw">BIGINT</span> <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.UD_ID"</span>, <span class="token_ok">UserId</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.UserId"</span>, <span class="token_ok">UserName</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.UserName"</span>
+        ,<span class="token_ok">Passcode</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.Passcode"</span>,<span class="token_ok">EncryptPasscode</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.EncryptPasscode"</span><span class="token_ok">)</span>
+	)</pre></td><td valign="top"><pre> 
+<span class="token_warn"><span class="token_kw">LATERAL</span></span>
+	(
+ <span class="token_ok"><span class="token_kw">SELECT</span></span> <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">BIGINT</span><span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">UD_ID</span>, <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">UserId</span>, <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">UserName</span>
+        , <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">Passcode</span>, <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">EncryptPasscode</span>
+	<span class="token_ok">FROM (SELECT JSONB_PATH_QUERY(P_User::JSONB, "$[*]") json_data) t</span>)</pre></td></tr>
+</tbody></table>
+  
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<h2>Procedural Language Statements</h2>
+
+<p>All procedural SQL statements and constructs:</p><a name="pl_statements_DECLARE_HANDLER"></a><p>DECLARE HANDLER - Declare condition handler</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpaq0blx4g.sql:6) */</span>
+<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td><td valign="top"><pre> 
+<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+	</span><span class="token_ok">v_handler_invoked</span> <span class="token_ok">:</span>= <span class="token_num">1</span>;
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpaq0blx4g.sql:11) */</span>
+<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>,<span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+	@p2 = <span class="token_error">Message_TEXT</span>;
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName,Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'JHS_Update_UserPasscode'</span>, @p2);
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status","Sorry something went wrong" <span class="token_kw">AS</span> "Message";
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td><td valign="top"><pre> 
+<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>,<span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+	@p2 = <span class="token_error">Message_TEXT</span>;
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName,Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'JHS_Update_UserPasscode'</span>, @p2);
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status","Sorry something went wrong" <span class="token_kw">AS</span> "Message";
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+</tbody></table><a name="pl_statements_GET_DIAGNOSTICS"></a><p>GET DIAGNOSTICS - Get information</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpaq0blx4g.sql:13) */</span>
+<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+	@p2 = <span class="token_error">Message_TEXT</span></pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+	@p2 = <span class="token_error">Message_TEXT</span></pre></td></tr>
+</tbody></table><a name="pl_statements_SET"></a><p>SET - Assign value</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpaq0blx4g.sql:8) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span><span class="token_ok">v_handler_invoked</span> <span class="token_ok">:</span>= <span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpaq0blx4g.sql:30) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+</tbody></table>
+  
+  
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<a name="conversion_issues"></a>
+<h2>Conversion Issues</h2>
+
+<p>Conversion issues that require review:</p><a name="conversion_issues_DECLARE_HANDLER"></a><p>DECLARE HANDLER - Declare condition handler</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpaq0blx4g.sql:6</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td>2</td><td>tmpaq0blx4g.sql:11</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>,<span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+	@p2 = <span class="token_error">Message_TEXT</span>;
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName,Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'JHS_Update_UserPasscode'</span>, @p2);
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status","Sorry something went wrong" <span class="token_kw">AS</span> "Message";
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+</table><a name="conversion_issues_JSON"></a><p>JSON - JSON data</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpaq0blx4g.sql:2</td><td><pre><span class="token_error">JSON</span></pre></td></tr>
+</table>
+
+
+<!------------------------------->
+
+<a name="conversion_warnings"></a>
+<h2>Conversion Warnings</h2>
+
+<p>Conversion warnings that require review (conversion can be ok but some functionality can be restricted):</p><a name="conversion_warnings_JSON_TABLE_-_Function"></a><p>JSON_TABLE - Function - Produce tabular data from JSON data</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpaq0blx4g.sql:21) */</span>
+<span class="token_warn"><span class="token_kw">JSON_TABLE</span></span>
+	(
+		<span class="token_ok">P_User</span><span class="token_ok">,</span> <span class="token_ok">"$[*]"</span> <span class="token_ok"><span class="token_kw">COLUMNS</span></span><span class="token_ok">(</span><span class="token_ok">UD_ID</span> <span class="token_kw">BIGINT</span> <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.UD_ID"</span>, <span class="token_ok">UserId</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.UserId"</span>, <span class="token_ok">UserName</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.UserName"</span>
+        ,<span class="token_ok">Passcode</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.Passcode"</span>,<span class="token_ok">EncryptPasscode</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.EncryptPasscode"</span><span class="token_ok">)</span>
+	)</pre></td><td valign="top"><pre> 
+<span class="token_warn"><span class="token_kw">LATERAL</span></span>
+	(
+ <span class="token_ok"><span class="token_kw">SELECT</span></span> <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">BIGINT</span><span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">UD_ID</span>, <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">UserId</span>, <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">UserName</span>
+        , <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">Passcode</span>, <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">EncryptPasscode</span>
+	<span class="token_ok">FROM (SELECT JSONB_PATH_QUERY(P_User::JSONB, "$[*]") json_data) t</span>)</pre></td></tr>
+</tbody></table>
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+

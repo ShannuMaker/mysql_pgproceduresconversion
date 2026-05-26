@@ -1,0 +1,1129 @@
+[{
+  "Type": "Summary",
+  "Conversion Complexity Score": 3.1,
+  "Total Non-Empty Lines": {"Count": 393, "CountPct": 100.0, "Automated": 254, "AutomatedPct": 64.6, "Manual": 139, "ManualPct": 35.4},
+  "Lines Needing Conversion": {"Count": 199, "CountPct": 50.6, "Automated": 60, "AutomatedPct": 30.2, "Manual": 139, "ManualPct": 69.8},
+  "No Conversion Needed": {"Count": 194, "CountPct": 49.4}
+},
+{
+  "Type": "Data Types",
+  "Items": [
+    {
+      "Value": "BIGINT",
+      "Description": "64-bit integer number",
+      "Note": "No conversion needed",
+      "Link": "",
+      "Conversion": [
+        {"Status": "No Need", "Count": 8}
+      ],
+      "Complexity": [],
+      "Count": 8,
+      "Files": ["tmpktq7_tt7.sql:15", "tmpktq7_tt7.sql:23", "tmpktq7_tt7.sql:42", "tmpktq7_tt7.sql:43", "tmpktq7_tt7.sql:44", "tmpktq7_tt7.sql:47", "tmpktq7_tt7.sql:48", "tmpktq7_tt7.sql:52"]
+    },
+    {
+      "Value": "BIT",
+      "Description": "Value of 0, 1 or NULL",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Ok", "Count": 4}
+      ],
+      "Complexity": [
+        {"Level": "Low", "Count": 4}
+      ],
+      "Count": 4,
+      "Files": ["tmpktq7_tt7.sql:6", "tmpktq7_tt7.sql:7", "tmpktq7_tt7.sql:8", "tmpktq7_tt7.sql:12"]
+    },
+    {
+      "Value": "DATETIME",
+      "Description": "Date and time with fraction",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 1}
+      ],
+      "Complexity": [],
+      "Count": 1,
+      "Files": ["tmpktq7_tt7.sql:9"]
+    },
+    {
+      "Value": "INT",
+      "Description": "Integer number",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "No Need", "Count": 7}
+      ],
+      "Complexity": [],
+      "Count": 7,
+      "Files": ["tmpktq7_tt7.sql:11", "tmpktq7_tt7.sql:20", "tmpktq7_tt7.sql:26", "tmpktq7_tt7.sql:35", "tmpktq7_tt7.sql:36", "tmpktq7_tt7.sql:37", "tmpktq7_tt7.sql:41"]
+    },
+    {
+      "Value": "JSON",
+      "Description": "JSON data",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 2}
+      ],
+      "Complexity": [],
+      "Count": 2,
+      "Files": ["tmpktq7_tt7.sql:27", "tmpktq7_tt7.sql:29"]
+    },
+    {
+      "Value": "NVARCHAR",
+      "Description": "National variable-length string",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Ok", "Count": 4}
+      ],
+      "Complexity": [
+        {"Level": "Low", "Count": 4}
+      ],
+      "Count": 4,
+      "Files": ["tmpktq7_tt7.sql:3", "tmpktq7_tt7.sql:4", "tmpktq7_tt7.sql:5", "tmpktq7_tt7.sql:10"]
+    },
+    {
+      "Value": "TINYINT",
+      "Description": "Integer number",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Ok", "Count": 5}
+      ],
+      "Complexity": [
+        {"Level": "Very Low", "Count": 5}
+      ],
+      "Count": 5,
+      "Files": ["tmpktq7_tt7.sql:19", "tmpktq7_tt7.sql:30", "tmpktq7_tt7.sql:45", "tmpktq7_tt7.sql:46", "tmpktq7_tt7.sql:49"]
+    },
+    {
+      "Value": "VARCHAR",
+      "Description": "Variable-length string",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "No Need", "Count": 18}
+      ],
+      "Complexity": [],
+      "Count": 18,
+      "Files": ["tmpktq7_tt7.sql:2", "tmpktq7_tt7.sql:13", "tmpktq7_tt7.sql:14", "tmpktq7_tt7.sql:16", "tmpktq7_tt7.sql:17", "tmpktq7_tt7.sql:18", "tmpktq7_tt7.sql:21", "tmpktq7_tt7.sql:22", "tmpktq7_tt7.sql:24", "tmpktq7_tt7.sql:25", "tmpktq7_tt7.sql:28", "tmpktq7_tt7.sql:31", "tmpktq7_tt7.sql:34", "tmpktq7_tt7.sql:38", "tmpktq7_tt7.sql:39", "tmpktq7_tt7.sql:40", "tmpktq7_tt7.sql:50", "tmpktq7_tt7.sql:51"]
+    }
+  ],
+  "Distinct Count": 8,
+  "Count": 49
+},
+{
+  "Type": "User-Defined Types",
+  "Items": [
+  ],
+  "Distinct Count": 0,
+  "Count": 0
+},
+{
+  "Type": "User-Defined Types - Detail",
+  "Items": [
+  ],
+  "Distinct Count": 0,
+  "Count": 0
+},
+{
+  "Type": "Expressions",
+  "Items": [
+    {
+      "Value": "Strings",
+      "Description": "",
+      "Note": "No conversion needed",
+      "Link": "",
+      "Conversion": [
+        {"Status": "No Need", "Count": 97}
+      ],
+      "Complexity": [],
+      "Count": 97,
+      "Files": ["tmpktq7_tt7.sql:64", "tmpktq7_tt7.sql:65", "tmpktq7_tt7.sql:65", "tmpktq7_tt7.sql:65", "tmpktq7_tt7.sql:65", "tmpktq7_tt7.sql:74", "tmpktq7_tt7.sql:74", "tmpktq7_tt7.sql:82", "tmpktq7_tt7.sql:82", "tmpktq7_tt7.sql:82", "tmpktq7_tt7.sql:82", "tmpktq7_tt7.sql:88", "tmpktq7_tt7.sql:88", "tmpktq7_tt7.sql:90", "tmpktq7_tt7.sql:90", "tmpktq7_tt7.sql:91", "tmpktq7_tt7.sql:91", "tmpktq7_tt7.sql:93", "tmpktq7_tt7.sql:93", "tmpktq7_tt7.sql:95", "tmpktq7_tt7.sql:100", "tmpktq7_tt7.sql:100", "tmpktq7_tt7.sql:102", "tmpktq7_tt7.sql:102", "tmpktq7_tt7.sql:120", "tmpktq7_tt7.sql:122", "tmpktq7_tt7.sql:122", "tmpktq7_tt7.sql:127", "tmpktq7_tt7.sql:131", "tmpktq7_tt7.sql:131", "tmpktq7_tt7.sql:144", "tmpktq7_tt7.sql:144", "tmpktq7_tt7.sql:144", "tmpktq7_tt7.sql:144", "tmpktq7_tt7.sql:145", "tmpktq7_tt7.sql:150", "tmpktq7_tt7.sql:150", "tmpktq7_tt7.sql:150", "tmpktq7_tt7.sql:156", "tmpktq7_tt7.sql:156", "tmpktq7_tt7.sql:156", "tmpktq7_tt7.sql:163", "tmpktq7_tt7.sql:163", "tmpktq7_tt7.sql:163", "tmpktq7_tt7.sql:167", "tmpktq7_tt7.sql:174", "tmpktq7_tt7.sql:174", "tmpktq7_tt7.sql:214", "tmpktq7_tt7.sql:214", "tmpktq7_tt7.sql:235", "tmpktq7_tt7.sql:246", "tmpktq7_tt7.sql:259", "tmpktq7_tt7.sql:259", "tmpktq7_tt7.sql:259", "tmpktq7_tt7.sql:264", "tmpktq7_tt7.sql:264", "tmpktq7_tt7.sql:264", "tmpktq7_tt7.sql:264", "tmpktq7_tt7.sql:265", "tmpktq7_tt7.sql:269", "tmpktq7_tt7.sql:269", "tmpktq7_tt7.sql:271", "tmpktq7_tt7.sql:301", "tmpktq7_tt7.sql:310", "tmpktq7_tt7.sql:310", "tmpktq7_tt7.sql:318", "tmpktq7_tt7.sql:318", "tmpktq7_tt7.sql:323", "tmpktq7_tt7.sql:338", "tmpktq7_tt7.sql:338", "tmpktq7_tt7.sql:365", "tmpktq7_tt7.sql:377", "tmpktq7_tt7.sql:377", "tmpktq7_tt7.sql:377", "tmpktq7_tt7.sql:382", "tmpktq7_tt7.sql:382", "tmpktq7_tt7.sql:382", "tmpktq7_tt7.sql:382", "tmpktq7_tt7.sql:383", "tmpktq7_tt7.sql:389", "tmpktq7_tt7.sql:389", "tmpktq7_tt7.sql:395", "tmpktq7_tt7.sql:395", "tmpktq7_tt7.sql:395", "tmpktq7_tt7.sql:395", "tmpktq7_tt7.sql:395", "tmpktq7_tt7.sql:396", "tmpktq7_tt7.sql:403", "tmpktq7_tt7.sql:403", "tmpktq7_tt7.sql:409", "tmpktq7_tt7.sql:409", "tmpktq7_tt7.sql:419", "tmpktq7_tt7.sql:419", "tmpktq7_tt7.sql:425", "tmpktq7_tt7.sql:425", "tmpktq7_tt7.sql:431", "tmpktq7_tt7.sql:431"]
+    },
+    {
+      "Value": "Strings containing basic SQL keywords",
+      "Description": "",
+      "Note": "No conversion needed",
+      "Link": "",
+      "Conversion": [
+        {"Status": "No Need", "Count": 5}
+      ],
+      "Complexity": [],
+      "Count": 5,
+      "Files": ["tmpktq7_tt7.sql:64", "tmpktq7_tt7.sql:95", "tmpktq7_tt7.sql:150", "tmpktq7_tt7.sql:163", "tmpktq7_tt7.sql:409"]
+    }
+  ],
+  "Distinct Count": 2,
+  "Count": 102
+},
+{
+  "Type": "Built-in Functions",
+  "Items": [
+    {
+      "Value": "IFNULL",
+      "Description": "Replace NULL value",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 55}
+      ],
+      "Complexity": [],
+      "Count": 55,
+      "Files": ["tmpktq7_tt7.sql:74", "tmpktq7_tt7.sql:82", "tmpktq7_tt7.sql:82", "tmpktq7_tt7.sql:88", "tmpktq7_tt7.sql:90", "tmpktq7_tt7.sql:90", "tmpktq7_tt7.sql:91", "tmpktq7_tt7.sql:91", "tmpktq7_tt7.sql:93", "tmpktq7_tt7.sql:100", "tmpktq7_tt7.sql:102", "tmpktq7_tt7.sql:122", "tmpktq7_tt7.sql:131", "tmpktq7_tt7.sql:174", "tmpktq7_tt7.sql:182", "tmpktq7_tt7.sql:183", "tmpktq7_tt7.sql:184", "tmpktq7_tt7.sql:185", "tmpktq7_tt7.sql:186", "tmpktq7_tt7.sql:187", "tmpktq7_tt7.sql:188", "tmpktq7_tt7.sql:189", "tmpktq7_tt7.sql:190", "tmpktq7_tt7.sql:191", "tmpktq7_tt7.sql:193", "tmpktq7_tt7.sql:194", "tmpktq7_tt7.sql:195", "tmpktq7_tt7.sql:197", "tmpktq7_tt7.sql:198", "tmpktq7_tt7.sql:200", "tmpktq7_tt7.sql:201", "tmpktq7_tt7.sql:214", "tmpktq7_tt7.sql:216", "tmpktq7_tt7.sql:269", "tmpktq7_tt7.sql:277", "tmpktq7_tt7.sql:278", "tmpktq7_tt7.sql:279", "tmpktq7_tt7.sql:280", "tmpktq7_tt7.sql:281", "tmpktq7_tt7.sql:282", "tmpktq7_tt7.sql:283", "tmpktq7_tt7.sql:284", "tmpktq7_tt7.sql:285", "tmpktq7_tt7.sql:286", "tmpktq7_tt7.sql:288", "tmpktq7_tt7.sql:289", "tmpktq7_tt7.sql:290", "tmpktq7_tt7.sql:292", "tmpktq7_tt7.sql:293", "tmpktq7_tt7.sql:295", "tmpktq7_tt7.sql:296", "tmpktq7_tt7.sql:310", "tmpktq7_tt7.sql:318", "tmpktq7_tt7.sql:338", "tmpktq7_tt7.sql:340"]
+    },
+    {
+      "Value": "LOWER",
+      "Description": "Convert to lowercase string",
+      "Note": "No conversion needed",
+      "Link": "",
+      "Conversion": [
+        {"Status": "No Need", "Count": 2}
+      ],
+      "Complexity": [],
+      "Count": 2,
+      "Files": ["tmpktq7_tt7.sql:95", "tmpktq7_tt7.sql:167"]
+    },
+    {
+      "Value": "NOW",
+      "Description": "Get current date and time",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 10}
+      ],
+      "Complexity": [],
+      "Count": 10,
+      "Files": ["tmpktq7_tt7.sql:117", "tmpktq7_tt7.sql:117", "tmpktq7_tt7.sql:196", "tmpktq7_tt7.sql:220", "tmpktq7_tt7.sql:228", "tmpktq7_tt7.sql:228", "tmpktq7_tt7.sql:291", "tmpktq7_tt7.sql:344", "tmpktq7_tt7.sql:352", "tmpktq7_tt7.sql:352"]
+    }
+  ],
+  "Distinct Count": 3,
+  "Count": 67
+},
+{
+  "Type": "Built-in Functions - Detail",
+  "Items": [
+  ],
+  "Distinct Count": 0,
+  "Count": 0
+},
+{
+  "Type": "User-Defined Functions",
+  "Items": [
+    {
+      "Value": "UUID",
+      "Description": "Unknown function",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 1}
+      ],
+      "Complexity": [],
+      "Count": 1,
+      "Files": ["tmpktq7_tt7.sql:105"]
+    }
+  ],
+  "Distinct Count": 1,
+  "Count": 1
+},
+{
+  "Type": "Sequences - Detail",
+  "Items": [
+  ],
+  "Distinct Count": 0,
+  "Count": 0
+},
+{
+  "Type": "Sequence Options - Detail",
+  "Items": [
+  ],
+  "Distinct Count": 0,
+  "Count": 0
+},
+{
+  "Type": "Sequence References",
+  "Items": [
+  ],
+  "Distinct Count": 0,
+  "Count": 0
+},
+{
+  "Type": "Sequence References - Detail",
+  "Items": [
+  ],
+  "Distinct Count": 0,
+  "Count": 0
+},
+{
+  "Type": "System Procedures",
+  "Items": [
+  ],
+  "Distinct Count": 0,
+  "Count": 0
+},
+{
+  "Type": "System Procedures - Detail",
+  "Items": [
+  ],
+  "Distinct Count": 0,
+  "Count": 0
+},
+{
+  "Type": "Top Level Statements By Type",
+  "Items": [
+    {
+      "Value": "Stored Procedure",
+      "Description": "Create procedure",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 1}
+      ],
+      "Complexity": [
+        {"Level": "Low", "Count": 1}
+      ],
+      "Count": 1,
+      "Files": ["tmpktq7_tt7.sql:1"]
+    }
+  ],
+  "Distinct Count": 1,
+  "Count": 1
+},
+{
+  "Type": "Top Level Statements",
+  "Items": [
+    {
+      "Value": "CREATE PROCEDURE",
+      "Description": "Create procedure",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 1}
+      ],
+      "Complexity": [
+        {"Level": "Low", "Count": 1}
+      ],
+      "Count": 1,
+      "Files": ["tmpktq7_tt7.sql:1"]
+    }
+  ],
+  "Distinct Count": 1,
+  "Count": 1
+},
+{
+  "Type": "Statements",
+  "Items": [
+    {
+      "Value": "COMMIT",
+      "Description": "Commit transaction",
+      "Note": "No conversion needed",
+      "Link": "",
+      "Conversion": [
+        {"Status": "No Need", "Count": 3}
+      ],
+      "Complexity": [],
+      "Count": 3,
+      "Files": ["tmpktq7_tt7.sql:143", "tmpktq7_tt7.sql:255", "tmpktq7_tt7.sql:373"]
+    },
+    {
+      "Value": "CREATE PROCEDURE",
+      "Description": "Create procedure",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 1}
+      ],
+      "Complexity": [
+        {"Level": "Low", "Count": 1}
+      ],
+      "Count": 1,
+      "Files": ["tmpktq7_tt7.sql:1"]
+    },
+    {
+      "Value": "DELETE",
+      "Description": "Delete rows",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "No Need", "Count": 2}
+      ],
+      "Complexity": [],
+      "Count": 2,
+      "Files": ["tmpktq7_tt7.sql:209", "tmpktq7_tt7.sql:333"]
+    },
+    {
+      "Value": "INSERT",
+      "Description": "Insert rows",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 3},
+        {"Status": "No Need", "Count": 7}
+      ],
+      "Complexity": [],
+      "Count": 10,
+      "Files": ["tmpktq7_tt7.sql:64", "tmpktq7_tt7.sql:107", "tmpktq7_tt7.sql:116", "tmpktq7_tt7.sql:119", "tmpktq7_tt7.sql:126", "tmpktq7_tt7.sql:227", "tmpktq7_tt7.sql:234", "tmpktq7_tt7.sql:300", "tmpktq7_tt7.sql:322", "tmpktq7_tt7.sql:351"]
+    },
+    {
+      "Value": "ROLLBACK",
+      "Description": "Rollback transaction",
+      "Note": "No conversion needed",
+      "Link": "",
+      "Conversion": [
+        {"Status": "No Need", "Count": 1}
+      ],
+      "Complexity": [],
+      "Count": 1,
+      "Files": ["tmpktq7_tt7.sql:63"]
+    },
+    {
+      "Value": "SELECT",
+      "Description": "Execute query",
+      "Note": "",
+      "Link": "#select-statement",
+      "Conversion": [
+        {"Status": "Check", "Count": 11},
+        {"Status": "No Need", "Count": 16}
+      ],
+      "Complexity": [],
+      "Count": 27,
+      "Files": ["tmpktq7_tt7.sql:65", "tmpktq7_tt7.sql:68", "tmpktq7_tt7.sql:69", "tmpktq7_tt7.sql:70", "tmpktq7_tt7.sql:71", "tmpktq7_tt7.sql:72", "tmpktq7_tt7.sql:76", "tmpktq7_tt7.sql:77", "tmpktq7_tt7.sql:78", "tmpktq7_tt7.sql:90", "tmpktq7_tt7.sql:144", "tmpktq7_tt7.sql:150", "tmpktq7_tt7.sql:156", "tmpktq7_tt7.sql:163", "tmpktq7_tt7.sql:171", "tmpktq7_tt7.sql:172", "tmpktq7_tt7.sql:259", "tmpktq7_tt7.sql:264", "tmpktq7_tt7.sql:377", "tmpktq7_tt7.sql:382", "tmpktq7_tt7.sql:389", "tmpktq7_tt7.sql:395", "tmpktq7_tt7.sql:403", "tmpktq7_tt7.sql:409", "tmpktq7_tt7.sql:419", "tmpktq7_tt7.sql:425", "tmpktq7_tt7.sql:431"]
+    },
+    {
+      "Value": "START TRANSACTION",
+      "Description": "Start transaction",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 3}
+      ],
+      "Complexity": [],
+      "Count": 3,
+      "Files": ["tmpktq7_tt7.sql:104", "tmpktq7_tt7.sql:180", "tmpktq7_tt7.sql:275"]
+    },
+    {
+      "Value": "UPDATE",
+      "Description": "Update rows",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 4},
+        {"Status": "No Need", "Count": 6}
+      ],
+      "Complexity": [],
+      "Count": 10,
+      "Files": ["tmpktq7_tt7.sql:135", "tmpktq7_tt7.sql:181", "tmpktq7_tt7.sql:218", "tmpktq7_tt7.sql:245", "tmpktq7_tt7.sql:276", "tmpktq7_tt7.sql:304", "tmpktq7_tt7.sql:308", "tmpktq7_tt7.sql:314", "tmpktq7_tt7.sql:342", "tmpktq7_tt7.sql:364"]
+    }
+  ],
+  "Distinct Count": 8,
+  "Count": 57
+},
+{
+  "Type": "CREATE TABLE Statements - Detail",
+  "Items": [
+  ],
+  "Distinct Count": 0,
+  "Count": 0
+},
+{
+  "Type": "ALTER TABLE Statements - Detail",
+  "Items": [
+  ],
+  "Distinct Count": 0,
+  "Count": 0
+},
+{
+  "Type": "CREATE INDEX Statements - Detail",
+  "Items": [
+  ],
+  "Distinct Count": 0,
+  "Count": 0
+},
+{
+  "Type": "CREATE VIEW Statements - Detail",
+  "Items": [
+  ],
+  "Distinct Count": 0,
+  "Count": 0
+},
+{
+  "Type": "SELECT Statements - Detail",
+  "Items": [
+  ],
+  "Distinct Count": 0,
+  "Count": 0
+},
+{
+  "Type": "CREATE FUNCTION Statements - Detail",
+  "Items": [
+  ],
+  "Distinct Count": 0,
+  "Count": 0
+},
+{
+  "Type": "CREATE PROCEDURE Statements - Detail",
+  "Items": [
+  ],
+  "Distinct Count": 0,
+  "Count": 0
+},
+{
+  "Type": "Other SQL Statements - Detail",
+  "Items": [
+  ],
+  "Distinct Count": 0,
+  "Count": 0
+},
+{
+  "Type": "Procedural Statements",
+  "Items": [
+    {
+      "Value": "DECLARE HANDLER",
+      "Description": "Declare condition handler",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 2}
+      ],
+      "Complexity": [],
+      "Count": 2,
+      "Files": ["tmpktq7_tt7.sql:54", "tmpktq7_tt7.sql:59"]
+    },
+    {
+      "Value": "DECLARE VAR",
+      "Description": "Declare variable",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Ok", "Count": 18},
+        {"Status": "No Need", "Count": 1}
+      ],
+      "Complexity": [
+        {"Level": "Very Low", "Count": 3}
+      ],
+      "Count": 19,
+      "Files": ["tmpktq7_tt7.sql:34", "tmpktq7_tt7.sql:35", "tmpktq7_tt7.sql:36", "tmpktq7_tt7.sql:37", "tmpktq7_tt7.sql:38", "tmpktq7_tt7.sql:39", "tmpktq7_tt7.sql:40", "tmpktq7_tt7.sql:41", "tmpktq7_tt7.sql:42", "tmpktq7_tt7.sql:43", "tmpktq7_tt7.sql:44", "tmpktq7_tt7.sql:45", "tmpktq7_tt7.sql:46", "tmpktq7_tt7.sql:47", "tmpktq7_tt7.sql:48", "tmpktq7_tt7.sql:49", "tmpktq7_tt7.sql:50", "tmpktq7_tt7.sql:51", "tmpktq7_tt7.sql:52"]
+    },
+    {
+      "Value": "GET DIAGNOSTICS",
+      "Description": "Get information",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 1}
+      ],
+      "Complexity": [],
+      "Count": 1,
+      "Files": ["tmpktq7_tt7.sql:61"]
+    },
+    {
+      "Value": "IF",
+      "Description": "IF statement",
+      "Note": "No conversion needed",
+      "Link": "",
+      "Conversion": [
+        {"Status": "No Need", "Count": 33}
+      ],
+      "Complexity": [],
+      "Count": 33,
+      "Files": ["tmpktq7_tt7.sql:74", "tmpktq7_tt7.sql:82", "tmpktq7_tt7.sql:124", "tmpktq7_tt7.sql:131", "tmpktq7_tt7.sql:122", "tmpktq7_tt7.sql:102", "tmpktq7_tt7.sql:100", "tmpktq7_tt7.sql:97", "tmpktq7_tt7.sql:216", "tmpktq7_tt7.sql:214", "tmpktq7_tt7.sql:207", "tmpktq7_tt7.sql:241", "tmpktq7_tt7.sql:239", "tmpktq7_tt7.sql:257", "tmpktq7_tt7.sql:320", "tmpktq7_tt7.sql:318", "tmpktq7_tt7.sql:310", "tmpktq7_tt7.sql:340", "tmpktq7_tt7.sql:338", "tmpktq7_tt7.sql:331", "tmpktq7_tt7.sql:360", "tmpktq7_tt7.sql:358", "tmpktq7_tt7.sql:375", "tmpktq7_tt7.sql:271", "tmpktq7_tt7.sql:269", "tmpktq7_tt7.sql:176", "tmpktq7_tt7.sql:174", "tmpktq7_tt7.sql:169", "tmpktq7_tt7.sql:167", "tmpktq7_tt7.sql:95", "tmpktq7_tt7.sql:93", "tmpktq7_tt7.sql:91", "tmpktq7_tt7.sql:88"]
+    },
+    {
+      "Value": "SET",
+      "Description": "Assign value",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Ok", "Count": 12}
+      ],
+      "Complexity": [],
+      "Count": 12,
+      "Files": ["tmpktq7_tt7.sql:56", "tmpktq7_tt7.sql:73", "tmpktq7_tt7.sql:84", "tmpktq7_tt7.sql:85", "tmpktq7_tt7.sql:105", "tmpktq7_tt7.sql:133", "tmpktq7_tt7.sql:179", "tmpktq7_tt7.sql:243", "tmpktq7_tt7.sql:274", "tmpktq7_tt7.sql:303", "tmpktq7_tt7.sql:312", "tmpktq7_tt7.sql:362"]
+    }
+  ],
+  "Distinct Count": 5,
+  "Count": 67
+},
+{
+  "Type": "Procedural Statements - Detail",
+  "Items": [
+  ],
+  "Distinct Count": 0,
+  "Count": 0
+},
+{
+  "Type": "Exceptions",
+  "Items": [
+  ],
+  "Distinct Count": 0,
+  "Count": 0
+},
+{
+  "Type": "Built-in Packages",
+  "Items": [
+  ],
+  "Distinct Count": 0,
+  "Count": 0
+},
+{
+  "Type": "Built-in Packages - Detail",
+  "Items": [
+  ],
+  "Distinct Count": 0,
+  "Count": 0
+},
+{
+  "Type": "Datetime Literals",
+  "Items": [
+  ],
+  "Distinct Count": 0,
+  "Count": 0
+},
+{
+  "Type": "Database Configuration",
+  "Items": [
+  ],
+  "Distinct Count": 0,
+  "Count": 0
+},
+{
+  "Type": "Syntax Errors or Unexpected Tokens",
+  "Items": [
+    {
+      "Value": "Unexpected token: HasBranch",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 2}
+      ],
+      "Complexity": [],
+      "Count": 2,
+      "Files": ["tmpktq7_tt7.sql:200", "tmpktq7_tt7.sql:295"]
+    },
+    {
+      "Value": "Unexpected token: Passcode",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 2}
+      ],
+      "Complexity": [],
+      "Count": 2,
+      "Files": ["tmpktq7_tt7.sql:201", "tmpktq7_tt7.sql:296"]
+    },
+    {
+      "Value": "Unexpected token: RoleID",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 2}
+      ],
+      "Complexity": [],
+      "Count": 2,
+      "Files": ["tmpktq7_tt7.sql:197", "tmpktq7_tt7.sql:292"]
+    },
+    {
+      "Value": "Unexpected token: SuperID",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 2}
+      ],
+      "Complexity": [],
+      "Count": 2,
+      "Files": ["tmpktq7_tt7.sql:198", "tmpktq7_tt7.sql:293"]
+    },
+    {
+      "Value": "Unexpected token: UserImagePath",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 2}
+      ],
+      "Complexity": [],
+      "Count": 2,
+      "Files": ["tmpktq7_tt7.sql:199", "tmpktq7_tt7.sql:294"]
+    },
+    {
+      "Value": "Unexpected token: UserTag",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 2}
+      ],
+      "Complexity": [],
+      "Count": 2,
+      "Files": ["tmpktq7_tt7.sql:202", "tmpktq7_tt7.sql:297"]
+    },
+    {
+      "Value": "Unexpected token: WHERE",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 2}
+      ],
+      "Complexity": [],
+      "Count": 2,
+      "Files": ["tmpktq7_tt7.sql:203", "tmpktq7_tt7.sql:298"]
+    }
+  ],
+  "Distinct Count": 7,
+  "Count": 14
+},
+{
+  "Type": "Undefined Tokens",
+  "Items": [
+    {
+      "Value": "1",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 13}
+      ],
+      "Complexity": [],
+      "Count": 13,
+      "Files": ["tmpktq7_tt7.sql:61", "tmpktq7_tt7.sql:68", "tmpktq7_tt7.sql:69", "tmpktq7_tt7.sql:70", "tmpktq7_tt7.sql:71", "tmpktq7_tt7.sql:72", "tmpktq7_tt7.sql:76", "tmpktq7_tt7.sql:77", "tmpktq7_tt7.sql:78", "tmpktq7_tt7.sql:90", "tmpktq7_tt7.sql:171", "tmpktq7_tt7.sql:172", "tmpktq7_tt7.sql:271"]
+    },
+    {
+      "Value": "3",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 1}
+      ],
+      "Complexity": [],
+      "Count": 1,
+      "Files": ["tmpktq7_tt7.sql:9"]
+    },
+    {
+      "Value": "BEGIN",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 2}
+      ],
+      "Complexity": [],
+      "Count": 2,
+      "Files": ["tmpktq7_tt7.sql:55", "tmpktq7_tt7.sql:60"]
+    },
+    {
+      "Value": "CONDITION",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 1}
+      ],
+      "Complexity": [],
+      "Count": 1,
+      "Files": ["tmpktq7_tt7.sql:61"]
+    },
+    {
+      "Value": "CONTINUE",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 1}
+      ],
+      "Complexity": [],
+      "Count": 1,
+      "Files": ["tmpktq7_tt7.sql:54"]
+    },
+    {
+      "Value": "DECLARE",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 2}
+      ],
+      "Complexity": [],
+      "Count": 2,
+      "Files": ["tmpktq7_tt7.sql:54", "tmpktq7_tt7.sql:59"]
+    },
+    {
+      "Value": "DIAGNOSTICS",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 1}
+      ],
+      "Complexity": [],
+      "Count": 1,
+      "Files": ["tmpktq7_tt7.sql:61"]
+    },
+    {
+      "Value": "END",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 2}
+      ],
+      "Complexity": [],
+      "Count": 2,
+      "Files": ["tmpktq7_tt7.sql:57", "tmpktq7_tt7.sql:66"]
+    },
+    {
+      "Value": "EXIT",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 1}
+      ],
+      "Complexity": [],
+      "Count": 1,
+      "Files": ["tmpktq7_tt7.sql:59"]
+    },
+    {
+      "Value": "FOR",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 2}
+      ],
+      "Complexity": [],
+      "Count": 2,
+      "Files": ["tmpktq7_tt7.sql:54", "tmpktq7_tt7.sql:59"]
+    },
+    {
+      "Value": "FOUND",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 1}
+      ],
+      "Complexity": [],
+      "Count": 1,
+      "Files": ["tmpktq7_tt7.sql:54"]
+    },
+    {
+      "Value": "GET",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 1}
+      ],
+      "Complexity": [],
+      "Count": 1,
+      "Files": ["tmpktq7_tt7.sql:61"]
+    },
+    {
+      "Value": "HANDLER",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 2}
+      ],
+      "Complexity": [],
+      "Count": 2,
+      "Files": ["tmpktq7_tt7.sql:54", "tmpktq7_tt7.sql:59"]
+    },
+    {
+      "Value": "HASBRANCH",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 2}
+      ],
+      "Complexity": [],
+      "Count": 2,
+      "Files": ["tmpktq7_tt7.sql:200", "tmpktq7_tt7.sql:295"]
+    },
+    {
+      "Value": "JSON",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 2}
+      ],
+      "Complexity": [],
+      "Count": 2,
+      "Files": ["tmpktq7_tt7.sql:27", "tmpktq7_tt7.sql:29"]
+    },
+    {
+      "Value": "LIMIT",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 12}
+      ],
+      "Complexity": [],
+      "Count": 12,
+      "Files": ["tmpktq7_tt7.sql:68", "tmpktq7_tt7.sql:69", "tmpktq7_tt7.sql:70", "tmpktq7_tt7.sql:71", "tmpktq7_tt7.sql:72", "tmpktq7_tt7.sql:76", "tmpktq7_tt7.sql:77", "tmpktq7_tt7.sql:78", "tmpktq7_tt7.sql:90", "tmpktq7_tt7.sql:171", "tmpktq7_tt7.sql:172", "tmpktq7_tt7.sql:271"]
+    },
+    {
+      "Value": "MESSAGE_TEXT",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 1}
+      ],
+      "Complexity": [],
+      "Count": 1,
+      "Files": ["tmpktq7_tt7.sql:62"]
+    },
+    {
+      "Value": "NOT",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 1}
+      ],
+      "Complexity": [],
+      "Count": 1,
+      "Files": ["tmpktq7_tt7.sql:54"]
+    },
+    {
+      "Value": "PASSCODE",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 2}
+      ],
+      "Complexity": [],
+      "Count": 2,
+      "Files": ["tmpktq7_tt7.sql:201", "tmpktq7_tt7.sql:296"]
+    },
+    {
+      "Value": "ROLEID",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 2}
+      ],
+      "Complexity": [],
+      "Count": 2,
+      "Files": ["tmpktq7_tt7.sql:197", "tmpktq7_tt7.sql:292"]
+    },
+    {
+      "Value": "SQLEXCEPTION",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 1}
+      ],
+      "Complexity": [],
+      "Count": 1,
+      "Files": ["tmpktq7_tt7.sql:59"]
+    },
+    {
+      "Value": "SQLWARNING",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 1}
+      ],
+      "Complexity": [],
+      "Count": 1,
+      "Files": ["tmpktq7_tt7.sql:59"]
+    },
+    {
+      "Value": "START",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 3}
+      ],
+      "Complexity": [],
+      "Count": 3,
+      "Files": ["tmpktq7_tt7.sql:104", "tmpktq7_tt7.sql:180", "tmpktq7_tt7.sql:275"]
+    },
+    {
+      "Value": "SUPERID",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 2}
+      ],
+      "Complexity": [],
+      "Count": 2,
+      "Files": ["tmpktq7_tt7.sql:198", "tmpktq7_tt7.sql:293"]
+    },
+    {
+      "Value": "TRANSACTION",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 3}
+      ],
+      "Complexity": [],
+      "Count": 3,
+      "Files": ["tmpktq7_tt7.sql:104", "tmpktq7_tt7.sql:180", "tmpktq7_tt7.sql:275"]
+    },
+    {
+      "Value": "USERIMAGEPATH",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 2}
+      ],
+      "Complexity": [],
+      "Count": 2,
+      "Files": ["tmpktq7_tt7.sql:199", "tmpktq7_tt7.sql:294"]
+    },
+    {
+      "Value": "USERTAG",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 2}
+      ],
+      "Complexity": [],
+      "Count": 2,
+      "Files": ["tmpktq7_tt7.sql:202", "tmpktq7_tt7.sql:297"]
+    },
+    {
+      "Value": "WHERE",
+      "Description": "",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 2}
+      ],
+      "Complexity": [],
+      "Count": 2,
+      "Files": ["tmpktq7_tt7.sql:203", "tmpktq7_tt7.sql:298"]
+    }
+  ],
+  "Distinct Count": 28,
+  "Count": 68
+},
+{
+  "Type": "Conversion Issues",
+  "Items": [
+    {
+      "Value": "DATETIME",
+      "Description": "Date and time with fraction",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 1}
+      ],
+      "Complexity": [],
+      "Count": 1,
+      "Files": ["tmpktq7_tt7.sql:9"]
+    },
+    {
+      "Value": "DECLARE HANDLER",
+      "Description": "Declare condition handler",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 2}
+      ],
+      "Complexity": [],
+      "Count": 2,
+      "Files": ["tmpktq7_tt7.sql:54", "tmpktq7_tt7.sql:59"]
+    },
+    {
+      "Value": "IFNULL",
+      "Description": "Replace NULL value",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 55}
+      ],
+      "Complexity": [],
+      "Count": 55,
+      "Files": ["tmpktq7_tt7.sql:74", "tmpktq7_tt7.sql:82", "tmpktq7_tt7.sql:82", "tmpktq7_tt7.sql:88", "tmpktq7_tt7.sql:90", "tmpktq7_tt7.sql:90", "tmpktq7_tt7.sql:91", "tmpktq7_tt7.sql:91", "tmpktq7_tt7.sql:93", "tmpktq7_tt7.sql:100", "tmpktq7_tt7.sql:102", "tmpktq7_tt7.sql:122", "tmpktq7_tt7.sql:131", "tmpktq7_tt7.sql:174", "tmpktq7_tt7.sql:182", "tmpktq7_tt7.sql:183", "tmpktq7_tt7.sql:184", "tmpktq7_tt7.sql:185", "tmpktq7_tt7.sql:186", "tmpktq7_tt7.sql:187", "tmpktq7_tt7.sql:188", "tmpktq7_tt7.sql:189", "tmpktq7_tt7.sql:190", "tmpktq7_tt7.sql:191", "tmpktq7_tt7.sql:193", "tmpktq7_tt7.sql:194", "tmpktq7_tt7.sql:195", "tmpktq7_tt7.sql:197", "tmpktq7_tt7.sql:198", "tmpktq7_tt7.sql:200", "tmpktq7_tt7.sql:201", "tmpktq7_tt7.sql:214", "tmpktq7_tt7.sql:216", "tmpktq7_tt7.sql:269", "tmpktq7_tt7.sql:277", "tmpktq7_tt7.sql:278", "tmpktq7_tt7.sql:279", "tmpktq7_tt7.sql:280", "tmpktq7_tt7.sql:281", "tmpktq7_tt7.sql:282", "tmpktq7_tt7.sql:283", "tmpktq7_tt7.sql:284", "tmpktq7_tt7.sql:285", "tmpktq7_tt7.sql:286", "tmpktq7_tt7.sql:288", "tmpktq7_tt7.sql:289", "tmpktq7_tt7.sql:290", "tmpktq7_tt7.sql:292", "tmpktq7_tt7.sql:293", "tmpktq7_tt7.sql:295", "tmpktq7_tt7.sql:296", "tmpktq7_tt7.sql:310", "tmpktq7_tt7.sql:318", "tmpktq7_tt7.sql:338", "tmpktq7_tt7.sql:340"]
+    },
+    {
+      "Value": "JSON",
+      "Description": "JSON data",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 2}
+      ],
+      "Complexity": [],
+      "Count": 2,
+      "Files": ["tmpktq7_tt7.sql:27", "tmpktq7_tt7.sql:29"]
+    },
+    {
+      "Value": "NOW",
+      "Description": "Get current date and time",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 10}
+      ],
+      "Complexity": [],
+      "Count": 10,
+      "Files": ["tmpktq7_tt7.sql:117", "tmpktq7_tt7.sql:117", "tmpktq7_tt7.sql:196", "tmpktq7_tt7.sql:220", "tmpktq7_tt7.sql:228", "tmpktq7_tt7.sql:228", "tmpktq7_tt7.sql:291", "tmpktq7_tt7.sql:344", "tmpktq7_tt7.sql:352", "tmpktq7_tt7.sql:352"]
+    },
+    {
+      "Value": "START TRANSACTION",
+      "Description": "Start transaction",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 3}
+      ],
+      "Complexity": [],
+      "Count": 3,
+      "Files": ["tmpktq7_tt7.sql:104", "tmpktq7_tt7.sql:180", "tmpktq7_tt7.sql:275"]
+    },
+    {
+      "Value": "UUID",
+      "Description": "Unknown function",
+      "Note": "",
+      "Link": "",
+      "Conversion": [
+        {"Status": "Check", "Count": 1}
+      ],
+      "Complexity": [],
+      "Count": 1,
+      "Files": ["tmpktq7_tt7.sql:105"]
+    }
+  ],
+  "Distinct Count": 7,
+  "Count": 74
+},
+{
+  "Type": "Conversion Errors",
+  "Items": [
+  ],
+  "Distinct Count": 0,
+  "Count": 0
+},
+{
+  "Type": "Conversion Warnings",
+  "Items": [
+  ],
+  "Distinct Count": 0,
+  "Count": 0
+}]

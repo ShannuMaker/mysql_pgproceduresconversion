@@ -1,0 +1,237 @@
+<style type="text/css">
+body { font-family: verdana; }
+h1 { font-family: trebuchet ms, verdana; font-size: 20px; color: #000000; border-bottom:1px solid grey; }
+h2 { font-family: trebuchet ms, verdana; font-size: 18px; color: #000000; border-bottom:1px solid grey; }
+p { font-size: 13px; }
+table { font-size: 13px; border: 1px solid; border-collapse:collapse; }
+.report_tab tr:hover td { background-color: #A4BBFE; }
+.snippet_tab { width:100%; table-layout:fixed; overflow-wrap:break-word; word-wrap: break-word; word-break: break-word; }
+.snippet_num_col { width:auto; min-width: 10px;}
+.snippet_col { width:48%; }
+th { background: #FFFFFF; padding: 0px 10px 0px 10px; border: 1px solid grey; }
+td { padding: 0px 10px 0px 10px; border: 1px solid grey; }
+.td_warn { background:yellow; }
+.td_error { background:lightpink; }
+a:link { text-decoration: none; color: #0000A0;}
+a:visited { text-decoration: none; color: #0000A0;}
+a:active { text-decoration: none; color: #0000A0;}
+a:hover { text-decoration: none; color: #800517;}
+pre { white-space: pre-wrap; } 
+.token_kw { color:blue }
+.token_str { color:green }
+.token_num { color:brown }
+.token_dtype { color:maroon  }
+.token_symb { color:darkblue }
+.token_comment { color:grey }
+.token_func { color:blue }
+.token_udf { color:#8B0000 }
+.token_ok { background-color:#E0FFD2 }
+.token_error { background-color:#FFCCCB }
+.token_warn { background-color:#FFF380 }
+
+.dotted-underline {
+  display: inline-block; /* Required for width control */
+  position: relative;
+  padding-bottom: 1px; /* Space for the underline */
+}
+
+.dotted-underline::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 25%; /* Underline covers 25% of text width */
+  border-bottom: 1px dotted #333; /* Adjust color/style */
+}
+
+.tooltip { position: relative; display: inline-block; cursor: pointer; }
+.tooltip .tooltiptext {
+  visibility: hidden;
+  background-color: #fff;
+  color: #555;
+  font-family: verdana;
+  font-size: 11px; 
+  border-style: ridge;
+  border-radius: 6px;
+  padding: 5px 5px;
+  position: absolute;
+  z-index: 1;
+  left: 100%;           /* tooltip is placed on the right without any padding */
+  white-space: normal;
+  top: 50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+  width: max-content;
+  margin-left: -10px;  /* tooltip sligthly overlaps on the right so we can easily go to link */
+  user-select: none;
+}
+.tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
+
+</style><a name="pl_statements_SET"></a><p>SET - Assign value</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp12uk6afj.sql:34) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span><span class="token_ok">v_handler_invoked</span> <span class="token_ok">:</span>= <span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp12uk6afj.sql:120) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_Emp_UUID = <span class="token_func">UPPER</span>(<span class="token_func">REPLACE</span>(<span class="token_udf">UUID</span>(), <span class="token_str">'-'</span>, <span class="token_str">''</span>))</pre></td><td valign="top"><pre> 
+</span>V_Emp_UUID <span class="token_ok">:</span>= <span class="token_func">UPPER</span>(<span class="token_func">REPLACE</span>(<span class="token_udf">UUID</span>(), <span class="token_str">'-'</span>, <span class="token_str">''</span>))</pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp12uk6afj.sql:128) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_EmpID = <span class="token_func">CONCAT</span>(V_OrgCode,<span class="token_str">'0000'</span>)</pre></td><td valign="top"><pre> 
+</span>V_EmpID <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(V_OrgCode,<span class="token_str">'0000'</span>)</pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp12uk6afj.sql:132) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_EmpID = <span class="token_kw">CASE</span> 	<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">SUBSTR</span></span>(V_EmpID, <span class="token_num">-4</span>) &lt; <span class="token_num">9</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(V_OrgCode,<span class="token_str">'000'</span>, <span class="token_error"><span class="token_func">SUBSTR</span></span>(V_EmpID, <span class="token_num">-4</span>)<span class="token_error">+</span><span class="token_num">1</span>)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">SUBSTR</span></span>(V_EmpID, <span class="token_num">-4</span>) &lt; <span class="token_num">99</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(V_OrgCode,<span class="token_str">'00'</span>, <span class="token_error"><span class="token_func">SUBSTR</span></span>(V_EmpID, <span class="token_num">-4</span>)<span class="token_error">+</span><span class="token_num">1</span>)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">SUBSTR</span></span>(V_EmpID, <span class="token_num">-4</span>) &lt; <span class="token_num">999</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(V_OrgCode,<span class="token_str">'0'</span>, <span class="token_error"><span class="token_func">SUBSTR</span></span>(V_EmpID, <span class="token_num">-4</span>)<span class="token_error">+</span><span class="token_num">1</span>)
+														<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">SUBSTR</span></span>(V_EmpID, <span class="token_num">-4</span>) &lt; <span class="token_num">9999</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(V_OrgCode, <span class="token_error"><span class="token_func">SUBSTR</span></span>(V_EmpID, <span class="token_num">-4</span>)<span class="token_error">+</span><span class="token_num">1</span>)  
+													<span class="token_kw">END</span></pre></td><td valign="top"><pre> 
+</span>V_EmpID <span class="token_ok">:</span>= <span class="token_kw">CASE</span> 	<span class="token_kw">WHEN</span> <span class="token_func"><span class="token_ok">CAST(</span></span><span class="token_error"><span class="token_func">SUBSTR</span></span>(V_EmpID, <span class="token_num">-4</span>)<span class="token_func"><span class="token_ok"> AS INT)</span></span> &lt; <span class="token_num">9</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(V_OrgCode,<span class="token_str">'000'</span>, <span class="token_error"><span class="token_func">SUBSTR</span></span>(V_EmpID, <span class="token_num">-4</span>)<span class="token_error">+</span><span class="token_num">1</span>)
+														<span class="token_kw">WHEN</span> <span class="token_func"><span class="token_ok">CAST(</span></span><span class="token_error"><span class="token_func">SUBSTR</span></span>(V_EmpID, <span class="token_num">-4</span>)<span class="token_func"><span class="token_ok"> AS INT)</span></span> &lt; <span class="token_num">99</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(V_OrgCode,<span class="token_str">'00'</span>, <span class="token_error"><span class="token_func">SUBSTR</span></span>(V_EmpID, <span class="token_num">-4</span>)<span class="token_error">+</span><span class="token_num">1</span>)
+														<span class="token_kw">WHEN</span> <span class="token_func"><span class="token_ok">CAST(</span></span><span class="token_error"><span class="token_func">SUBSTR</span></span>(V_EmpID, <span class="token_num">-4</span>)<span class="token_func"><span class="token_ok"> AS INT)</span></span> &lt; <span class="token_num">999</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(V_OrgCode,<span class="token_str">'0'</span>, <span class="token_error"><span class="token_func">SUBSTR</span></span>(V_EmpID, <span class="token_num">-4</span>)<span class="token_error">+</span><span class="token_num">1</span>)
+														<span class="token_kw">WHEN</span> <span class="token_func"><span class="token_ok">CAST(</span></span><span class="token_error"><span class="token_func">SUBSTR</span></span>(V_EmpID, <span class="token_num">-4</span>)<span class="token_func"><span class="token_ok"> AS INT)</span></span> &lt; <span class="token_num">9999</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(V_OrgCode, <span class="token_error"><span class="token_func">SUBSTR</span></span>(V_EmpID, <span class="token_num">-4</span>)<span class="token_error">+</span><span class="token_num">1</span>)  
+													<span class="token_kw">END</span></pre></td></tr>
+<tr><td valign="top">5</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp12uk6afj.sql:163) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">6</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp12uk6afj.sql:168) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_EC_UUID = <span class="token_func">UPPER</span>(<span class="token_func">REPLACE</span>(<span class="token_udf">UUID</span>(), <span class="token_str">'-'</span>, <span class="token_str">''</span>))</pre></td><td valign="top"><pre> 
+</span>V_EC_UUID <span class="token_ok">:</span>= <span class="token_func">UPPER</span>(<span class="token_func">REPLACE</span>(<span class="token_udf">UUID</span>(), <span class="token_str">'-'</span>, <span class="token_str">''</span>))</pre></td></tr>
+<tr><td valign="top">7</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp12uk6afj.sql:174) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_ES_UUID = <span class="token_func">UPPER</span>(<span class="token_func">REPLACE</span>(<span class="token_udf">UUID</span>(), <span class="token_str">'-'</span>, <span class="token_str">''</span>))</pre></td><td valign="top"><pre> 
+</span>V_ES_UUID <span class="token_ok">:</span>= <span class="token_func">UPPER</span>(<span class="token_func">REPLACE</span>(<span class="token_udf">UUID</span>(), <span class="token_str">'-'</span>, <span class="token_str">''</span>))</pre></td></tr>
+<tr><td valign="top">8</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp12uk6afj.sql:183) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_ES_UUID = <span class="token_func">UPPER</span>(<span class="token_func">REPLACE</span>(<span class="token_udf">UUID</span>(), <span class="token_str">'-'</span>, <span class="token_str">''</span>))</pre></td><td valign="top"><pre> 
+</span>V_ES_UUID <span class="token_ok">:</span>= <span class="token_func">UPPER</span>(<span class="token_func">REPLACE</span>(<span class="token_udf">UUID</span>(), <span class="token_str">'-'</span>, <span class="token_str">''</span>))</pre></td></tr>
+<tr><td valign="top">9</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp12uk6afj.sql:192) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_Flag = <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span>V_Flag <span class="token_ok">:</span>= <span class="token_num">1</span></pre></td></tr>
+</tbody></table><a name="pl_statements_SET_issues"></a><p>SET - Assign value - Issues</p><table class="snippet_tab"><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmp12uk6afj.sql:132</td><td><pre><span class="token_error"><span class="token_kw">SUBSTR</span></span>(V_EmpID, <span class="token_num">-4</span>)</pre></td></tr>
+<tr><td>2</td><td>tmp12uk6afj.sql:132</td><td><pre><span class="token_error"><span class="token_kw">SUBSTR</span></span>(V_EmpID, <span class="token_num">-4</span>)</pre></td></tr>
+<tr><td>3</td><td>tmp12uk6afj.sql:133</td><td><pre><span class="token_error"><span class="token_kw">SUBSTR</span></span>(V_EmpID, <span class="token_num">-4</span>)</pre></td></tr>
+<tr><td>4</td><td>tmp12uk6afj.sql:133</td><td><pre><span class="token_error"><span class="token_kw">SUBSTR</span></span>(V_EmpID, <span class="token_num">-4</span>)</pre></td></tr>
+<tr><td>5</td><td>tmp12uk6afj.sql:134</td><td><pre><span class="token_error"><span class="token_kw">SUBSTR</span></span>(V_EmpID, <span class="token_num">-4</span>)</pre></td></tr>
+<tr><td>6</td><td>tmp12uk6afj.sql:134</td><td><pre><span class="token_error"><span class="token_kw">SUBSTR</span></span>(V_EmpID, <span class="token_num">-4</span>)</pre></td></tr>
+<tr><td>7</td><td>tmp12uk6afj.sql:135</td><td><pre><span class="token_error"><span class="token_kw">SUBSTR</span></span>(V_EmpID, <span class="token_num">-4</span>)</pre></td></tr>
+<tr><td>8</td><td>tmp12uk6afj.sql:135</td><td><pre><span class="token_error"><span class="token_kw">SUBSTR</span></span>(V_EmpID, <span class="token_num">-4</span>)</pre></td></tr>
+</table>
+  
+  
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<a name="conversion_issues"></a>
+<h2>Conversion Issues</h2>
+
+<p>Conversion issues that require review:</p><a name="conversion_issues_CURRENT_DATE"></a><p>CURRENT_DATE</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmp12uk6afj.sql:150</td><td><pre><span class="token_error"><span class="token_kw">CURRENT_DATE</span></span><span class="token_ok">(</span><span class="token_ok">)</span></pre></td></tr>
+<tr><td>2</td><td>tmp12uk6afj.sql:165</td><td><pre><span class="token_error"><span class="token_kw">CURRENT_DATE</span></span><span class="token_ok">(</span><span class="token_ok">)</span></pre></td></tr>
+<tr><td>3</td><td>tmp12uk6afj.sql:171</td><td><pre><span class="token_error"><span class="token_kw">CURRENT_DATE</span></span><span class="token_ok">(</span><span class="token_ok">)</span></pre></td></tr>
+<tr><td>4</td><td>tmp12uk6afj.sql:179</td><td><pre><span class="token_error"><span class="token_kw">CURRENT_DATE</span></span><span class="token_ok">(</span><span class="token_ok">)</span></pre></td></tr>
+<tr><td>5</td><td>tmp12uk6afj.sql:188</td><td><pre><span class="token_error"><span class="token_kw">CURRENT_DATE</span></span><span class="token_ok">(</span><span class="token_ok">)</span></pre></td></tr>
+<tr><td>6</td><td>tmp12uk6afj.sql:247</td><td><pre><span class="token_error"><span class="token_kw">CURRENT_DATE</span></span><span class="token_ok">(</span><span class="token_ok">)</span></pre></td></tr>
+</table><a name="conversion_issues_DECLARE_HANDLER"></a><p>DECLARE HANDLER - Declare condition handler</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmp12uk6afj.sql:32</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td>2</td><td>tmp12uk6afj.sql:36</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>, <span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@P2 = <span class="token_error">MESSAGE_TEXT</span>;
+        <span class="token_kw">ROLLBACK</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName, Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (<span class="token_str">'Insert_Pre_Operations_GoLive_Old'</span>, @P2);
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> sts, msg, @P2 <span class="token_kw">AS</span> ErrMsg <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> StatusMessage <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> sm_ID = <span class="token_num">11</span>;
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+</table><a name="conversion_issues_IFNULL"></a><p>IFNULL - Replace NULL value</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmp12uk6afj.sql:47</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_OrgID, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>2</td><td>tmp12uk6afj.sql:65</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_SessionID, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>3</td><td>tmp12uk6afj.sql:69</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_Pre_EmpID, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>4</td><td>tmp12uk6afj.sql:93</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_EDI_ODL_Number, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>5</td><td>tmp12uk6afj.sql:93</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_FND_DL_Number, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>6</td><td>tmp12uk6afj.sql:94</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_ECO_ODL_Number, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>7</td><td>tmp12uk6afj.sql:94</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_DLExistNumber, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>8</td><td>tmp12uk6afj.sql:95</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_EDI_ODL_Number, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>9</td><td>tmp12uk6afj.sql:96</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_FND_DL_Number, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>10</td><td>tmp12uk6afj.sql:97</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_ECO_ODL_Number, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>11</td><td>tmp12uk6afj.sql:98</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_DLExistNumber, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>12</td><td>tmp12uk6afj.sql:118</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_EmpID, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>13</td><td>tmp12uk6afj.sql:126</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_EmpID, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>14</td><td>tmp12uk6afj.sql:268</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>( V_EDI_ODL_Number, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>15</td><td>tmp12uk6afj.sql:277</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_FND_DL_Number, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>16</td><td>tmp12uk6afj.sql:286</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_ECO_ODL_Number, <span class="token_str">''</span>)</pre></td></tr>
+</table><a name="conversion_issues_NOW"></a><p>NOW - Get current date and time</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmp12uk6afj.sql:155</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>(</pre></td></tr>
+<tr><td>2</td><td>tmp12uk6afj.sql:216</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>(</pre></td></tr>
+<tr><td>3</td><td>tmp12uk6afj.sql:248</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>(</pre></td></tr>
+<tr><td>4</td><td>tmp12uk6afj.sql:258</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>(</pre></td></tr>
+<tr><td>5</td><td>tmp12uk6afj.sql:273</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>(</pre></td></tr>
+<tr><td>6</td><td>tmp12uk6afj.sql:282</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>(</pre></td></tr>
+<tr><td>7</td><td>tmp12uk6afj.sql:291</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>(</pre></td></tr>
+<tr><td>8</td><td>tmp12uk6afj.sql:304</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>(</pre></td></tr>
+<tr><td>9</td><td>tmp12uk6afj.sql:320</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>(</pre></td></tr>
+</table><a name="conversion_issues_START_TRANSACTION"></a><p>START TRANSACTION - Start transaction</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmp12uk6afj.sql:116</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+</table><a name="conversion_issues_SUBSTR"></a><p>SUBSTR - Get substring</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmp12uk6afj.sql:132</td><td><pre><span class="token_error"><span class="token_kw">SUBSTR</span></span>(V_EmpID, <span class="token_num">-4</span>)</pre></td></tr>
+<tr><td>2</td><td>tmp12uk6afj.sql:132</td><td><pre><span class="token_error"><span class="token_kw">SUBSTR</span></span>(V_EmpID, <span class="token_num">-4</span>)</pre></td></tr>
+<tr><td>3</td><td>tmp12uk6afj.sql:133</td><td><pre><span class="token_error"><span class="token_kw">SUBSTR</span></span>(V_EmpID, <span class="token_num">-4</span>)</pre></td></tr>
+<tr><td>4</td><td>tmp12uk6afj.sql:133</td><td><pre><span class="token_error"><span class="token_kw">SUBSTR</span></span>(V_EmpID, <span class="token_num">-4</span>)</pre></td></tr>
+<tr><td>5</td><td>tmp12uk6afj.sql:134</td><td><pre><span class="token_error"><span class="token_kw">SUBSTR</span></span>(V_EmpID, <span class="token_num">-4</span>)</pre></td></tr>
+<tr><td>6</td><td>tmp12uk6afj.sql:134</td><td><pre><span class="token_error"><span class="token_kw">SUBSTR</span></span>(V_EmpID, <span class="token_num">-4</span>)</pre></td></tr>
+<tr><td>7</td><td>tmp12uk6afj.sql:135</td><td><pre><span class="token_error"><span class="token_kw">SUBSTR</span></span>(V_EmpID, <span class="token_num">-4</span>)</pre></td></tr>
+<tr><td>8</td><td>tmp12uk6afj.sql:135</td><td><pre><span class="token_error"><span class="token_kw">SUBSTR</span></span>(V_EmpID, <span class="token_num">-4</span>)</pre></td></tr>
+</table>
+
+
+<!------------------------------->
+
+<a name="conversion_warnings"></a>
+<h2>Conversion Warnings</h2>
+
+<p>Conversion warnings that require review (conversion can be ok but some functionality can be restricted):</p><a name="conversion_warnings_JSON_TABLE_-_Function"></a><p>JSON_TABLE - Function - Produce tabular data from JSON data</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp12uk6afj.sql:230) */</span>
+<span class="token_warn"><span class="token_kw">JSON_TABLE</span></span>(<span class="token_ok">V.Passport_AddDocPath</span><span class="token_ok">,</span> <span class="token_ok"><span class="token_str">'$[*]'</span></span> <span class="token_ok"><span class="token_kw">COLUMNS</span></span> <span class="token_ok">(</span><span class="token_ok">DocPath</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">1000</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok"><span class="token_str">'$'</span></span><span class="token_ok">)</span>)</pre></td><td valign="top"><pre> 
+<span class="token_warn"><span class="token_kw">LATERAL</span></span>( <span class="token_ok"><span class="token_kw">SELECT</span></span>  <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">1000</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">DocPath</span><span class="token_ok">FROM (SELECT JSONB_PATH_QUERY(V.Passport_AddDocPath::JSONB, '$[*]') json_data) t</span>)</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp12uk6afj.sql:405) */</span>
+<span class="token_warn"><span class="token_kw">JSON_TABLE</span></span>(<span class="token_ok">V.SignMOL_DocPath</span><span class="token_ok">,</span> <span class="token_ok">"$[*]"</span> <span class="token_ok"><span class="token_kw">COLUMNS</span></span> <span class="token_ok">(</span><span class="token_ok">SignMOL_DocPath</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">255</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$"</span><span class="token_ok">)</span>)</pre></td><td valign="top"><pre> 
+<span class="token_warn"><span class="token_kw">LATERAL</span></span>( <span class="token_ok"><span class="token_kw">SELECT</span></span>  <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">255</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">SignMOL_DocPath</span><span class="token_ok">FROM (SELECT JSONB_PATH_QUERY(V.SignMOL_DocPath::JSONB, "$[*]") json_data) t</span>)</pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp12uk6afj.sql:417) */</span>
+<span class="token_warn"><span class="token_kw">JSON_TABLE</span></span>(<span class="token_ok">V.NationalIDPath</span><span class="token_ok">,</span> <span class="token_ok">"$[*]"</span> <span class="token_ok"><span class="token_kw">COLUMNS</span></span> <span class="token_ok">(</span><span class="token_ok">NationalIDPath</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">255</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$"</span><span class="token_ok">)</span>)</pre></td><td valign="top"><pre> 
+<span class="token_warn"><span class="token_kw">LATERAL</span></span>( <span class="token_ok"><span class="token_kw">SELECT</span></span>  <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">255</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">NationalIDPath</span><span class="token_ok">FROM (SELECT JSONB_PATH_QUERY(V.NationalIDPath::JSONB, "$[*]") json_data) t</span>)</pre></td></tr>
+</tbody></table>
+
+
+<!------------------------------->
+
+<a name="conversion_syntax_errors"></a>
+<h2>Syntax Errors or Unexpected Tokens</h2>
+
+<p>Syntax errors or unexpected tokens in the input file(s):</p><a name="syntax_errors_unexpected_tokens_Unexpected_token:_DLExistImagePath"></a><p>Unexpected token: DLExistImagePath</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmp12uk6afj.sql:304</td><td><pre>DLExistIssueDate, DLExistExpiryDate, <span class="token_error"><span class="token_func">NOW</span></span>(3<span class="token_error">)</span><span class="token_error">,</span> P_LoginID<span class="token_error">,</span> P_OrgID<span class="token_error">,</span> V_SessionID<span class="token_error">,</span> <span class="token_error">DLExistImagePath</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_ECO_ODLReceivePath"></a><p>Unexpected token: ECO_ODLReceivePath</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmp12uk6afj.sql:291</td><td><pre>ECO_ODL_ExpiryDate, <span class="token_error"><span class="token_func">NOW</span></span>(3<span class="token_error">)</span><span class="token_error">,</span> P_LoginID<span class="token_error">,</span> P_OrgID<span class="token_error">,</span> V_SessionID<span class="token_error">,</span> <span class="token_error">ECO_ODLReceivePath</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_EDI_ODLReceivePath"></a><p>Unexpected token: EDI_ODLReceivePath</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmp12uk6afj.sql:273</td><td><pre>EDI_ODL_ExpiryDate, <span class="token_error"><span class="token_func">NOW</span></span>(3<span class="token_error">)</span><span class="token_error">,</span> P_LoginID<span class="token_error">,</span> P_OrgID<span class="token_error">,</span> V_SessionID<span class="token_error">,</span> <span class="token_error">EDI_ODLReceivePath</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_FND_DLPath"></a><p>Unexpected token: FND_DLPath</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmp12uk6afj.sql:282</td><td><pre>FND_DL_ExpiryDate, <span class="token_error"><span class="token_func">NOW</span></span>(3<span class="token_error">)</span><span class="token_error">,</span> P_LoginID<span class="token_error">,</span> P_OrgID<span class="token_error">,</span> V_SessionID<span class="token_error">,</span> <span class="token_error">FND_DLPath</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_FROM"></a><p>Unexpected token: FROM</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmp12uk6afj.sql:156</td><td><pre><span class="token_error">FROM</span> <span class="token_error">Pre_VisaDetails</span></pre></td></tr>
+<tr><td>2</td><td>tmp12uk6afj.sql:217</td><td><pre><span class="token_error">FROM</span> <span class="token_error">Pre_VisaDetails</span></pre></td></tr>
+<tr><td>3</td><td>tmp12uk6afj.sql:249</td><td><pre><span class="token_error">FROM</span> <span class="token_error">Pre_VisaDetails</span></pre></td></tr>
+<tr><td>4</td><td>tmp12uk6afj.sql:259</td><td><pre><span class="token_error">FROM</span> <span class="token_error">Pre_VisaDetails</span></pre></td></tr>
+<tr><td>5</td><td>tmp12uk6afj.sql:274</td><td><pre><span class="token_error">FROM</span> <span class="token_error">Pre_DrivingLicense</span></pre></td></tr>
+<tr><td>6</td><td>tmp12uk6afj.sql:283</td><td><pre><span class="token_error">FROM</span> <span class="token_error">Pre_DrivingLicense</span></pre></td></tr>
+<tr><td>7</td><td>tmp12uk6afj.sql:292</td><td><pre><span class="token_error">FROM</span> <span class="token_error">Pre_DrivingLicense</span></pre></td></tr>
+<tr><td>8</td><td>tmp12uk6afj.sql:305</td><td><pre><span class="token_error">FROM</span> <span class="token_error">Pre_DrivingLicense</span></pre></td></tr>
+<tr><td>9</td><td>tmp12uk6afj.sql:321</td><td><pre><span class="token_error">FROM</span> <span class="token_error">Pre_Insurance</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_InsuranceDocPath"></a><p>Unexpected token: InsuranceDocPath</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmp12uk6afj.sql:320</td><td><pre><span class="token_error"><span class="token_func">NOW</span></span>(3<span class="token_error">)</span><span class="token_error">,</span> P_LoginID<span class="token_error">,</span> P_OrgID<span class="token_error">,</span> V_SessionID<span class="token_error">,</span> <span class="token_error">InsuranceDocPath</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_LEFT"></a><p>Unexpected token: LEFT</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmp12uk6afj.sql:157</td><td><pre><span class="token_error">LEFT</span> <span class="token_error">JOIN</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_OEIDPath"></a><p>Unexpected token: OEIDPath</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmp12uk6afj.sql:258</td><td><pre>OEID_ExpiryDate, <span class="token_error"><span class="token_func">NOW</span></span>(3<span class="token_error">)</span><span class="token_error">,</span> P_LoginID<span class="token_error">,</span> P_OrgID<span class="token_error">,</span> V_SessionID<span class="token_error">,</span> <span class="token_error">OEIDPath</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_Passport_DocPath"></a><p>Unexpected token: Passport_DocPath</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmp12uk6afj.sql:216</td><td><pre>DOB, Address, <span class="token_error"><span class="token_func">NOW</span></span>(3<span class="token_error">)</span><span class="token_error">,</span> P_LoginID<span class="token_error">,</span> P_OrgID<span class="token_error">,</span> V_SessionID<span class="token_error">,</span> <span class="token_error">Passport_DocPath</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_StampingPath"></a><p>Unexpected token: StampingPath</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmp12uk6afj.sql:248</td><td><pre><span class="token_error"><span class="token_func">NOW</span></span>(3<span class="token_error">)</span><span class="token_error">,</span> P_LoginID<span class="token_error">,</span> P_OrgID<span class="token_error">,</span> V_SessionID<span class="token_error">,</span> <span class="token_error">StampingPath</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_WHERE"></a><p>Unexpected token: WHERE</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmp12uk6afj.sql:158</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">V.ProcessID</span></pre></td></tr>
+<tr><td>2</td><td>tmp12uk6afj.sql:218</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">ProcessID</span></pre></td></tr>
+<tr><td>3</td><td>tmp12uk6afj.sql:250</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">ProcessID</span></pre></td></tr>
+<tr><td>4</td><td>tmp12uk6afj.sql:260</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">ProcessID</span></pre></td></tr>
+<tr><td>5</td><td>tmp12uk6afj.sql:275</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">ProcessID</span></pre></td></tr>
+<tr><td>6</td><td>tmp12uk6afj.sql:284</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">ProcessID</span></pre></td></tr>
+<tr><td>7</td><td>tmp12uk6afj.sql:293</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">ProcessID</span></pre></td></tr>
+<tr><td>8</td><td>tmp12uk6afj.sql:306</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">ProcessID</span></pre></td></tr>
+<tr><td>9</td><td>tmp12uk6afj.sql:322</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">ProcessID</span></pre></td></tr>
+</table>
+
+
+<!------------------------------->
+

@@ -1,0 +1,179 @@
+<style type="text/css">
+body { font-family: verdana; }
+h1 { font-family: trebuchet ms, verdana; font-size: 20px; color: #000000; border-bottom:1px solid grey; }
+h2 { font-family: trebuchet ms, verdana; font-size: 18px; color: #000000; border-bottom:1px solid grey; }
+p { font-size: 13px; }
+table { font-size: 13px; border: 1px solid; border-collapse:collapse; }
+.report_tab tr:hover td { background-color: #A4BBFE; }
+.snippet_tab { width:100%; table-layout:fixed; overflow-wrap:break-word; word-wrap: break-word; word-break: break-word; }
+.snippet_num_col { width:auto; min-width: 10px;}
+.snippet_col { width:48%; }
+th { background: #FFFFFF; padding: 0px 10px 0px 10px; border: 1px solid grey; }
+td { padding: 0px 10px 0px 10px; border: 1px solid grey; }
+.td_warn { background:yellow; }
+.td_error { background:lightpink; }
+a:link { text-decoration: none; color: #0000A0;}
+a:visited { text-decoration: none; color: #0000A0;}
+a:active { text-decoration: none; color: #0000A0;}
+a:hover { text-decoration: none; color: #800517;}
+pre { white-space: pre-wrap; } 
+.token_kw { color:blue }
+.token_str { color:green }
+.token_num { color:brown }
+.token_dtype { color:maroon  }
+.token_symb { color:darkblue }
+.token_comment { color:grey }
+.token_func { color:blue }
+.token_udf { color:#8B0000 }
+.token_ok { background-color:#E0FFD2 }
+.token_error { background-color:#FFCCCB }
+.token_warn { background-color:#FFF380 }
+
+.dotted-underline {
+  display: inline-block; /* Required for width control */
+  position: relative;
+  padding-bottom: 1px; /* Space for the underline */
+}
+
+.dotted-underline::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 25%; /* Underline covers 25% of text width */
+  border-bottom: 1px dotted #333; /* Adjust color/style */
+}
+
+.tooltip { position: relative; display: inline-block; cursor: pointer; }
+.tooltip .tooltiptext {
+  visibility: hidden;
+  background-color: #fff;
+  color: #555;
+  font-family: verdana;
+  font-size: 11px; 
+  border-style: ridge;
+  border-radius: 6px;
+  padding: 5px 5px;
+  position: absolute;
+  z-index: 1;
+  left: 100%;           /* tooltip is placed on the right without any padding */
+  white-space: normal;
+  top: 50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+  width: max-content;
+  margin-left: -10px;  /* tooltip sligthly overlaps on the right so we can easily go to link */
+  user-select: none;
+}
+.tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
+
+</style>
+
+<!------------------------------->
+
+<h2>Top-Level Statements by Type</h2>
+
+<p>Standalone top-level SQL statements by type excluding nested statements that appear inside other statements 
+(CREATE TABLE or INSERT inside CREATE PROCEDURE i.e.):</p>
+<table class="report_tab"><tr><th></th><th>Statement Type</th><th>Count</th><th>Conversion</th><th>Complexity</th><th title="Non-Empty Lines">Lines</th><th colspan="2">Need Conversion</th><th colspan="2">Automated</th><th colspan="2">Manual</th></tr><tr><td>1</td><td><a href="sqlines_report_snippets.html#top_statements_by_type_table_Stored_Procedure">Stored Procedure</a></td><td align="right">1</td><td><span class="td_warn1">Check: 1</span> <span style="color:red"><strong>!</strong></span><a href="sqlines_report_snippets.html#top_statements_by_type_table_Stored_Procedure_issues" title="3 distinct issues, 10 occurrences"> (3/10)</a></td><td>Undefined: 1</td><td align="right">91</td><td>55</td><td>60.4%</td><td>20</td><td>36.4%</td><td>35</td><td>63.6%</td></tr>
+</table><p><b>Total:</b> 1 distinct statement type, 1 occurrence.</p>
+
+
+<!------------------------------->
+
+<h2>All SQL Statements</h2>
+
+<p>Note that some statements can be nested within others (CREATE TABLE or INSERT inside CREATE PROCEDURE i.e. so issues, lines and other metrics cannot be summed): </p>
+<table class="report_tab"><tr><th></th><th>Statement</th><th>Description</th><th>Count</th><th>Conversion</th><th>Complexity</th><th>Lines</th><th colspan="2">Need Conversion</th><th colspan="2">Automated</th><th colspan="2">Manual</th></tr><tr><td>1</td><td><a href="sqlines_report_snippets.html#statements_table_CREATE_PROCEDURE">CREATE PROCEDURE</a></td><td>Create procedure</td><td align="right">1</td><td><span class="td_warn1">Check: 1</span> <span style="color:red"><strong>!</strong></span><a href="sqlines_report_snippets.html#statements_table_CREATE_PROCEDURE_issues" title="3 distinct issues, 10 occurrences"> (3/10)</a></td><td>Undefined: 1</td><td align="right">91</td><td>55</td><td>60.4%</td><td>20</td><td>36.4%</td><td>35</td><td>63.6%</td></tr>
+<tr><td>2</td><td><a href="sqlines_report_snippets.html#statements_table_DROP_TABLE">DROP TABLE</a></td><td>Drop table</td><td align="right">1</td><td><span class="td_warn1">Check: 1</span> <span style="color:red"><strong>!</strong></span></td><td>Undefined: 1</td><td align="right">1</td><td>1</td><td>100.0%</td><td>0</td><td>0.0%</td><td>1</td><td>100.0%</td></tr>
+<tr><td>3</td><td><a href="sqlines_report_snippets.html#statements_table_INSERT">INSERT</a></td><td>Insert rows</td><td align="right">1</td><td>No Need: 1 <span style="color:green"><strong>&#x2713;</strong></span></td><td></td><td align="right">1</td><td>0</td><td>0.0%</td><td>0</td><td>0.0%</td><td>0</td><td>0.0%</td></tr>
+<tr><td>4</td><td><a href="sqlines_report_snippets.html#statements_table_SELECT">SELECT</a></td><td><a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">Execute query <sup style="font-size: 0.5em;">&#8251;</sup></a></td><td align="right">13</td><td>No Need: 8 <span style="color:green"><strong>&#x2713;</strong></span> <span class="td_warn1">Check: 5</span> <span style="color:red"><strong>!</strong></span><a href="sqlines_report_snippets.html#statements_table_SELECT_issues" title="1 distinct issue, 4 occurrences"> (1/4)</a></td><td>Undefined: 5</td><td align="right">28</td><td>11</td><td>39.3%</td><td>1</td><td>9.1%</td><td>10</td><td>90.9%</td></tr>
+</table><p><b>Total:</b> 4 distinct statements, 16 occurrences.</p>
+  
+  
+  
+  
+  
+  
+  
+  
+
+
+<!------------------------------->
+
+<h2>Data Types</h2>
+
+<p>All built-in data types:</p><table class="report_tab"><tr><th></th><th>Source Data Type</th><th>Description</th><th>Count</th><th>Conversion</th><th>Complexity</th></tr><tr><td>1</td><td><a href="sqlines_report_snippets.html#datatypes_table_BIGINT">BIGINT</a></td><td>64-bit integer number</td><td align="right">2</td><td>No Need: 2 <span style="color:green"><strong>&#x2713;</strong></span></td><td></td></tr>
+<tr><td>2</td><td><a href="sqlines_report_snippets.html#datatypes_table_INT">INT</a></td><td>Integer number</td><td align="right">4</td><td>No Need: 4 <span style="color:green"><strong>&#x2713;</strong></span></td><td></td></tr>
+<tr><td>3</td><td><a href="sqlines_report_snippets.html#datatypes_table_JSON">JSON</a></td><td>JSON data</td><td align="right">1</td><td><span class="td_warn1">Check: 1</span> <span style="color:red"><strong>!</strong></span></td><td>Undefined: 1</td></tr>
+<tr><td>4</td><td><a href="sqlines_report_snippets.html#datatypes_table_VARCHAR">VARCHAR</a></td><td>Variable-length string</td><td align="right">4</td><td>No Need: 4 <span style="color:green"><strong>&#x2713;</strong></span></td><td></td></tr>
+</table><p><b>Total:</b> 4 distinct data types, 11 occurrences.</p>
+  <p>Built-in data type details:</p><table class="report_tab"><tr><th></th><th>Source Data Type</th><th>Count</th></tr>
+<tr><td>1</td><td><a href="sqlines_report_snippets.html#datatype_dtl_table_VARCHAR(<=255)">VARCHAR(<=255)</a></td><td>4</td></tr></table><p><b>Total:</b> 1 distinct data type specification, 4 occurrences.</p>
+  
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<h2>Functions</h2>
+
+<p>All built-in functions:</p><table class="report_tab"><tr><th></th><th>Function</th><th>Description</th><th>Count</th><th>Conversion</th><th>Complexity</th></tr><tr><td>1</td><td><a href="sqlines_report_snippets.html#builtin_func_table_CEILING">CEILING</a></td><td>Round up to the nearest integer</td><td align="right">1</td><td>No Need: 1 <span style="color:green"><strong>&#x2713;</strong></span></td><td></td></tr>
+<tr><td>2</td><td><a href="sqlines_report_snippets.html#builtin_func_table_CONCAT">CONCAT</a></td><td>Concatenate strings</td><td align="right">4</td><td>No Need: 4 <span style="color:green"><strong>&#x2713;</strong></span></td><td></td></tr>
+<tr><td>3</td><td><a href="sqlines_report_snippets.html#builtin_func_table_COUNT">COUNT</a></td><td>Number of rows</td><td align="right">1</td><td>No Need: 1 <span style="color:green"><strong>&#x2713;</strong></span></td><td></td></tr>
+<tr><td>4</td><td><a href="sqlines_report_snippets.html#builtin_func_table_IFNULL">IFNULL</a></td><td>Replace NULL value</td><td align="right">7</td><td><span class="td_warn1">Check: 7</span> <span style="color:red"><strong>!</strong></span></td><td>Undefined: 7</td></tr>
+<tr><td>5</td><td><a href="sqlines_report_snippets.html#builtin_func_table_JSON_TABLE">JSON_TABLE</a></td><td>Produce tabular data from JSON data</td><td align="right">1</td><td>Warning: 1 <span style="color:orange"><strong>!</strong></span></td><td>Undefined: 1</td></tr>
+</table><p><b>Total:</b> 5 distinct functions, 14 occurrences.</p>
+  
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<h2>Procedural Language Statements</h2>
+
+<p>All procedural SQL statements and constructs:</p><table class="report_tab"><tr><th></th><th>Statement</th><th>Description</th><th>Count</th><th>Conversion</th><th>Complexity</th></tr><tr><td>1</td><td><a href="sqlines_report_snippets.html#pl_statements_DECLARE_HANDLER">DECLARE HANDLER</a></td><td>Declare condition handler</td><td align="right">2</td><td><span class="td_warn1">Check: 2</span> <span style="color:red"><strong>!</strong></span></td><td>Undefined: 2</td></tr>
+<tr><td>2</td><td><a href="sqlines_report_snippets.html#pl_statements_DECLARE_VAR">DECLARE VAR</a></td><td>Declare variable</td><td align="right">4</td><td>Ok: 3 <span style="color:green"><strong>&#x2713;</strong></span> No Need: 1 <span style="color:green"><strong>&#x2713;</strong></span></td><td>Undefined: 3</td></tr>
+<tr><td>3</td><td><a href="sqlines_report_snippets.html#pl_statements_GET_DIAGNOSTICS">GET DIAGNOSTICS</a></td><td>Get information</td><td align="right">1</td><td><span class="td_warn1">Check: 1</span> <span style="color:red"><strong>!</strong></span></td><td>Undefined: 1</td></tr>
+<tr><td>4</td><td><a href="sqlines_report_snippets.html#pl_statements_IF">IF</a></td><td>IF statement</td><td align="right">5</td><td>No Need: 5 <span style="color:green"><strong>&#x2713;</strong></span></td><td></td></tr>
+<tr><td>5</td><td><a href="sqlines_report_snippets.html#pl_statements_SET">SET</a></td><td>Assign value</td><td align="right">3</td><td>Ok: 3 <span style="color:green"><strong>&#x2713;</strong></span></td><td>Undefined: 3</td></tr>
+</table><p><b>Total:</b> 5 distinct statements, 15 occurrences.</p>
+  
+  
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<a name="conversion_issues"></a>
+<h2>Conversion Issues</h2>
+
+<p>Conversion issues that require review:</p><table class="report_tab"><tr><th></th><th>Issue</th><th>Description</th><th>Count</th><tr><td>1</td><td><a href="sqlines_report_snippets.html#conversion_issues_DECLARE_HANDLER">DECLARE HANDLER</a></td><td>Declare condition handler</td><td>2</td></tr><tr><td>2</td><td><a href="sqlines_report_snippets.html#conversion_issues_IFNULL">IFNULL</a></td><td>Replace NULL value</td><td>7</td></tr><tr><td>3</td><td><a href="sqlines_report_snippets.html#conversion_issues_JSON">JSON</a></td><td>JSON data</td><td>1</td></tr></table><p><b>Total:</b> 3 distinct conversion issues, 10 occurrences.</p>
+
+
+<!------------------------------->
+
+<a name="conversion_warnings"></a>
+<h2>Conversion Warnings</h2>
+
+<p>Conversion warnings that require review (conversion can be ok but some functionality can be restricted):</p><table class="report_tab"><tr><th></th><th>Warning</th><th>Description</th><th>Count</th></tr><tr><td>1</td><td><a href="sqlines_report_snippets.html#conversion_warnings_JSON_TABLE_-_Function">JSON_TABLE - Function</a></td><td>Produce tabular data from JSON data</td><td align="right">1</td></tr>
+</table><p><b>Total:</b> 1 distinct warning, 1 occurrence.</p>
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+

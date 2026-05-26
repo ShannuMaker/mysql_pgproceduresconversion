@@ -1,0 +1,216 @@
+<style type="text/css">
+body { font-family: verdana; }
+h1 { font-family: trebuchet ms, verdana; font-size: 20px; color: #000000; border-bottom:1px solid grey; }
+h2 { font-family: trebuchet ms, verdana; font-size: 18px; color: #000000; border-bottom:1px solid grey; }
+p { font-size: 13px; }
+table { font-size: 13px; border: 1px solid; border-collapse:collapse; }
+.report_tab tr:hover td { background-color: #A4BBFE; }
+.snippet_tab { width:100%; table-layout:fixed; overflow-wrap:break-word; word-wrap: break-word; word-break: break-word; }
+.snippet_num_col { width:auto; min-width: 10px;}
+.snippet_col { width:48%; }
+th { background: #FFFFFF; padding: 0px 10px 0px 10px; border: 1px solid grey; }
+td { padding: 0px 10px 0px 10px; border: 1px solid grey; }
+.td_warn { background:yellow; }
+.td_error { background:lightpink; }
+a:link { text-decoration: none; color: #0000A0;}
+a:visited { text-decoration: none; color: #0000A0;}
+a:active { text-decoration: none; color: #0000A0;}
+a:hover { text-decoration: none; color: #800517;}
+pre { white-space: pre-wrap; } 
+.token_kw { color:blue }
+.token_str { color:green }
+.token_num { color:brown }
+.token_dtype { color:maroon  }
+.token_symb { color:darkblue }
+.token_comment { color:grey }
+.token_func { color:blue }
+.token_udf { color:#8B0000 }
+.token_ok { background-color:#E0FFD2 }
+.token_error { background-color:#FFCCCB }
+.token_warn { background-color:#FFF380 }
+
+.dotted-underline {
+  display: inline-block; /* Required for width control */
+  position: relative;
+  padding-bottom: 1px; /* Space for the underline */
+}
+
+.dotted-underline::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 25%; /* Underline covers 25% of text width */
+  border-bottom: 1px dotted #333; /* Adjust color/style */
+}
+
+.tooltip { position: relative; display: inline-block; cursor: pointer; }
+.tooltip .tooltiptext {
+  visibility: hidden;
+  background-color: #fff;
+  color: #555;
+  font-family: verdana;
+  font-size: 11px; 
+  border-style: ridge;
+  border-radius: 6px;
+  padding: 5px 5px;
+  position: absolute;
+  z-index: 1;
+  left: 100%;           /* tooltip is placed on the right without any padding */
+  white-space: normal;
+  top: 50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+  width: max-content;
+  margin-left: -10px;  /* tooltip sligthly overlaps on the right so we can easily go to link */
+  user-select: none;
+}
+.tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
+
+</style><a name="pl_statements_SET"></a><p>SET - Assign value</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpksg_oc0i.sql:22) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span><span class="token_ok">v_handler_invoked</span> <span class="token_ok">:</span>= <span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpksg_oc0i.sql:50) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_F_OTP_Expiry = <span class="token_error"><span class="token_func">TIMESTAMPDIFF</span></span>(SECOND, <span class="token_error"><span class="token_func">IFNULL</span></span>(V_OTP_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>()), <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td><td valign="top"><pre> 
+</span>V_F_OTP_Expiry <span class="token_ok">:</span>= <span class="token_error"><span class="token_func">TIMESTAMPDIFF</span></span>(SECOND, <span class="token_error"><span class="token_func">IFNULL</span></span>(V_OTP_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>()), <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpksg_oc0i.sql:59) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpksg_oc0i.sql:88) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">5</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpksg_oc0i.sql:102) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">6</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpksg_oc0i.sql:133) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_F_OTP_Expiry = <span class="token_error"><span class="token_func">TIMESTAMPDIFF</span></span>(MINUTE, <span class="token_error"><span class="token_func">IFNULL</span></span>(V_OTP_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>()), <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td><td valign="top"><pre> 
+</span>V_F_OTP_Expiry <span class="token_ok">:</span>= <span class="token_error"><span class="token_func">TIMESTAMPDIFF</span></span>(MINUTE, <span class="token_error"><span class="token_func">IFNULL</span></span>(V_OTP_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>()), <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td valign="top">7</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpksg_oc0i.sql:142) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">8</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpksg_oc0i.sql:153) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">9</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpksg_oc0i.sql:174) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">10</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpksg_oc0i.sql:188) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+</tbody></table><a name="pl_statements_SET_issues"></a><p>SET - Assign value - Issues</p><table class="snippet_tab"><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpksg_oc0i.sql:50</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_OTP_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>2</td><td>tmpksg_oc0i.sql:133</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_OTP_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>3</td><td>tmpksg_oc0i.sql:50</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>4</td><td>tmpksg_oc0i.sql:50</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>5</td><td>tmpksg_oc0i.sql:133</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>6</td><td>tmpksg_oc0i.sql:133</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>7</td><td>tmpksg_oc0i.sql:50</td><td><pre><span class="token_error"><span class="token_kw">TIMESTAMPDIFF</span></span>(SECOND, <span class="token_error"><span class="token_func">IFNULL</span></span>(V_OTP_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>()), <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>8</td><td>tmpksg_oc0i.sql:133</td><td><pre><span class="token_error"><span class="token_kw">TIMESTAMPDIFF</span></span>(MINUTE, <span class="token_error"><span class="token_func">IFNULL</span></span>(V_OTP_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>()), <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+</table>
+  
+  
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<a name="conversion_issues"></a>
+<h2>Conversion Issues</h2>
+
+<p>Conversion issues that require review:</p><a name="conversion_issues_DATETIME"></a><p>DATETIME - Date and time with fraction</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpksg_oc0i.sql:8</td><td><pre><span class="token_ok">DATETIME</span></pre></td></tr>
+<tr><td>2</td><td>tmpksg_oc0i.sql:11</td><td><pre><span class="token_ok">DATETIME</span></pre></td></tr>
+<tr><td>3</td><td>tmpksg_oc0i.sql:14</td><td><pre><span class="token_ok">DATETIME</span></pre></td></tr>
+</table><a name="conversion_issues_DECLARE_HANDLER"></a><p>DECLARE HANDLER - Declare condition handler</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpksg_oc0i.sql:20</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+    <span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+    <span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td>2</td><td>tmpksg_oc0i.sql:25</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>,<span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@p2 = <span class="token_error">Message_TEXT</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName,Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'JHS_Get_OTPVerification'</span>, @p2);
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+</table><a name="conversion_issues_IFNULL"></a><p>IFNULL - Replace NULL value</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpksg_oc0i.sql:35</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_UserName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>2</td><td>tmpksg_oc0i.sql:40</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(User_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>3</td><td>tmpksg_oc0i.sql:42</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_User_Fail_Count, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>4</td><td>tmpksg_oc0i.sql:48</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(OTP_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>5</td><td>tmpksg_oc0i.sql:50</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_OTP_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>6</td><td>tmpksg_oc0i.sql:52</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_OTP_Fail_Count, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>7</td><td>tmpksg_oc0i.sql:54</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_F_OTP,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>8</td><td>tmpksg_oc0i.sql:56</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_F_OTP_DateTime, <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>9</td><td>tmpksg_oc0i.sql:75</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_OTP_Fail_Count, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>10</td><td>tmpksg_oc0i.sql:79</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_OTP_Fail_Count, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>11</td><td>tmpksg_oc0i.sql:91</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_OTP_Fail_Count, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>12</td><td>tmpksg_oc0i.sql:95</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_OTP_Fail_Count<span class="token_error">+</span><span class="token_num">1</span>,<span class="token_num">1</span>)</pre></td></tr>
+<tr><td>13</td><td>tmpksg_oc0i.sql:117</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_RMN,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>14</td><td>tmpksg_oc0i.sql:122</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(User_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>15</td><td>tmpksg_oc0i.sql:124</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_User_Fail_Count, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>16</td><td>tmpksg_oc0i.sql:131</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(OTP_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>17</td><td>tmpksg_oc0i.sql:133</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_OTP_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>18</td><td>tmpksg_oc0i.sql:135</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_OTP_Fail_Count, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>19</td><td>tmpksg_oc0i.sql:137</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_F_OTP,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>20</td><td>tmpksg_oc0i.sql:139</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_F_OTP_DateTime, <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>21</td><td>tmpksg_oc0i.sql:161</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_OTP_Fail_Count, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>22</td><td>tmpksg_oc0i.sql:165</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_OTP_Fail_Count, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>23</td><td>tmpksg_oc0i.sql:177</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_OTP_Fail_Count, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>24</td><td>tmpksg_oc0i.sql:181</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_OTP_Fail_Count<span class="token_error">+</span><span class="token_num">1</span>,<span class="token_num">1</span>)</pre></td></tr>
+</table><a name="conversion_issues_NOW"></a><p>NOW - Get current date and time</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpksg_oc0i.sql:40</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>2</td><td>tmpksg_oc0i.sql:40</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>3</td><td>tmpksg_oc0i.sql:48</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>4</td><td>tmpksg_oc0i.sql:48</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>5</td><td>tmpksg_oc0i.sql:50</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>6</td><td>tmpksg_oc0i.sql:50</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>7</td><td>tmpksg_oc0i.sql:56</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>8</td><td>tmpksg_oc0i.sql:56</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>9</td><td>tmpksg_oc0i.sql:62</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>10</td><td>tmpksg_oc0i.sql:79</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>11</td><td>tmpksg_oc0i.sql:91</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>12</td><td>tmpksg_oc0i.sql:122</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>13</td><td>tmpksg_oc0i.sql:122</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>14</td><td>tmpksg_oc0i.sql:131</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>15</td><td>tmpksg_oc0i.sql:131</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>16</td><td>tmpksg_oc0i.sql:133</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>17</td><td>tmpksg_oc0i.sql:133</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>18</td><td>tmpksg_oc0i.sql:139</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>19</td><td>tmpksg_oc0i.sql:139</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>20</td><td>tmpksg_oc0i.sql:145</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>21</td><td>tmpksg_oc0i.sql:165</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>22</td><td>tmpksg_oc0i.sql:177</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+</table><a name="conversion_issues_START_TRANSACTION"></a><p>START TRANSACTION - Start transaction</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpksg_oc0i.sql:60</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>2</td><td>tmpksg_oc0i.sql:89</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>3</td><td>tmpksg_oc0i.sql:103</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>4</td><td>tmpksg_oc0i.sql:143</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>5</td><td>tmpksg_oc0i.sql:154</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>6</td><td>tmpksg_oc0i.sql:175</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>7</td><td>tmpksg_oc0i.sql:189</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+</table><a name="conversion_issues_TIMESTAMPDIFF"></a><p>TIMESTAMPDIFF</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpksg_oc0i.sql:40</td><td><pre><span class="token_error"><span class="token_kw">TIMESTAMPDIFF</span></span>(MINUTE, <span class="token_error"><span class="token_func">IFNULL</span></span>(User_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>()), <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>2</td><td>tmpksg_oc0i.sql:48</td><td><pre><span class="token_error"><span class="token_kw">TIMESTAMPDIFF</span></span>(SECOND, <span class="token_error"><span class="token_func">IFNULL</span></span>(OTP_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>()), <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>3</td><td>tmpksg_oc0i.sql:50</td><td><pre><span class="token_error"><span class="token_kw">TIMESTAMPDIFF</span></span>(SECOND, <span class="token_error"><span class="token_func">IFNULL</span></span>(V_OTP_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>()), <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>4</td><td>tmpksg_oc0i.sql:56</td><td><pre><span class="token_error"><span class="token_kw">TIMESTAMPDIFF</span></span>(MINUTE, <span class="token_error"><span class="token_func">IFNULL</span></span>(V_F_OTP_DateTime, <span class="token_error"><span class="token_func">NOW</span></span>()), <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>5</td><td>tmpksg_oc0i.sql:122</td><td><pre><span class="token_error"><span class="token_kw">TIMESTAMPDIFF</span></span>(MINUTE, <span class="token_error"><span class="token_func">IFNULL</span></span>(User_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>()), <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>6</td><td>tmpksg_oc0i.sql:131</td><td><pre><span class="token_error"><span class="token_kw">TIMESTAMPDIFF</span></span>(SECOND, <span class="token_error"><span class="token_func">IFNULL</span></span>(OTP_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>()), <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>7</td><td>tmpksg_oc0i.sql:133</td><td><pre><span class="token_error"><span class="token_kw">TIMESTAMPDIFF</span></span>(MINUTE, <span class="token_error"><span class="token_func">IFNULL</span></span>(V_OTP_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>()), <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>8</td><td>tmpksg_oc0i.sql:139</td><td><pre><span class="token_error"><span class="token_kw">TIMESTAMPDIFF</span></span>(MINUTE, <span class="token_error"><span class="token_func">IFNULL</span></span>(V_F_OTP_DateTime, <span class="token_error"><span class="token_func">NOW</span></span>()), <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+</table>
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<a name="conversion_syntax_errors"></a>
+<h2>Syntax Errors or Unexpected Tokens</h2>
+
+<p>Syntax errors or unexpected tokens in the input file(s):</p><a name="syntax_errors_unexpected_tokens_Unexpected_token:_LIMIT"></a><p>Unexpected token: LIMIT</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpksg_oc0i.sql:63</td><td><pre><span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> OTPAuth <span class="token_kw">SET</span> F_OTP_Gen_Count = <span class="token_num">0</span> <span class="token_kw">WHERE</span>  OTP_ID = V_OTP_ID <span class="token_error">LIMIT</span> <span class="token_error"><span class="token_num">1</span></span></pre></td></tr>
+<tr><td>2</td><td>tmpksg_oc0i.sql:146</td><td><pre><span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> OTPAuth <span class="token_kw">SET</span> F_OTP_Gen_Count = <span class="token_num">0</span> <span class="token_kw">WHERE</span>  OTP_ID = V_OTP_ID <span class="token_error">LIMIT</span> <span class="token_error"><span class="token_num">1</span></span></pre></td></tr>
+</table>
+
+
+<!------------------------------->
+

@@ -1,0 +1,753 @@
+<style type="text/css">
+body { font-family: verdana; }
+h1 { font-family: trebuchet ms, verdana; font-size: 20px; color: #000000; border-bottom:1px solid grey; }
+h2 { font-family: trebuchet ms, verdana; font-size: 18px; color: #000000; border-bottom:1px solid grey; }
+p { font-size: 13px; }
+table { font-size: 13px; border: 1px solid; border-collapse:collapse; }
+.report_tab tr:hover td { background-color: #A4BBFE; }
+.snippet_tab { width:100%; table-layout:fixed; overflow-wrap:break-word; word-wrap: break-word; word-break: break-word; }
+.snippet_num_col { width:auto; min-width: 10px;}
+.snippet_col { width:48%; }
+th { background: #FFFFFF; padding: 0px 10px 0px 10px; border: 1px solid grey; }
+td { padding: 0px 10px 0px 10px; border: 1px solid grey; }
+.td_warn { background:yellow; }
+.td_error { background:lightpink; }
+a:link { text-decoration: none; color: #0000A0;}
+a:visited { text-decoration: none; color: #0000A0;}
+a:active { text-decoration: none; color: #0000A0;}
+a:hover { text-decoration: none; color: #800517;}
+pre { white-space: pre-wrap; } 
+.token_kw { color:blue }
+.token_str { color:green }
+.token_num { color:brown }
+.token_dtype { color:maroon  }
+.token_symb { color:darkblue }
+.token_comment { color:grey }
+.token_func { color:blue }
+.token_udf { color:#8B0000 }
+.token_ok { background-color:#E0FFD2 }
+.token_error { background-color:#FFCCCB }
+.token_warn { background-color:#FFF380 }
+
+.dotted-underline {
+  display: inline-block; /* Required for width control */
+  position: relative;
+  padding-bottom: 1px; /* Space for the underline */
+}
+
+.dotted-underline::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 25%; /* Underline covers 25% of text width */
+  border-bottom: 1px dotted #333; /* Adjust color/style */
+}
+
+.tooltip { position: relative; display: inline-block; cursor: pointer; }
+.tooltip .tooltiptext {
+  visibility: hidden;
+  background-color: #fff;
+  color: #555;
+  font-family: verdana;
+  font-size: 11px; 
+  border-style: ridge;
+  border-radius: 6px;
+  padding: 5px 5px;
+  position: absolute;
+  z-index: 1;
+  left: 100%;           /* tooltip is placed on the right without any padding */
+  white-space: normal;
+  top: 50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+  width: max-content;
+  margin-left: -10px;  /* tooltip sligthly overlaps on the right so we can easily go to link */
+  user-select: none;
+}
+.tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
+
+</style><a name="pl_statements_SET"></a><p>SET - Assign value</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:80) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span><span class="token_ok">v_handler_invoked</span> <span class="token_ok">:</span>= <span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:106) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_FleetID=<span class="token_udf">UUID</span>()</pre></td><td valign="top"><pre> 
+</span>V_FleetID<span class="token_ok">:</span>=<span class="token_udf">UUID</span>()</pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:133) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:139) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">5</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:155) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">SET</span></span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_PRoleID =	(<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Assign value</span></span> P_RoleID  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Assign value</span></span> Roles <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Assign value</span></span> RoleID = V_RoleID)</pre></td><td valign="top"><pre> 
+</span>V_PRoleID <span class="token_ok">:</span>=	(<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Assign value</span></span> P_RoleID  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Assign value</span></span> Roles <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Assign value</span></span> RoleID = V_RoleID)</pre></td></tr>
+<tr><td valign="top">6</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:157) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_RoleID = V_PRoleID</pre></td><td valign="top"><pre> 
+</span>V_RoleID <span class="token_ok">:</span>= V_PRoleID</pre></td></tr>
+<tr><td valign="top">7</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:160) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_RoleHierarchy = V_RoleHierarchy - <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span>V_RoleHierarchy <span class="token_ok">:</span>= V_RoleHierarchy - <span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">8</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:196) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">9</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:204) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_FleetID=<span class="token_udf">UUID</span>()</pre></td><td valign="top"><pre> 
+</span>V_FleetID<span class="token_ok">:</span>=<span class="token_udf">UUID</span>()</pre></td></tr>
+<tr><td valign="top">10</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:230) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">11</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:246) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">SET</span></span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_PRoleID =	(<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Assign value</span></span> P_RoleID  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Assign value</span></span> Roles <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Assign value</span></span> RoleID = V_RoleID)</pre></td><td valign="top"><pre> 
+</span>V_PRoleID <span class="token_ok">:</span>=	(<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Assign value</span></span> P_RoleID  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Assign value</span></span> Roles <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Assign value</span></span> RoleID = V_RoleID)</pre></td></tr>
+<tr><td valign="top">12</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:248) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_RoleID = V_PRoleID</pre></td><td valign="top"><pre> 
+</span>V_RoleID <span class="token_ok">:</span>= V_PRoleID</pre></td></tr>
+<tr><td valign="top">13</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:251) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_RoleHierarchy = V_RoleHierarchy - <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span>V_RoleHierarchy <span class="token_ok">:</span>= V_RoleHierarchy - <span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">14</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:308) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_IMEI = <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span>V_IMEI <span class="token_ok">:</span>= <span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">15</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:312) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> P_IMEI = <span class="token_kw">CASE</span> <span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">1</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000000'</span>,V_IMEI) 
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">2</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000000'</span>,V_IMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">3</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000000'</span>,V_IMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">4</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000'</span>,V_IMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">5</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000'</span>,V_IMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">6</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000'</span>,V_IMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">7</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000'</span>,V_IMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">8</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000'</span>,V_IMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">9</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000'</span>,V_IMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">11</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0'</span>,V_IMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">12</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,V_IMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI) &gt; <span class="token_num">12</span> <span class="token_kw">THEN</span> V_IMEI <span class="token_kw">END</span></pre></td><td valign="top"><pre> 
+</span>P_IMEI <span class="token_ok">:</span>= <span class="token_kw">CASE</span> <span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">1</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000000'</span>,V_IMEI) 
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">2</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000000'</span>,V_IMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">3</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000000'</span>,V_IMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">4</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000000'</span>,V_IMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">5</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000000'</span>,V_IMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">6</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000000'</span>,V_IMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">7</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'00000'</span>,V_IMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">8</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0000'</span>,V_IMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">9</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'000'</span>,V_IMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">11</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,<span class="token_str">'0'</span>,V_IMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI)=<span class="token_num">12</span> <span class="token_kw">THEN</span> <span class="token_func">CONCAT</span>(<span class="token_str">'1273'</span>,V_IMEI)
+										<span class="token_kw">WHEN</span> <span class="token_error"><span class="token_func">length</span></span>(V_IMEI) &gt; <span class="token_num">12</span> <span class="token_kw">THEN</span> V_IMEI <span class="token_kw">END</span></pre></td></tr>
+<tr><td valign="top">16</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:325) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> P_IMSI = P_IMEI</pre></td><td valign="top"><pre> 
+</span>P_IMSI <span class="token_ok">:</span>= P_IMEI</pre></td></tr>
+<tr><td valign="top">17</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:344) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">18</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:352) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_FleetID=<span class="token_udf">UUID</span>()</pre></td><td valign="top"><pre> 
+</span>V_FleetID<span class="token_ok">:</span>=<span class="token_udf">UUID</span>()</pre></td></tr>
+<tr><td valign="top">19</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:378) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">20</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:383) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">21</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:399) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">SET</span></span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_PRoleID =	(<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Assign value</span></span> P_RoleID  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Assign value</span></span> Roles <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Assign value</span></span> RoleID = V_RoleID)</pre></td><td valign="top"><pre> 
+</span>V_PRoleID <span class="token_ok">:</span>=	(<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Assign value</span></span> P_RoleID  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Assign value</span></span> Roles <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Assign value</span></span> RoleID = V_RoleID)</pre></td></tr>
+<tr><td valign="top">22</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:401) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_RoleID = V_PRoleID</pre></td><td valign="top"><pre> 
+</span>V_RoleID <span class="token_ok">:</span>= V_PRoleID</pre></td></tr>
+<tr><td valign="top">23</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:404) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_RoleHierarchy = V_RoleHierarchy - <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span>V_RoleHierarchy <span class="token_ok">:</span>= V_RoleHierarchy - <span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">24</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:446) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">25</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:454) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_FleetID=<span class="token_udf">UUID</span>()</pre></td><td valign="top"><pre> 
+</span>V_FleetID<span class="token_ok">:</span>=<span class="token_udf">UUID</span>()</pre></td></tr>
+<tr><td valign="top">26</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:480) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">27</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:496) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">SET</span></span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_PRoleID =	(<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Assign value</span></span> P_RoleID  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Assign value</span></span> Roles <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Assign value</span></span> RoleID = V_RoleID)</pre></td><td valign="top"><pre> 
+</span>V_PRoleID <span class="token_ok">:</span>=	(<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Assign value</span></span> P_RoleID  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Assign value</span></span> Roles <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Assign value</span></span> RoleID = V_RoleID)</pre></td></tr>
+<tr><td valign="top">28</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:498) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_RoleID = V_PRoleID</pre></td><td valign="top"><pre> 
+</span>V_RoleID <span class="token_ok">:</span>= V_PRoleID</pre></td></tr>
+<tr><td valign="top">29</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:501) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_RoleHierarchy = V_RoleHierarchy - <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span>V_RoleHierarchy <span class="token_ok">:</span>= V_RoleHierarchy - <span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">30</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:591) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">31</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:656) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">32</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:662) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">33</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:673) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">34</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:702) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">35</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:722) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">36</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:732) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">37</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:771) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">38</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:835) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">39</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:842) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">40</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:870) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">41</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:890) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">42</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:900) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">43</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:942) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">44</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:1007) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">45</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:1012) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">46</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:1023) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">47</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:1052) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">48</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:1072) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">49</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:1082) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">50</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:1119) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">51</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:1182) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">52</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:1189) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">53</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:1219) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">54</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:1239) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">55</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:1249) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+</tbody></table><a name="pl_statements_SET_issues"></a><p>SET - Assign value - Issues</p><table class="snippet_tab"><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpt1np6b1x.sql:312</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>2</td><td>tmpt1np6b1x.sql:313</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>3</td><td>tmpt1np6b1x.sql:314</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>4</td><td>tmpt1np6b1x.sql:315</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>5</td><td>tmpt1np6b1x.sql:316</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>6</td><td>tmpt1np6b1x.sql:317</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>7</td><td>tmpt1np6b1x.sql:318</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>8</td><td>tmpt1np6b1x.sql:319</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>9</td><td>tmpt1np6b1x.sql:320</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>10</td><td>tmpt1np6b1x.sql:321</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>11</td><td>tmpt1np6b1x.sql:322</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>12</td><td>tmpt1np6b1x.sql:323</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+</table><a name="pl_statements_WHILE"></a><p>WHILE - Execute loop</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:153) */</span>
+<span class="token_kw">WHILE</span>(V_RoleHierarchy &gt; <span class="token_num">0</span>) <span class="token_ok"><span class="token_kw">DO</span></span>
+															<span class="token_kw">BEGIN</span>			
+																<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">SET</span></span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_PRoleID =	(<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Assign value</span></span> P_RoleID  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Assign value</span></span> Roles <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Assign value</span></span> RoleID = V_RoleID);
+																
+																<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_RoleID = V_PRoleID;
+																	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> Temp_RUsers(RoleID)
+																	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in INSERT statement</span></span> V_PRoleID;							
+																	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_RoleHierarchy = V_RoleHierarchy - <span class="token_num">1</span>;
+															<span class="token_kw">END</span><span class="token_error">;</span>
+															<span class="token_kw">END</span> <span class="token_ok"><span class="token_kw">WHILE</span></span></pre></td><td valign="top"><pre> 
+<span class="token_kw">WHILE</span>(V_RoleHierarchy &gt; <span class="token_num">0</span>) <span class="token_ok"><span class="token_kw">LOOP</span></span>
+															<span class="token_kw">BEGIN</span>			
+																</span>V_PRoleID <span class="token_ok">:</span>=	(<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Assign value</span></span> P_RoleID  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Assign value</span></span> Roles <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Assign value</span></span> RoleID = V_RoleID);
+																
+																</span>V_RoleID <span class="token_ok">:</span>= V_PRoleID;
+																	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> Temp_RUsers(RoleID)
+																	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in INSERT statement</span></span> V_PRoleID;							
+																	</span>V_RoleHierarchy <span class="token_ok">:</span>= V_RoleHierarchy - <span class="token_num">1</span>;
+															<span class="token_kw">END</span><span class="token_error">;</span>
+															<span class="token_kw">END</span> <span class="token_ok"><span class="token_kw">LOOP</span></span></pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:244) */</span>
+<span class="token_kw">WHILE</span>(V_RoleHierarchy &gt; <span class="token_num">0</span>) <span class="token_ok"><span class="token_kw">DO</span></span>
+														<span class="token_kw">BEGIN</span>			
+														<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">SET</span></span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_PRoleID =	(<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Assign value</span></span> P_RoleID  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Assign value</span></span> Roles <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Assign value</span></span> RoleID = V_RoleID);
+														
+														<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_RoleID = V_PRoleID;
+															<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> Temp_RUsers(RoleID)
+															<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in INSERT statement</span></span> V_PRoleID;							
+															<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_RoleHierarchy = V_RoleHierarchy - <span class="token_num">1</span>;
+														<span class="token_kw">END</span><span class="token_error">;</span>
+														<span class="token_kw">END</span> <span class="token_ok"><span class="token_kw">WHILE</span></span></pre></td><td valign="top"><pre> 
+<span class="token_kw">WHILE</span>(V_RoleHierarchy &gt; <span class="token_num">0</span>) <span class="token_ok"><span class="token_kw">LOOP</span></span>
+														<span class="token_kw">BEGIN</span>			
+														</span>V_PRoleID <span class="token_ok">:</span>=	(<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Assign value</span></span> P_RoleID  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Assign value</span></span> Roles <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Assign value</span></span> RoleID = V_RoleID);
+														
+														</span>V_RoleID <span class="token_ok">:</span>= V_PRoleID;
+															<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> Temp_RUsers(RoleID)
+															<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in INSERT statement</span></span> V_PRoleID;							
+															</span>V_RoleHierarchy <span class="token_ok">:</span>= V_RoleHierarchy - <span class="token_num">1</span>;
+														<span class="token_kw">END</span><span class="token_error">;</span>
+														<span class="token_kw">END</span> <span class="token_ok"><span class="token_kw">LOOP</span></span></pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:397) */</span>
+<span class="token_kw">WHILE</span>(V_RoleHierarchy &gt; <span class="token_num">0</span>) <span class="token_ok"><span class="token_kw">DO</span></span>
+															<span class="token_kw">BEGIN</span>			
+																	<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">SET</span></span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_PRoleID =	(<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Assign value</span></span> P_RoleID  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Assign value</span></span> Roles <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Assign value</span></span> RoleID = V_RoleID);
+																	
+																	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_RoleID = V_PRoleID;
+																	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> Temp_RUsers(RoleID)
+																	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in INSERT statement</span></span> V_PRoleID;							
+																	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_RoleHierarchy = V_RoleHierarchy - <span class="token_num">1</span>;
+															<span class="token_kw">END</span><span class="token_error">;</span>
+															<span class="token_kw">END</span> <span class="token_ok"><span class="token_kw">WHILE</span></span></pre></td><td valign="top"><pre> 
+<span class="token_kw">WHILE</span>(V_RoleHierarchy &gt; <span class="token_num">0</span>) <span class="token_ok"><span class="token_kw">LOOP</span></span>
+															<span class="token_kw">BEGIN</span>			
+																	</span>V_PRoleID <span class="token_ok">:</span>=	(<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Assign value</span></span> P_RoleID  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Assign value</span></span> Roles <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Assign value</span></span> RoleID = V_RoleID);
+																	
+																	</span>V_RoleID <span class="token_ok">:</span>= V_PRoleID;
+																	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> Temp_RUsers(RoleID)
+																	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in INSERT statement</span></span> V_PRoleID;							
+																	</span>V_RoleHierarchy <span class="token_ok">:</span>= V_RoleHierarchy - <span class="token_num">1</span>;
+															<span class="token_kw">END</span><span class="token_error">;</span>
+															<span class="token_kw">END</span> <span class="token_ok"><span class="token_kw">LOOP</span></span></pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:494) */</span>
+<span class="token_kw">WHILE</span>(V_RoleHierarchy &gt; <span class="token_num">0</span>) <span class="token_ok"><span class="token_kw">DO</span></span>
+															<span class="token_kw">BEGIN</span>			
+																	<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">SET</span></span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_PRoleID =	(<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Assign value</span></span> P_RoleID  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Assign value</span></span> Roles <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Assign value</span></span> RoleID = V_RoleID);
+																	
+																	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_RoleID = V_PRoleID;
+																	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> Temp_RUsers(RoleID)
+																	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in INSERT statement</span></span> V_PRoleID;							
+																	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_RoleHierarchy = V_RoleHierarchy - <span class="token_num">1</span>;
+															<span class="token_kw">END</span><span class="token_error">;</span>
+															<span class="token_kw">END</span> <span class="token_ok"><span class="token_kw">WHILE</span></span></pre></td><td valign="top"><pre> 
+<span class="token_kw">WHILE</span>(V_RoleHierarchy &gt; <span class="token_num">0</span>) <span class="token_ok"><span class="token_kw">LOOP</span></span>
+															<span class="token_kw">BEGIN</span>			
+																	</span>V_PRoleID <span class="token_ok">:</span>=	(<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Assign value</span></span> P_RoleID  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Assign value</span></span> Roles <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Assign value</span></span> RoleID = V_RoleID);
+																	
+																	</span>V_RoleID <span class="token_ok">:</span>= V_PRoleID;
+																	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> Temp_RUsers(RoleID)
+																	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in INSERT statement</span></span> V_PRoleID;							
+																	</span>V_RoleHierarchy <span class="token_ok">:</span>= V_RoleHierarchy - <span class="token_num">1</span>;
+															<span class="token_kw">END</span><span class="token_error">;</span>
+															<span class="token_kw">END</span> <span class="token_ok"><span class="token_kw">LOOP</span></span></pre></td></tr>
+</tbody></table>
+  
+  
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<a name="conversion_issues"></a>
+<h2>Conversion Issues</h2>
+
+<p>Conversion issues that require review:</p><a name="conversion_issues_DECLARE_HANDLER"></a><p>DECLARE HANDLER - Declare condition handler</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpt1np6b1x.sql:78</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td>2</td><td>tmpt1np6b1x.sql:83</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>, <span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@p2 = <span class="token_error">MESSAGE_TEXT</span>;
+		<span class="token_kw">ROLLBACK</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName, Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'Insert_Asset_Onboard_MarkertVehicle'</span>, @p2);
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> Sts, @p2 <span class="token_kw">AS</span> Msg;
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+</table><a name="conversion_issues_IFNULL"></a><p>IFNULL - Replace NULL value</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpt1np6b1x.sql:99</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_ContractorID,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>2</td><td>tmpt1np6b1x.sql:104</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_DriverID,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>3</td><td>tmpt1np6b1x.sql:119</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_Vehiclestatus,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>4</td><td>tmpt1np6b1x.sql:125</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_SendAlert,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>5</td><td>tmpt1np6b1x.sql:185</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_DriverID,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>6</td><td>tmpt1np6b1x.sql:217</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_Vehiclestatus,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>7</td><td>tmpt1np6b1x.sql:223</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_SendAlert,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>8</td><td>tmpt1np6b1x.sql:298</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_ContractorID,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>9</td><td>tmpt1np6b1x.sql:300</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_PD_ID,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>10</td><td>tmpt1np6b1x.sql:300</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_PD_ID,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>11</td><td>tmpt1np6b1x.sql:300</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_IMEI,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>12</td><td>tmpt1np6b1x.sql:302</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_PD_ID,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>13</td><td>tmpt1np6b1x.sql:302</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_IMEI,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>14</td><td>tmpt1np6b1x.sql:304</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(PD_ID,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>15</td><td>tmpt1np6b1x.sql:306</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_IMEI,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>16</td><td>tmpt1np6b1x.sql:331</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_DriverID,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>17</td><td>tmpt1np6b1x.sql:365</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_Vehiclestatus,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>18</td><td>tmpt1np6b1x.sql:370</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_SimNo,<span class="token_error"><span class="token_func">SUBSTR</span></span>(P_IMEI,<span class="token_num">2</span>))</pre></td></tr>
+<tr><td>19</td><td>tmpt1np6b1x.sql:371</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_SendAlert,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>20</td><td>tmpt1np6b1x.sql:435</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_DriverID,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>21</td><td>tmpt1np6b1x.sql:467</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_Vehiclestatus,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>22</td><td>tmpt1np6b1x.sql:472</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_SimNo,<span class="token_error"><span class="token_func">SUBSTR</span></span>(P_IMEI,<span class="token_num">2</span>))</pre></td></tr>
+<tr><td>23</td><td>tmpt1np6b1x.sql:473</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_SendAlert,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>24</td><td>tmpt1np6b1x.sql:557</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_ContractorID,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>25</td><td>tmpt1np6b1x.sql:604</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_Vehiclestatus,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>26</td><td>tmpt1np6b1x.sql:632</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_SendAlert,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>27</td><td>tmpt1np6b1x.sql:785</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_Vehiclestatus,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>28</td><td>tmpt1np6b1x.sql:813</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_SendAlert,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>29</td><td>tmpt1np6b1x.sql:955</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_Vehiclestatus,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>30</td><td>tmpt1np6b1x.sql:983</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_SendAlert,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>31</td><td>tmpt1np6b1x.sql:1132</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_Vehiclestatus,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>32</td><td>tmpt1np6b1x.sql:1160</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(P_SendAlert,<span class="token_str">''</span>)</pre></td></tr>
+</table><a name="conversion_issues_JSON"></a><p>JSON - JSON data</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpt1np6b1x.sql:52</td><td><pre><span class="token_error">JSON</span></pre></td></tr>
+<tr><td>2</td><td>tmpt1np6b1x.sql:57</td><td><pre><span class="token_error">JSON</span></pre></td></tr>
+<tr><td>3</td><td>tmpt1np6b1x.sql:63</td><td><pre><span class="token_error">JSON</span></pre></td></tr>
+</table><a name="conversion_issues_LENGTH"></a><p>LENGTH - Get string length</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpt1np6b1x.sql:312</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>2</td><td>tmpt1np6b1x.sql:313</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>3</td><td>tmpt1np6b1x.sql:314</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>4</td><td>tmpt1np6b1x.sql:315</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>5</td><td>tmpt1np6b1x.sql:316</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>6</td><td>tmpt1np6b1x.sql:317</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>7</td><td>tmpt1np6b1x.sql:318</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>8</td><td>tmpt1np6b1x.sql:319</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>9</td><td>tmpt1np6b1x.sql:320</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>10</td><td>tmpt1np6b1x.sql:321</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>11</td><td>tmpt1np6b1x.sql:322</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+<tr><td>12</td><td>tmpt1np6b1x.sql:323</td><td><pre><span class="token_error"><span class="token_kw">length</span></span>(V_IMEI)</pre></td></tr>
+</table><a name="conversion_issues_NOW"></a><p>NOW - Get current date and time</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpt1np6b1x.sql:174</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>2</td><td>tmpt1np6b1x.sql:265</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>3</td><td>tmpt1np6b1x.sql:418</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>4</td><td>tmpt1np6b1x.sql:515</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>5</td><td>tmpt1np6b1x.sql:635</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>(</pre></td></tr>
+<tr><td>6</td><td>tmpt1np6b1x.sql:676</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>(</pre></td></tr>
+<tr><td>7</td><td>tmpt1np6b1x.sql:705</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>(</pre></td></tr>
+<tr><td>8</td><td>tmpt1np6b1x.sql:715</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>9</td><td>tmpt1np6b1x.sql:816</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>(</pre></td></tr>
+<tr><td>10</td><td>tmpt1np6b1x.sql:873</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>(</pre></td></tr>
+<tr><td>11</td><td>tmpt1np6b1x.sql:883</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>12</td><td>tmpt1np6b1x.sql:986</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>(</pre></td></tr>
+<tr><td>13</td><td>tmpt1np6b1x.sql:1026</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>(</pre></td></tr>
+<tr><td>14</td><td>tmpt1np6b1x.sql:1055</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>(</pre></td></tr>
+<tr><td>15</td><td>tmpt1np6b1x.sql:1065</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>16</td><td>tmpt1np6b1x.sql:1163</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>(</pre></td></tr>
+<tr><td>17</td><td>tmpt1np6b1x.sql:1192</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>(</pre></td></tr>
+<tr><td>18</td><td>tmpt1np6b1x.sql:1222</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>(</pre></td></tr>
+<tr><td>19</td><td>tmpt1np6b1x.sql:1232</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+</table><a name="conversion_issues_START_TRANSACTION"></a><p>START TRANSACTION - Start transaction</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpt1np6b1x.sql:107</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>2</td><td>tmpt1np6b1x.sql:189</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>3</td><td>tmpt1np6b1x.sql:197</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>4</td><td>tmpt1np6b1x.sql:205</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>5</td><td>tmpt1np6b1x.sql:337</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>6</td><td>tmpt1np6b1x.sql:345</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>7</td><td>tmpt1np6b1x.sql:353</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>8</td><td>tmpt1np6b1x.sql:439</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>9</td><td>tmpt1np6b1x.sql:447</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>10</td><td>tmpt1np6b1x.sql:455</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>11</td><td>tmpt1np6b1x.sql:568</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>12</td><td>tmpt1np6b1x.sql:749</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>13</td><td>tmpt1np6b1x.sql:920</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>14</td><td>tmpt1np6b1x.sql:1097</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+</table><a name="conversion_issues_SUBSTR"></a><p>SUBSTR - Get substring</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpt1np6b1x.sql:339</td><td><pre><span class="token_error"><span class="token_kw">SUBSTR</span></span>(P_IMEI,<span class="token_num">2</span>)</pre></td></tr>
+<tr><td>2</td><td>tmpt1np6b1x.sql:370</td><td><pre><span class="token_error"><span class="token_kw">SUBSTR</span></span>(P_IMEI,<span class="token_num">2</span>)</pre></td></tr>
+<tr><td>3</td><td>tmpt1np6b1x.sql:441</td><td><pre><span class="token_error"><span class="token_kw">SUBSTR</span></span>(P_IMEI,<span class="token_num">2</span>)</pre></td></tr>
+<tr><td>4</td><td>tmpt1np6b1x.sql:472</td><td><pre><span class="token_error"><span class="token_kw">SUBSTR</span></span>(P_IMEI,<span class="token_num">2</span>)</pre></td></tr>
+</table><a name="conversion_issues_UNSIGNED"></a><p>UNSIGNED - Integer number</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpt1np6b1x.sql:304</td><td><pre><span class="token_error"><span class="token_kw">UNSIGNED</span></span><span class="token_error"><span class="token_kw">)</span></span></pre></td></tr>
+</table><a name="conversion_issues_WHILE"></a><p>WHILE - Execute loop</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpt1np6b1x.sql:153</td><td><pre><span class="token_kw">WHILE</span>(V_RoleHierarchy &gt; <span class="token_num">0</span>) <span class="token_ok"><span class="token_kw">DO</span></span>
+															<span class="token_kw">BEGIN</span>			
+																<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">SET</span></span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_PRoleID =	(<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Assign value</span></span> P_RoleID  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Assign value</span></span> Roles <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Assign value</span></span> RoleID = V_RoleID);
+																
+																<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_RoleID = V_PRoleID;
+																	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> Temp_RUsers(RoleID)
+																	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in INSERT statement</span></span> V_PRoleID;							
+																	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_RoleHierarchy = V_RoleHierarchy - <span class="token_num">1</span>;
+															<span class="token_kw">END</span><span class="token_error">;</span>
+															<span class="token_kw">END</span> <span class="token_ok"><span class="token_kw">WHILE</span></span></pre></td></tr>
+<tr><td>2</td><td>tmpt1np6b1x.sql:244</td><td><pre><span class="token_kw">WHILE</span>(V_RoleHierarchy &gt; <span class="token_num">0</span>) <span class="token_ok"><span class="token_kw">DO</span></span>
+														<span class="token_kw">BEGIN</span>			
+														<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">SET</span></span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_PRoleID =	(<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Assign value</span></span> P_RoleID  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Assign value</span></span> Roles <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Assign value</span></span> RoleID = V_RoleID);
+														
+														<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_RoleID = V_PRoleID;
+															<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> Temp_RUsers(RoleID)
+															<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in INSERT statement</span></span> V_PRoleID;							
+															<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_RoleHierarchy = V_RoleHierarchy - <span class="token_num">1</span>;
+														<span class="token_kw">END</span><span class="token_error">;</span>
+														<span class="token_kw">END</span> <span class="token_ok"><span class="token_kw">WHILE</span></span></pre></td></tr>
+<tr><td>3</td><td>tmpt1np6b1x.sql:397</td><td><pre><span class="token_kw">WHILE</span>(V_RoleHierarchy &gt; <span class="token_num">0</span>) <span class="token_ok"><span class="token_kw">DO</span></span>
+															<span class="token_kw">BEGIN</span>			
+																	<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">SET</span></span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_PRoleID =	(<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Assign value</span></span> P_RoleID  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Assign value</span></span> Roles <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Assign value</span></span> RoleID = V_RoleID);
+																	
+																	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_RoleID = V_PRoleID;
+																	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> Temp_RUsers(RoleID)
+																	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in INSERT statement</span></span> V_PRoleID;							
+																	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_RoleHierarchy = V_RoleHierarchy - <span class="token_num">1</span>;
+															<span class="token_kw">END</span><span class="token_error">;</span>
+															<span class="token_kw">END</span> <span class="token_ok"><span class="token_kw">WHILE</span></span></pre></td></tr>
+<tr><td>4</td><td>tmpt1np6b1x.sql:494</td><td><pre><span class="token_kw">WHILE</span>(V_RoleHierarchy &gt; <span class="token_num">0</span>) <span class="token_ok"><span class="token_kw">DO</span></span>
+															<span class="token_kw">BEGIN</span>			
+																	<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">SET</span></span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_PRoleID =	(<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Assign value</span></span> P_RoleID  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Assign value</span></span> Roles <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Assign value</span></span> RoleID = V_RoleID);
+																	
+																	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_RoleID = V_PRoleID;
+																	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> Temp_RUsers(RoleID)
+																	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in INSERT statement</span></span> V_PRoleID;							
+																	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_RoleHierarchy = V_RoleHierarchy - <span class="token_num">1</span>;
+															<span class="token_kw">END</span><span class="token_error">;</span>
+															<span class="token_kw">END</span> <span class="token_ok"><span class="token_kw">WHILE</span></span></pre></td></tr>
+</table>
+
+
+<!------------------------------->
+
+<a name="conversion_warnings"></a>
+<h2>Conversion Warnings</h2>
+
+<p>Conversion warnings that require review (conversion can be ok but some functionality can be restricted):</p><a name="conversion_warnings_JSON_TABLE_-_Function"></a><p>JSON_TABLE - Function - Produce tabular data from JSON data</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:174) */</span>
+<span class="token_warn"><span class="token_kw">JSON_TABLE</span></span>
+																(
+																	<span class="token_ok">P_Geofences</span><span class="token_ok">,</span> <span class="token_ok">"$[*]"</span> <span class="token_ok"><span class="token_kw">COLUMNS</span></span><span class="token_ok">(</span><span class="token_ok">GeofenceID</span> <span class="token_kw">INT</span> <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.GeofenceID"</span>, 
+																	<span class="token_ok">JiogeofenceID</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.JiogeofenceID"</span>,
+																	<span class="token_ok">geofenceName</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.geofenceName"</span><span class="token_ok">)</span>
+																)</pre></td><td valign="top"><pre> 
+<span class="token_warn"><span class="token_kw">LATERAL</span></span>
+																(
+ <span class="token_ok"><span class="token_kw">SELECT</span></span> <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">INT</span><span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">GeofenceID</span>, 
+																 <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">JiogeofenceID</span>,
+																 <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">geofenceName</span>
+																<span class="token_ok">FROM (SELECT JSONB_PATH_QUERY(P_Geofences::JSONB, "$[*]") json_data) t</span>)</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:265) */</span>
+<span class="token_warn"><span class="token_kw">JSON_TABLE</span></span>
+																(
+																	<span class="token_ok">P_Geofences</span><span class="token_ok">,</span> <span class="token_ok">"$[*]"</span> <span class="token_ok"><span class="token_kw">COLUMNS</span></span><span class="token_ok">(</span><span class="token_ok">GeofenceID</span> <span class="token_kw">INT</span> <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.GeofenceID"</span>, 
+																	<span class="token_ok">JiogeofenceID</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.JiogeofenceID"</span>,
+																	<span class="token_ok">geofenceName</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.geofenceName"</span><span class="token_ok">)</span>
+																)</pre></td><td valign="top"><pre> 
+<span class="token_warn"><span class="token_kw">LATERAL</span></span>
+																(
+ <span class="token_ok"><span class="token_kw">SELECT</span></span> <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">INT</span><span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">GeofenceID</span>, 
+																 <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">JiogeofenceID</span>,
+																 <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">geofenceName</span>
+																<span class="token_ok">FROM (SELECT JSONB_PATH_QUERY(P_Geofences::JSONB, "$[*]") json_data) t</span>)</pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:418) */</span>
+<span class="token_warn"><span class="token_kw">JSON_TABLE</span></span>
+																		(
+																			<span class="token_ok">P_Geofences</span><span class="token_ok">,</span> <span class="token_ok">"$[*]"</span> <span class="token_ok"><span class="token_kw">COLUMNS</span></span><span class="token_ok">(</span><span class="token_ok">GeofenceID</span> <span class="token_kw">INT</span> <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.GeofenceID"</span>, 
+																			<span class="token_ok">JiogeofenceID</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.JiogeofenceID"</span>,
+																			<span class="token_ok">geofenceName</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.geofenceName"</span><span class="token_ok">)</span>
+																		)</pre></td><td valign="top"><pre> 
+<span class="token_warn"><span class="token_kw">LATERAL</span></span>
+																		(
+ <span class="token_ok"><span class="token_kw">SELECT</span></span> <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">INT</span><span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">GeofenceID</span>, 
+																		 <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">JiogeofenceID</span>,
+																		 <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">geofenceName</span>
+																		<span class="token_ok">FROM (SELECT JSONB_PATH_QUERY(P_Geofences::JSONB, "$[*]") json_data) t</span>)</pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:515) */</span>
+<span class="token_warn"><span class="token_kw">JSON_TABLE</span></span>
+																		(
+																			<span class="token_ok">P_Geofences</span><span class="token_ok">,</span> <span class="token_ok">"$[*]"</span> <span class="token_ok"><span class="token_kw">COLUMNS</span></span><span class="token_ok">(</span><span class="token_ok">GeofenceID</span> <span class="token_kw">INT</span> <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.GeofenceID"</span>, 
+																			<span class="token_ok">JiogeofenceID</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.JiogeofenceID"</span>,
+																			<span class="token_ok">geofenceName</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.geofenceName"</span><span class="token_ok">)</span>
+																		)</pre></td><td valign="top"><pre> 
+<span class="token_warn"><span class="token_kw">LATERAL</span></span>
+																		(
+ <span class="token_ok"><span class="token_kw">SELECT</span></span> <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">INT</span><span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">GeofenceID</span>, 
+																		 <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">JiogeofenceID</span>,
+																		 <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">geofenceName</span>
+																		<span class="token_ok">FROM (SELECT JSONB_PATH_QUERY(P_Geofences::JSONB, "$[*]") json_data) t</span>)</pre></td></tr>
+<tr><td valign="top">5</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:715) */</span>
+<span class="token_warn"><span class="token_kw">JSON_TABLE</span></span>
+											(
+												<span class="token_ok">P_Geofences</span><span class="token_ok">,</span> <span class="token_ok">"$[*]"</span> <span class="token_ok"><span class="token_kw">COLUMNS</span></span><span class="token_ok">(</span><span class="token_ok">GeofenceID</span> <span class="token_kw">INT</span> <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.GeofenceID"</span>, 
+												<span class="token_ok">JiogeofenceID</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.JiogeofenceID"</span>,
+												<span class="token_ok">geofenceName</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.geofenceName"</span><span class="token_ok">)</span>
+											)</pre></td><td valign="top"><pre> 
+<span class="token_warn"><span class="token_kw">LATERAL</span></span>
+											(
+ <span class="token_ok"><span class="token_kw">SELECT</span></span> <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">INT</span><span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">GeofenceID</span>, 
+											 <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">JiogeofenceID</span>,
+											 <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">geofenceName</span>
+											<span class="token_ok">FROM (SELECT JSONB_PATH_QUERY(P_Geofences::JSONB, "$[*]") json_data) t</span>)</pre></td></tr>
+<tr><td valign="top">6</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:723) */</span>
+<span class="token_warn"><span class="token_kw">JSON_TABLE</span></span>
+											(
+												<span class="token_ok">P_Geofences</span><span class="token_ok">,</span> <span class="token_ok">"$[*]"</span> <span class="token_ok"><span class="token_kw">COLUMNS</span></span><span class="token_ok">(</span><span class="token_ok">GeofenceID</span> <span class="token_kw">INT</span> <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.GeofenceID"</span>, 
+												<span class="token_ok">JiogeofenceID</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.JiogeofenceID"</span>,
+												<span class="token_ok">geofenceName</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.geofenceName"</span><span class="token_ok">)</span>
+											)</pre></td><td valign="top"><pre> 
+<span class="token_warn"><span class="token_kw">LATERAL</span></span>
+											(
+ <span class="token_ok"><span class="token_kw">SELECT</span></span> <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">INT</span><span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">GeofenceID</span>, 
+											 <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">JiogeofenceID</span>,
+											 <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">geofenceName</span>
+											<span class="token_ok">FROM (SELECT JSONB_PATH_QUERY(P_Geofences::JSONB, "$[*]") json_data) t</span>)</pre></td></tr>
+<tr><td valign="top">7</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:883) */</span>
+<span class="token_warn"><span class="token_kw">JSON_TABLE</span></span>
+											(
+												<span class="token_ok">P_Geofences</span><span class="token_ok">,</span> <span class="token_ok">"$[*]"</span> <span class="token_ok"><span class="token_kw">COLUMNS</span></span><span class="token_ok">(</span><span class="token_ok">GeofenceID</span> <span class="token_kw">INT</span> <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.GeofenceID"</span>, 
+												<span class="token_ok">JiogeofenceID</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.JiogeofenceID"</span>,
+												<span class="token_ok">geofenceName</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.geofenceName"</span><span class="token_ok">)</span>
+											)</pre></td><td valign="top"><pre> 
+<span class="token_warn"><span class="token_kw">LATERAL</span></span>
+											(
+ <span class="token_ok"><span class="token_kw">SELECT</span></span> <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">INT</span><span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">GeofenceID</span>, 
+											 <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">JiogeofenceID</span>,
+											 <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">geofenceName</span>
+											<span class="token_ok">FROM (SELECT JSONB_PATH_QUERY(P_Geofences::JSONB, "$[*]") json_data) t</span>)</pre></td></tr>
+<tr><td valign="top">8</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:891) */</span>
+<span class="token_warn"><span class="token_kw">JSON_TABLE</span></span>
+											(
+												<span class="token_ok">P_Geofences</span><span class="token_ok">,</span> <span class="token_ok">"$[*]"</span> <span class="token_ok"><span class="token_kw">COLUMNS</span></span><span class="token_ok">(</span><span class="token_ok">GeofenceID</span> <span class="token_kw">INT</span> <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.GeofenceID"</span>, 
+												<span class="token_ok">JiogeofenceID</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.JiogeofenceID"</span>,
+												<span class="token_ok">geofenceName</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.geofenceName"</span><span class="token_ok">)</span>
+											)</pre></td><td valign="top"><pre> 
+<span class="token_warn"><span class="token_kw">LATERAL</span></span>
+											(
+ <span class="token_ok"><span class="token_kw">SELECT</span></span> <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">INT</span><span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">GeofenceID</span>, 
+											 <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">JiogeofenceID</span>,
+											 <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">geofenceName</span>
+											<span class="token_ok">FROM (SELECT JSONB_PATH_QUERY(P_Geofences::JSONB, "$[*]") json_data) t</span>)</pre></td></tr>
+<tr><td valign="top">9</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:1065) */</span>
+<span class="token_warn"><span class="token_kw">JSON_TABLE</span></span>
+													(
+														<span class="token_ok">P_Geofences</span><span class="token_ok">,</span> <span class="token_ok">"$[*]"</span> <span class="token_ok"><span class="token_kw">COLUMNS</span></span><span class="token_ok">(</span><span class="token_ok">GeofenceID</span> <span class="token_kw">INT</span> <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.GeofenceID"</span>, 
+														<span class="token_ok">JiogeofenceID</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.JiogeofenceID"</span>,
+														<span class="token_ok">geofenceName</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.geofenceName"</span><span class="token_ok">)</span>
+													)</pre></td><td valign="top"><pre> 
+<span class="token_warn"><span class="token_kw">LATERAL</span></span>
+													(
+ <span class="token_ok"><span class="token_kw">SELECT</span></span> <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">INT</span><span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">GeofenceID</span>, 
+													 <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">JiogeofenceID</span>,
+													 <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">geofenceName</span>
+													<span class="token_ok">FROM (SELECT JSONB_PATH_QUERY(P_Geofences::JSONB, "$[*]") json_data) t</span>)</pre></td></tr>
+<tr><td valign="top">10</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:1073) */</span>
+<span class="token_warn"><span class="token_kw">JSON_TABLE</span></span>
+													(
+														<span class="token_ok">P_Geofences</span><span class="token_ok">,</span> <span class="token_ok">"$[*]"</span> <span class="token_ok"><span class="token_kw">COLUMNS</span></span><span class="token_ok">(</span><span class="token_ok">GeofenceID</span> <span class="token_kw">INT</span> <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.GeofenceID"</span>, 
+														<span class="token_ok">JiogeofenceID</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.JiogeofenceID"</span>,
+														<span class="token_ok">geofenceName</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.geofenceName"</span><span class="token_ok">)</span>
+													)</pre></td><td valign="top"><pre> 
+<span class="token_warn"><span class="token_kw">LATERAL</span></span>
+													(
+ <span class="token_ok"><span class="token_kw">SELECT</span></span> <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">INT</span><span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">GeofenceID</span>, 
+													 <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">JiogeofenceID</span>,
+													 <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">geofenceName</span>
+													<span class="token_ok">FROM (SELECT JSONB_PATH_QUERY(P_Geofences::JSONB, "$[*]") json_data) t</span>)</pre></td></tr>
+<tr><td valign="top">11</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:1232) */</span>
+<span class="token_warn"><span class="token_kw">JSON_TABLE</span></span>
+												(
+													<span class="token_ok">P_Geofences</span><span class="token_ok">,</span> <span class="token_ok">"$[*]"</span> <span class="token_ok"><span class="token_kw">COLUMNS</span></span><span class="token_ok">(</span><span class="token_ok">GeofenceID</span> <span class="token_kw">INT</span> <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.GeofenceID"</span>, 
+													<span class="token_ok">JiogeofenceID</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.JiogeofenceID"</span>,
+													<span class="token_ok">geofenceName</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.geofenceName"</span><span class="token_ok">)</span>
+												)</pre></td><td valign="top"><pre> 
+<span class="token_warn"><span class="token_kw">LATERAL</span></span>
+												(
+ <span class="token_ok"><span class="token_kw">SELECT</span></span> <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">INT</span><span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">GeofenceID</span>, 
+												 <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">JiogeofenceID</span>,
+												 <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">geofenceName</span>
+												<span class="token_ok">FROM (SELECT JSONB_PATH_QUERY(P_Geofences::JSONB, "$[*]") json_data) t</span>)</pre></td></tr>
+<tr><td valign="top">12</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpt1np6b1x.sql:1240) */</span>
+<span class="token_warn"><span class="token_kw">JSON_TABLE</span></span>
+												(
+													<span class="token_ok">P_Geofences</span><span class="token_ok">,</span> <span class="token_ok">"$[*]"</span> <span class="token_ok"><span class="token_kw">COLUMNS</span></span><span class="token_ok">(</span><span class="token_ok">GeofenceID</span> <span class="token_kw">INT</span> <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.GeofenceID"</span>, 
+													<span class="token_ok">JiogeofenceID</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.JiogeofenceID"</span>,
+													<span class="token_ok">geofenceName</span> <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>) <span class="token_ok"><span class="token_kw">PATH</span></span> <span class="token_ok">"$.geofenceName"</span><span class="token_ok">)</span>
+												)</pre></td><td valign="top"><pre> 
+<span class="token_warn"><span class="token_kw">LATERAL</span></span>
+												(
+ <span class="token_ok"><span class="token_kw">SELECT</span></span> <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">INT</span><span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">GeofenceID</span>, 
+												 <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">JiogeofenceID</span>,
+												 <span class="token_kw"><span class="token_ok">(json_data-&gt;&gt;')::</span></span><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)<span class="token_kw"><span class="token_ok"> AS </span></span><span class="token_ok">geofenceName</span>
+												<span class="token_ok">FROM (SELECT JSONB_PATH_QUERY(P_Geofences::JSONB, "$[*]") json_data) t</span>)</pre></td></tr>
+</tbody></table>
+
+
+<!------------------------------->
+
+<a name="conversion_syntax_errors"></a>
+<h2>Syntax Errors or Unexpected Tokens</h2>
+
+<p>Syntax errors or unexpected tokens in the input file(s):</p><a name="syntax_errors_unexpected_tokens_Unexpected_token:_ContractorID"></a><p>Unexpected token: ContractorID</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpt1np6b1x.sql:640</td><td><pre><span class="token_error">ContractorID</span>				<span class="token_error">=</span>			<span class="token_error">P_ContractorID</span></pre></td></tr>
+<tr><td>2</td><td>tmpt1np6b1x.sql:821</td><td><pre><span class="token_error">ContractorID</span>				<span class="token_error">=</span>			<span class="token_error">P_ContractorID</span></pre></td></tr>
+<tr><td>3</td><td>tmpt1np6b1x.sql:991</td><td><pre><span class="token_error">ContractorID</span>				<span class="token_error">=</span>			<span class="token_error">P_ContractorID</span></pre></td></tr>
+<tr><td>4</td><td>tmpt1np6b1x.sql:1168</td><td><pre><span class="token_error">ContractorID</span>				<span class="token_error">=</span>			<span class="token_error">P_ContractorID</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_DeviceID"></a><p>Unexpected token: DeviceID</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpt1np6b1x.sql:647</td><td><pre><span class="token_error">DeviceID</span>                    <span class="token_error">=</span>           <span class="token_error">P_DeviceID</span></pre></td></tr>
+<tr><td>2</td><td>tmpt1np6b1x.sql:828</td><td><pre><span class="token_error">DeviceID</span>                    <span class="token_error">=</span>           <span class="token_error">P_DeviceID</span></pre></td></tr>
+<tr><td>3</td><td>tmpt1np6b1x.sql:998</td><td><pre><span class="token_error">DeviceID</span>                    <span class="token_error">=</span>           <span class="token_error">P_DeviceID</span></pre></td></tr>
+<tr><td>4</td><td>tmpt1np6b1x.sql:1175</td><td><pre><span class="token_error">DeviceID</span>                    <span class="token_error">=</span>           <span class="token_error">P_DeviceID</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_DeviceVendor"></a><p>Unexpected token: DeviceVendor</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpt1np6b1x.sql:643</td><td><pre><span class="token_error">DeviceVendor</span> 				<span class="token_error">=</span>			<span class="token_error">P_DeviceVendor</span></pre></td></tr>
+<tr><td>2</td><td>tmpt1np6b1x.sql:824</td><td><pre><span class="token_error">DeviceVendor</span> 				<span class="token_error">=</span>			<span class="token_error">P_DeviceVendor</span></pre></td></tr>
+<tr><td>3</td><td>tmpt1np6b1x.sql:994</td><td><pre><span class="token_error">DeviceVendor</span> 				<span class="token_error">=</span>			<span class="token_error">P_DeviceVendor</span></pre></td></tr>
+<tr><td>4</td><td>tmpt1np6b1x.sql:1171</td><td><pre><span class="token_error">DeviceVendor</span> 				<span class="token_error">=</span>			<span class="token_error">P_DeviceVendor</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_DriverID"></a><p>Unexpected token: DriverID</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpt1np6b1x.sql:638</td><td><pre><span class="token_error">DriverID</span>                    <span class="token_error">=</span>           <span class="token_error">P_DriverID</span></pre></td></tr>
+<tr><td>2</td><td>tmpt1np6b1x.sql:819</td><td><pre><span class="token_error">DriverID</span>                    <span class="token_error">=</span>           <span class="token_error">P_DriverID</span></pre></td></tr>
+<tr><td>3</td><td>tmpt1np6b1x.sql:989</td><td><pre><span class="token_error">DriverID</span>                    <span class="token_error">=</span>           <span class="token_error">P_DriverID</span></pre></td></tr>
+<tr><td>4</td><td>tmpt1np6b1x.sql:1166</td><td><pre><span class="token_error">DriverID</span>                    <span class="token_error">=</span>           <span class="token_error">P_DriverID</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_HasNoTracker"></a><p>Unexpected token: HasNoTracker</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpt1np6b1x.sql:642</td><td><pre><span class="token_error">HasNoTracker</span>  				<span class="token_error">=</span>			<span class="token_error">P_HasNoTracker</span></pre></td></tr>
+<tr><td>2</td><td>tmpt1np6b1x.sql:823</td><td><pre><span class="token_error">HasNoTracker</span>  				<span class="token_error">=</span>			<span class="token_error">P_HasNoTracker</span></pre></td></tr>
+<tr><td>3</td><td>tmpt1np6b1x.sql:993</td><td><pre><span class="token_error">HasNoTracker</span>  				<span class="token_error">=</span>			<span class="token_error">P_HasNoTracker</span></pre></td></tr>
+<tr><td>4</td><td>tmpt1np6b1x.sql:1170</td><td><pre><span class="token_error">HasNoTracker</span>  				<span class="token_error">=</span>			<span class="token_error">P_HasNoTracker</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_IMEI"></a><p>Unexpected token: IMEI</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpt1np6b1x.sql:649</td><td><pre><span class="token_error">IMEI</span>						<span class="token_error">=</span>			<span class="token_error">P_IMEI</span></pre></td></tr>
+<tr><td>2</td><td>tmpt1np6b1x.sql:830</td><td><pre><span class="token_error">IMEI</span>						<span class="token_error">=</span>			<span class="token_error">P_IMEI</span></pre></td></tr>
+<tr><td>3</td><td>tmpt1np6b1x.sql:1000</td><td><pre><span class="token_error">IMEI</span>						<span class="token_error">=</span>			<span class="token_error">P_IMEI</span></pre></td></tr>
+<tr><td>4</td><td>tmpt1np6b1x.sql:1177</td><td><pre><span class="token_error">IMEI</span>						<span class="token_error">=</span>			<span class="token_error">P_IMEI</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_ImagePath"></a><p>Unexpected token: ImagePath</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpt1np6b1x.sql:637</td><td><pre><span class="token_error">ImagePath</span>                   <span class="token_error">=</span>           <span class="token_error">P_ImagePath</span></pre></td></tr>
+<tr><td>2</td><td>tmpt1np6b1x.sql:818</td><td><pre><span class="token_error">ImagePath</span>                   <span class="token_error">=</span>           <span class="token_error">P_ImagePath</span></pre></td></tr>
+<tr><td>3</td><td>tmpt1np6b1x.sql:988</td><td><pre><span class="token_error">ImagePath</span>                   <span class="token_error">=</span>           <span class="token_error">P_ImagePath</span></pre></td></tr>
+<tr><td>4</td><td>tmpt1np6b1x.sql:1165</td><td><pre><span class="token_error">ImagePath</span>                   <span class="token_error">=</span>           <span class="token_error">P_ImagePath</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_IsDefaultSetting"></a><p>Unexpected token: IsDefaultSetting</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpt1np6b1x.sql:650</td><td><pre><span class="token_error">IsDefaultSetting</span>			<span class="token_error">=</span>			<span class="token_error">P_IsDefaultSetting</span></pre></td></tr>
+<tr><td>2</td><td>tmpt1np6b1x.sql:831</td><td><pre><span class="token_error">IsDefaultSetting</span>			<span class="token_error">=</span>			<span class="token_error">P_IsDefaultSetting</span></pre></td></tr>
+<tr><td>3</td><td>tmpt1np6b1x.sql:1001</td><td><pre><span class="token_error">IsDefaultSetting</span>			<span class="token_error">=</span>			<span class="token_error">P_IsDefaultSetting</span></pre></td></tr>
+<tr><td>4</td><td>tmpt1np6b1x.sql:1178</td><td><pre><span class="token_error">IsDefaultSetting</span>			<span class="token_error">=</span>			<span class="token_error">P_IsDefaultSetting</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_LastUpdatedForJio"></a><p>Unexpected token: LastUpdatedForJio</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpt1np6b1x.sql:636</td><td><pre><span class="token_error">LastUpdatedForJio</span>			<span class="token_error">=</span>          	<span class="token_error">P_LastUpdatedForJio</span></pre></td></tr>
+<tr><td>2</td><td>tmpt1np6b1x.sql:817</td><td><pre><span class="token_error">LastUpdatedForJio</span>			<span class="token_error">=</span>          	<span class="token_error">P_LastUpdatedForJio</span></pre></td></tr>
+<tr><td>3</td><td>tmpt1np6b1x.sql:987</td><td><pre><span class="token_error">LastUpdatedForJio</span>			<span class="token_error">=</span>          	<span class="token_error">P_LastUpdatedForJio</span></pre></td></tr>
+<tr><td>4</td><td>tmpt1np6b1x.sql:1164</td><td><pre><span class="token_error">LastUpdatedForJio</span>			<span class="token_error">=</span>          	<span class="token_error">P_LastUpdatedForJio</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_ModelVariant"></a><p>Unexpected token: ModelVariant</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpt1np6b1x.sql:645</td><td><pre><span class="token_error">ModelVariant</span>				<span class="token_error">=</span>			<span class="token_error">P_ModelVariant</span></pre></td></tr>
+<tr><td>2</td><td>tmpt1np6b1x.sql:826</td><td><pre><span class="token_error">ModelVariant</span>				<span class="token_error">=</span>			<span class="token_error">P_ModelVariant</span></pre></td></tr>
+<tr><td>3</td><td>tmpt1np6b1x.sql:996</td><td><pre><span class="token_error">ModelVariant</span>				<span class="token_error">=</span>			<span class="token_error">P_ModelVariant</span></pre></td></tr>
+<tr><td>4</td><td>tmpt1np6b1x.sql:1173</td><td><pre><span class="token_error">ModelVariant</span>				<span class="token_error">=</span>			<span class="token_error">P_ModelVariant</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_MultipleFiles"></a><p>Unexpected token: MultipleFiles</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpt1np6b1x.sql:639</td><td><pre><span class="token_error">MultipleFiles</span>				<span class="token_error">=</span>			<span class="token_error">P_MultipleFiles</span></pre></td></tr>
+<tr><td>2</td><td>tmpt1np6b1x.sql:820</td><td><pre><span class="token_error">MultipleFiles</span>				<span class="token_error">=</span>			<span class="token_error">P_MultipleFiles</span></pre></td></tr>
+<tr><td>3</td><td>tmpt1np6b1x.sql:990</td><td><pre><span class="token_error">MultipleFiles</span>				<span class="token_error">=</span>			<span class="token_error">P_MultipleFiles</span></pre></td></tr>
+<tr><td>4</td><td>tmpt1np6b1x.sql:1167</td><td><pre><span class="token_error">MultipleFiles</span>				<span class="token_error">=</span>			<span class="token_error">P_MultipleFiles</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_PD_ID"></a><p>Unexpected token: PD_ID</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpt1np6b1x.sql:648</td><td><pre><span class="token_error">PD_ID</span>						<span class="token_error">=</span>			<span class="token_error">P_PD_ID</span></pre></td></tr>
+<tr><td>2</td><td>tmpt1np6b1x.sql:829</td><td><pre><span class="token_error">PD_ID</span>						<span class="token_error">=</span>			<span class="token_error">P_PD_ID</span></pre></td></tr>
+<tr><td>3</td><td>tmpt1np6b1x.sql:999</td><td><pre><span class="token_error">PD_ID</span>						<span class="token_error">=</span>			<span class="token_error">P_PD_ID</span></pre></td></tr>
+<tr><td>4</td><td>tmpt1np6b1x.sql:1176</td><td><pre><span class="token_error">PD_ID</span>						<span class="token_error">=</span>			<span class="token_error">P_PD_ID</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_Tag"></a><p>Unexpected token: Tag</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpt1np6b1x.sql:644</td><td><pre><span class="token_error">Tag</span>							<span class="token_error">=</span>			<span class="token_error">P_Tag</span></pre></td></tr>
+<tr><td>2</td><td>tmpt1np6b1x.sql:825</td><td><pre><span class="token_error">Tag</span>							<span class="token_error">=</span>			<span class="token_error">P_Tag</span></pre></td></tr>
+<tr><td>3</td><td>tmpt1np6b1x.sql:995</td><td><pre><span class="token_error">Tag</span>							<span class="token_error">=</span>			<span class="token_error">P_Tag</span></pre></td></tr>
+<tr><td>4</td><td>tmpt1np6b1x.sql:1172</td><td><pre><span class="token_error">Tag</span>							<span class="token_error">=</span>			<span class="token_error">P_Tag</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_TrackerType"></a><p>Unexpected token: TrackerType</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpt1np6b1x.sql:646</td><td><pre><span class="token_error">TrackerType</span>                 <span class="token_error">=</span>           <span class="token_error">P_TrackerType</span></pre></td></tr>
+<tr><td>2</td><td>tmpt1np6b1x.sql:827</td><td><pre><span class="token_error">TrackerType</span>                 <span class="token_error">=</span>           <span class="token_error">P_TrackerType</span></pre></td></tr>
+<tr><td>3</td><td>tmpt1np6b1x.sql:997</td><td><pre><span class="token_error">TrackerType</span>                 <span class="token_error">=</span>           <span class="token_error">P_TrackerType</span></pre></td></tr>
+<tr><td>4</td><td>tmpt1np6b1x.sql:1174</td><td><pre><span class="token_error">TrackerType</span>                 <span class="token_error">=</span>           <span class="token_error">P_TrackerType</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_VehicleOwnership"></a><p>Unexpected token: VehicleOwnership</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpt1np6b1x.sql:641</td><td><pre><span class="token_error">VehicleOwnership</span>            <span class="token_error">=</span>           <span class="token_error">P_VehicleOwnership</span></pre></td></tr>
+<tr><td>2</td><td>tmpt1np6b1x.sql:822</td><td><pre><span class="token_error">VehicleOwnership</span>            <span class="token_error">=</span>           <span class="token_error">P_VehicleOwnership</span></pre></td></tr>
+<tr><td>3</td><td>tmpt1np6b1x.sql:992</td><td><pre><span class="token_error">VehicleOwnership</span>            <span class="token_error">=</span>           <span class="token_error">P_VehicleOwnership</span></pre></td></tr>
+<tr><td>4</td><td>tmpt1np6b1x.sql:1169</td><td><pre><span class="token_error">VehicleOwnership</span>            <span class="token_error">=</span>           <span class="token_error">P_VehicleOwnership</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_WHERE"></a><p>Unexpected token: WHERE</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpt1np6b1x.sql:651</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">FleetID</span></pre></td></tr>
+<tr><td>2</td><td>tmpt1np6b1x.sql:677</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">IMEI</span></pre></td></tr>
+<tr><td>3</td><td>tmpt1np6b1x.sql:706</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">IMEI</span></pre></td></tr>
+<tr><td>4</td><td>tmpt1np6b1x.sql:832</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">FleetID</span></pre></td></tr>
+<tr><td>5</td><td>tmpt1np6b1x.sql:874</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">IMEI</span></pre></td></tr>
+<tr><td>6</td><td>tmpt1np6b1x.sql:1002</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">FleetID</span></pre></td></tr>
+<tr><td>7</td><td>tmpt1np6b1x.sql:1027</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">IMEI</span></pre></td></tr>
+<tr><td>8</td><td>tmpt1np6b1x.sql:1056</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">IMEI</span></pre></td></tr>
+<tr><td>9</td><td>tmpt1np6b1x.sql:1179</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">FleetID</span></pre></td></tr>
+<tr><td>10</td><td>tmpt1np6b1x.sql:1193</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">IMEI</span></pre></td></tr>
+<tr><td>11</td><td>tmpt1np6b1x.sql:1223</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">IMEI</span></pre></td></tr>
+</table>
+
+
+<!------------------------------->
+

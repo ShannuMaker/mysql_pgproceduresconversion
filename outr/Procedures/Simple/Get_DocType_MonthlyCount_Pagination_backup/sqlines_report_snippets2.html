@@ -1,0 +1,142 @@
+<style type="text/css">
+body { font-family: verdana; }
+h1 { font-family: trebuchet ms, verdana; font-size: 20px; color: #000000; border-bottom:1px solid grey; }
+h2 { font-family: trebuchet ms, verdana; font-size: 18px; color: #000000; border-bottom:1px solid grey; }
+p { font-size: 13px; }
+table { font-size: 13px; border: 1px solid; border-collapse:collapse; }
+.report_tab tr:hover td { background-color: #A4BBFE; }
+.snippet_tab { width:100%; table-layout:fixed; overflow-wrap:break-word; word-wrap: break-word; word-break: break-word; }
+.snippet_num_col { width:auto; min-width: 10px;}
+.snippet_col { width:48%; }
+th { background: #FFFFFF; padding: 0px 10px 0px 10px; border: 1px solid grey; }
+td { padding: 0px 10px 0px 10px; border: 1px solid grey; }
+.td_warn { background:yellow; }
+.td_error { background:lightpink; }
+a:link { text-decoration: none; color: #0000A0;}
+a:visited { text-decoration: none; color: #0000A0;}
+a:active { text-decoration: none; color: #0000A0;}
+a:hover { text-decoration: none; color: #800517;}
+pre { white-space: pre-wrap; } 
+.token_kw { color:blue }
+.token_str { color:green }
+.token_num { color:brown }
+.token_dtype { color:maroon  }
+.token_symb { color:darkblue }
+.token_comment { color:grey }
+.token_func { color:blue }
+.token_udf { color:#8B0000 }
+.token_ok { background-color:#E0FFD2 }
+.token_error { background-color:#FFCCCB }
+.token_warn { background-color:#FFF380 }
+
+.dotted-underline {
+  display: inline-block; /* Required for width control */
+  position: relative;
+  padding-bottom: 1px; /* Space for the underline */
+}
+
+.dotted-underline::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 25%; /* Underline covers 25% of text width */
+  border-bottom: 1px dotted #333; /* Adjust color/style */
+}
+
+.tooltip { position: relative; display: inline-block; cursor: pointer; }
+.tooltip .tooltiptext {
+  visibility: hidden;
+  background-color: #fff;
+  color: #555;
+  font-family: verdana;
+  font-size: 11px; 
+  border-style: ridge;
+  border-radius: 6px;
+  padding: 5px 5px;
+  position: absolute;
+  z-index: 1;
+  left: 100%;           /* tooltip is placed on the right without any padding */
+  white-space: normal;
+  top: 50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+  width: max-content;
+  margin-left: -10px;  /* tooltip sligthly overlaps on the right so we can easily go to link */
+  user-select: none;
+}
+.tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
+
+</style><a name="pl_statements_SET"></a><p>SET - Assign value</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp74o6nu0e.sql:18) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span><span class="token_ok">v_handler_invoked</span> <span class="token_ok">:</span>= <span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp74o6nu0e.sql:28) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> P_PageIndex = P_PageIndex-<span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span>P_PageIndex <span class="token_ok">:</span>= P_PageIndex-<span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp74o6nu0e.sql:29) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_PageIndex = P_PageSize*P_PageIndex</pre></td><td valign="top"><pre> 
+</span>V_PageIndex <span class="token_ok">:</span>= P_PageSize*P_PageIndex</pre></td></tr>
+</tbody></table>
+  
+  
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<a name="conversion_issues"></a>
+<h2>Conversion Issues</h2>
+
+<p>Conversion issues that require review:</p><a name="conversion_issues_DATE"></a><p>DATE</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmp74o6nu0e.sql:53</td><td><pre><span class="token_error"><span class="token_kw">DATE</span></span>(<span class="token_udf">DATE_ADD</span>(<span class="token_error"><span class="token_func">NOW</span></span>(), <span class="token_func">INTERVAL</span> P_MonthDuration <span class="token_kw">MONTH</span>))</pre></td></tr>
+<tr><td>2</td><td>tmp74o6nu0e.sql:68</td><td><pre><span class="token_error"><span class="token_kw">DATE</span></span>(<span class="token_udf">DATE_ADD</span>(<span class="token_error"><span class="token_func">NOW</span></span>(), <span class="token_func">INTERVAL</span> P_MonthDuration <span class="token_kw">MONTH</span>))</pre></td></tr>
+<tr><td>3</td><td>tmp74o6nu0e.sql:83</td><td><pre><span class="token_error"><span class="token_kw">DATE</span></span>(<span class="token_udf">DATE_ADD</span>(<span class="token_error"><span class="token_func">NOW</span></span>(), <span class="token_func">INTERVAL</span> P_MonthDuration <span class="token_kw">MONTH</span>))</pre></td></tr>
+<tr><td>4</td><td>tmp74o6nu0e.sql:98</td><td><pre><span class="token_error"><span class="token_kw">DATE</span></span>(<span class="token_udf">DATE_ADD</span>(<span class="token_error"><span class="token_func">NOW</span></span>(), <span class="token_func">INTERVAL</span> P_MonthDuration <span class="token_kw">MONTH</span>))</pre></td></tr>
+</table><a name="conversion_issues_DECLARE_HANDLER"></a><p>DECLARE HANDLER - Declare condition handler</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmp74o6nu0e.sql:16</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td>2</td><td>tmp74o6nu0e.sql:20</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>, <span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@P2 = <span class="token_error">MESSAGE_TEXT</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName, Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (<span class="token_str">'Get_DocType_MonthlyCount_Pagination_backup'</span>, @P2);
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> sts, msg, @P2 <span class="token_kw">AS</span> ErrMsg <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> StatusMessage <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> sm_Id = <span class="token_num">11</span>;
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+</table><a name="conversion_issues_IFNULL"></a><p>IFNULL - Replace NULL value</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmp74o6nu0e.sql:40</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_Emp_UUID, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>2</td><td>tmp74o6nu0e.sql:54</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(<span class="token_func">CONCAT</span>(<span class="token_str">'%'</span>, P_SearchKey, <span class="token_str">'%'</span>), P.EmpID)</pre></td></tr>
+<tr><td>3</td><td>tmp74o6nu0e.sql:55</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(<span class="token_func">CONCAT</span>(<span class="token_str">'%'</span>, P_SearchKey, <span class="token_str">'%'</span>), E.Ename)</pre></td></tr>
+<tr><td>4</td><td>tmp74o6nu0e.sql:56</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(<span class="token_func">CONCAT</span>(<span class="token_str">'%'</span>, P_SearchKey, <span class="token_str">'%'</span>), P.ExpiryDate)</pre></td></tr>
+<tr><td>5</td><td>tmp74o6nu0e.sql:69</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(<span class="token_func">CONCAT</span>(<span class="token_str">'%'</span>, P_SearchKey, <span class="token_str">'%'</span>), V.EmpID)</pre></td></tr>
+<tr><td>6</td><td>tmp74o6nu0e.sql:70</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(<span class="token_func">CONCAT</span>(<span class="token_str">'%'</span>, P_SearchKey, <span class="token_str">'%'</span>), E.Ename)</pre></td></tr>
+<tr><td>7</td><td>tmp74o6nu0e.sql:71</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(<span class="token_func">CONCAT</span>(<span class="token_str">'%'</span>, P_SearchKey, <span class="token_str">'%'</span>), V.ExpiryDate)</pre></td></tr>
+<tr><td>8</td><td>tmp74o6nu0e.sql:84</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(<span class="token_func">CONCAT</span>(<span class="token_str">'%'</span>, P_SearchKey, <span class="token_str">'%'</span>), DL.EmpID)</pre></td></tr>
+<tr><td>9</td><td>tmp74o6nu0e.sql:85</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(<span class="token_func">CONCAT</span>(<span class="token_str">'%'</span>, P_SearchKey, <span class="token_str">'%'</span>), E.Ename)</pre></td></tr>
+<tr><td>10</td><td>tmp74o6nu0e.sql:86</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(<span class="token_func">CONCAT</span>(<span class="token_str">'%'</span>, P_SearchKey, <span class="token_str">'%'</span>), DL.ExpiryDate)</pre></td></tr>
+<tr><td>11</td><td>tmp74o6nu0e.sql:99</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(<span class="token_func">CONCAT</span>(<span class="token_str">'%'</span>, P_SearchKey, <span class="token_str">'%'</span>), EM.EmpID)</pre></td></tr>
+<tr><td>12</td><td>tmp74o6nu0e.sql:100</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(<span class="token_func">CONCAT</span>(<span class="token_str">'%'</span>, P_SearchKey, <span class="token_str">'%'</span>), E.Ename)</pre></td></tr>
+<tr><td>13</td><td>tmp74o6nu0e.sql:101</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(<span class="token_func">CONCAT</span>(<span class="token_str">'%'</span>, P_SearchKey, <span class="token_str">'%'</span>), EM.ExpiryDate)</pre></td></tr>
+<tr><td>14</td><td>tmp74o6nu0e.sql:117</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_Count, <span class="token_num">0</span>)</pre></td></tr>
+</table><a name="conversion_issues_NOW"></a><p>NOW - Get current date and time</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmp74o6nu0e.sql:53</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>2</td><td>tmp74o6nu0e.sql:53</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>3</td><td>tmp74o6nu0e.sql:68</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>4</td><td>tmp74o6nu0e.sql:68</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>5</td><td>tmp74o6nu0e.sql:83</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>6</td><td>tmp74o6nu0e.sql:83</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>7</td><td>tmp74o6nu0e.sql:98</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>8</td><td>tmp74o6nu0e.sql:98</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+</table>
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+

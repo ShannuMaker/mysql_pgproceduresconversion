@@ -1,0 +1,269 @@
+<style type="text/css">
+body { font-family: verdana; }
+h1 { font-family: trebuchet ms, verdana; font-size: 20px; color: #000000; border-bottom:1px solid grey; }
+h2 { font-family: trebuchet ms, verdana; font-size: 18px; color: #000000; border-bottom:1px solid grey; }
+p { font-size: 13px; }
+table { font-size: 13px; border: 1px solid; border-collapse:collapse; }
+.report_tab tr:hover td { background-color: #A4BBFE; }
+.snippet_tab { width:100%; table-layout:fixed; overflow-wrap:break-word; word-wrap: break-word; word-break: break-word; }
+.snippet_num_col { width:auto; min-width: 10px;}
+.snippet_col { width:48%; }
+th { background: #FFFFFF; padding: 0px 10px 0px 10px; border: 1px solid grey; }
+td { padding: 0px 10px 0px 10px; border: 1px solid grey; }
+.td_warn { background:yellow; }
+.td_error { background:lightpink; }
+a:link { text-decoration: none; color: #0000A0;}
+a:visited { text-decoration: none; color: #0000A0;}
+a:active { text-decoration: none; color: #0000A0;}
+a:hover { text-decoration: none; color: #800517;}
+pre { white-space: pre-wrap; } 
+.token_kw { color:blue }
+.token_str { color:green }
+.token_num { color:brown }
+.token_dtype { color:maroon  }
+.token_symb { color:darkblue }
+.token_comment { color:grey }
+.token_func { color:blue }
+.token_udf { color:#8B0000 }
+.token_ok { background-color:#E0FFD2 }
+.token_error { background-color:#FFCCCB }
+.token_warn { background-color:#FFF380 }
+
+.dotted-underline {
+  display: inline-block; /* Required for width control */
+  position: relative;
+  padding-bottom: 1px; /* Space for the underline */
+}
+
+.dotted-underline::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 25%; /* Underline covers 25% of text width */
+  border-bottom: 1px dotted #333; /* Adjust color/style */
+}
+
+.tooltip { position: relative; display: inline-block; cursor: pointer; }
+.tooltip .tooltiptext {
+  visibility: hidden;
+  background-color: #fff;
+  color: #555;
+  font-family: verdana;
+  font-size: 11px; 
+  border-style: ridge;
+  border-radius: 6px;
+  padding: 5px 5px;
+  position: absolute;
+  z-index: 1;
+  left: 100%;           /* tooltip is placed on the right without any padding */
+  white-space: normal;
+  top: 50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+  width: max-content;
+  margin-left: -10px;  /* tooltip sligthly overlaps on the right so we can easily go to link */
+  user-select: none;
+}
+.tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
+
+</style><a name="pl_statements_SET"></a><p>SET - Assign value</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpp7085mfs.sql:36) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span><span class="token_ok">v_handler_invoked</span> <span class="token_ok">:</span>= <span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpp7085mfs.sql:53) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_TIMEDIFF = <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span>V_TIMEDIFF <span class="token_ok">:</span>= <span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpp7085mfs.sql:57) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_TIMEDIFF = <span class="token_error"><span class="token_func">TIMESTAMPDIFF</span></span>(MINUTE,V_UserEntryTime,<span class="token_error"><span class="token_func">NOW</span></span>())</pre></td><td valign="top"><pre> 
+</span>V_TIMEDIFF <span class="token_ok">:</span>= <span class="token_error"><span class="token_func">TIMESTAMPDIFF</span></span>(MINUTE,V_UserEntryTime,<span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpp7085mfs.sql:76) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_ActiveStatus = <span class="token_str">'1'</span></pre></td><td valign="top"><pre> 
+</span>V_ActiveStatus <span class="token_ok">:</span>= <span class="token_str">'1'</span></pre></td></tr>
+<tr><td valign="top">5</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpp7085mfs.sql:80) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_ActiveStatus = <span class="token_str">'0'</span></pre></td><td valign="top"><pre> 
+</span>V_ActiveStatus <span class="token_ok">:</span>= <span class="token_str">'0'</span></pre></td></tr>
+<tr><td valign="top">6</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpp7085mfs.sql:163) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">7</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpp7085mfs.sql:174) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_TIMEDIFF = <span class="token_error"><span class="token_func">TIMESTAMPDIFF</span></span>(MINUTE,V_UserEntryTime,<span class="token_error"><span class="token_func">NOW</span></span>())</pre></td><td valign="top"><pre> 
+</span>V_TIMEDIFF <span class="token_ok">:</span>= <span class="token_error"><span class="token_func">TIMESTAMPDIFF</span></span>(MINUTE,V_UserEntryTime,<span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td valign="top">8</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpp7085mfs.sql:178) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">9</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpp7085mfs.sql:191) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">10</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpp7085mfs.sql:193) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_OTPCOUNT = V_OTPCOUNT <span class="token_error">+</span> <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span>V_OTPCOUNT <span class="token_ok">:</span>= V_OTPCOUNT <span class="token_error">+</span> <span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">11</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpp7085mfs.sql:228) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_ActiveStatus = <span class="token_str">'1'</span></pre></td><td valign="top"><pre> 
+</span>V_ActiveStatus <span class="token_ok">:</span>= <span class="token_str">'1'</span></pre></td></tr>
+<tr><td valign="top">12</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpp7085mfs.sql:232) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_ActiveStatus = <span class="token_str">'0'</span></pre></td><td valign="top"><pre> 
+</span>V_ActiveStatus <span class="token_ok">:</span>= <span class="token_str">'0'</span></pre></td></tr>
+<tr><td valign="top">13</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpp7085mfs.sql:316) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">14</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpp7085mfs.sql:327) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_TIMEDIFF = <span class="token_error"><span class="token_func">TIMESTAMPDIFF</span></span>(MINUTE,V_UserEntryTime,<span class="token_error"><span class="token_func">NOW</span></span>())</pre></td><td valign="top"><pre> 
+</span>V_TIMEDIFF <span class="token_ok">:</span>= <span class="token_error"><span class="token_func">TIMESTAMPDIFF</span></span>(MINUTE,V_UserEntryTime,<span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td valign="top">15</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpp7085mfs.sql:331) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">16</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpp7085mfs.sql:344) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">17</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpp7085mfs.sql:346) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_OTPCOUNT = V_OTPCOUNT <span class="token_error">+</span> <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span>V_OTPCOUNT <span class="token_ok">:</span>= V_OTPCOUNT <span class="token_error">+</span> <span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">18</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpp7085mfs.sql:371) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">19</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpp7085mfs.sql:382) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_TIMEDIFF = <span class="token_error"><span class="token_func">TIMESTAMPDIFF</span></span>(MINUTE,V_UserEntryTime,<span class="token_error"><span class="token_func">NOW</span></span>())</pre></td><td valign="top"><pre> 
+</span>V_TIMEDIFF <span class="token_ok">:</span>= <span class="token_error"><span class="token_func">TIMESTAMPDIFF</span></span>(MINUTE,V_UserEntryTime,<span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td valign="top">20</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpp7085mfs.sql:386) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">21</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpp7085mfs.sql:399) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> SQL_SAFE_UPDATES = <span class="token_num">0</span></pre></td><td valign="top"><pre> 
+</span>SQL_SAFE_UPDATES <span class="token_ok">:</span>= <span class="token_num">0</span></pre></td></tr>
+<tr><td valign="top">22</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpp7085mfs.sql:401) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_OTPCOUNT = V_OTPCOUNT <span class="token_error">+</span> <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span>V_OTPCOUNT <span class="token_ok">:</span>= V_OTPCOUNT <span class="token_error">+</span> <span class="token_num">1</span></pre></td></tr>
+</tbody></table><a name="pl_statements_SET_issues"></a><p>SET - Assign value - Issues</p><table class="snippet_tab"><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpp7085mfs.sql:57</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>2</td><td>tmpp7085mfs.sql:174</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>3</td><td>tmpp7085mfs.sql:327</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>4</td><td>tmpp7085mfs.sql:382</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>5</td><td>tmpp7085mfs.sql:57</td><td><pre><span class="token_error"><span class="token_kw">TIMESTAMPDIFF</span></span>(MINUTE,V_UserEntryTime,<span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>6</td><td>tmpp7085mfs.sql:174</td><td><pre><span class="token_error"><span class="token_kw">TIMESTAMPDIFF</span></span>(MINUTE,V_UserEntryTime,<span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>7</td><td>tmpp7085mfs.sql:327</td><td><pre><span class="token_error"><span class="token_kw">TIMESTAMPDIFF</span></span>(MINUTE,V_UserEntryTime,<span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>8</td><td>tmpp7085mfs.sql:382</td><td><pre><span class="token_error"><span class="token_kw">TIMESTAMPDIFF</span></span>(MINUTE,V_UserEntryTime,<span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+</table>
+  
+  
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<a name="conversion_issues"></a>
+<h2>Conversion Issues</h2>
+
+<p>Conversion issues that require review:</p><a name="conversion_issues_DATETIME"></a><p>DATETIME - Date and time with fraction</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpp7085mfs.sql:25</td><td><pre><span class="token_ok">DATETIME</span><span class="token_error">(</span><span class="token_error"><span class="token_num">3</span></span><span class="token_error">)</span></pre></td></tr>
+</table><a name="conversion_issues_DECLARE_HANDLER"></a><p>DECLARE HANDLER - Declare condition handler</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpp7085mfs.sql:34</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+    <span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+    <span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td>2</td><td>tmpp7085mfs.sql:39</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>, <span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@p2 = <span class="token_error">Message_TEXT</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName, Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'EV_Get_UserVerifiedDetails'</span>, @p2);
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+</table><a name="conversion_issues_DOUBLE"></a><p>DOUBLE - Double precision floating-point number</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpp7085mfs.sql:31</td><td><pre><span class="token_kw">DOUBLE</span></pre></td></tr>
+</table><a name="conversion_issues_IFNULL"></a><p>IFNULL - Replace NULL value</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpp7085mfs.sql:51</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_UserEntryTime,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>2</td><td>tmpp7085mfs.sql:55</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_UserEntryTime,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>3</td><td>tmpp7085mfs.sql:92</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(C_ID, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>4</td><td>tmpp7085mfs.sql:93</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>5</td><td>tmpp7085mfs.sql:93</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>6</td><td>tmpp7085mfs.sql:94</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>7</td><td>tmpp7085mfs.sql:94</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>8</td><td>tmpp7085mfs.sql:96</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_Lat, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>9</td><td>tmpp7085mfs.sql:97</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_Lng, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>10</td><td>tmpp7085mfs.sql:114</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>11</td><td>tmpp7085mfs.sql:114</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>12</td><td>tmpp7085mfs.sql:115</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>13</td><td>tmpp7085mfs.sql:115</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>14</td><td>tmpp7085mfs.sql:116</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_Lat, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>15</td><td>tmpp7085mfs.sql:117</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_Lng, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>16</td><td>tmpp7085mfs.sql:137</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(Lat, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>17</td><td>tmpp7085mfs.sql:138</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(Lon, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>18</td><td>tmpp7085mfs.sql:141</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(A.ZoomLevel,<span class="token_num">12</span>)</pre></td></tr>
+<tr><td>19</td><td>tmpp7085mfs.sql:147</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(U.FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>20</td><td>tmpp7085mfs.sql:147</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(U.LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>21</td><td>tmpp7085mfs.sql:148</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(U.FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>22</td><td>tmpp7085mfs.sql:148</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(U.LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>23</td><td>tmpp7085mfs.sql:161</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_UserEntryTime,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>24</td><td>tmpp7085mfs.sql:244</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(C_ID, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>25</td><td>tmpp7085mfs.sql:245</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>26</td><td>tmpp7085mfs.sql:245</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>27</td><td>tmpp7085mfs.sql:246</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>28</td><td>tmpp7085mfs.sql:246</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>29</td><td>tmpp7085mfs.sql:248</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_Lat, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>30</td><td>tmpp7085mfs.sql:249</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_Lng, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>31</td><td>tmpp7085mfs.sql:266</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>32</td><td>tmpp7085mfs.sql:266</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>33</td><td>tmpp7085mfs.sql:267</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>34</td><td>tmpp7085mfs.sql:267</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>35</td><td>tmpp7085mfs.sql:268</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_Lat, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>36</td><td>tmpp7085mfs.sql:269</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_Lng, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>37</td><td>tmpp7085mfs.sql:289</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(Lat, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>38</td><td>tmpp7085mfs.sql:290</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(Lon, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>39</td><td>tmpp7085mfs.sql:293</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(A.ZoomLevel,<span class="token_num">12</span>)</pre></td></tr>
+<tr><td>40</td><td>tmpp7085mfs.sql:299</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(U.FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>41</td><td>tmpp7085mfs.sql:299</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(U.LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>42</td><td>tmpp7085mfs.sql:300</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(U.FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>43</td><td>tmpp7085mfs.sql:300</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(U.LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>44</td><td>tmpp7085mfs.sql:314</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_UserEntryTime,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>45</td><td>tmpp7085mfs.sql:369</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_UserEntryTime,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>46</td><td>tmpp7085mfs.sql:443</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_RoleID,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>47</td><td>tmpp7085mfs.sql:481</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_P_RoleID,<span class="token_str">''</span>)</pre></td></tr>
+</table><a name="conversion_issues_NOW"></a><p>NOW - Get current date and time</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpp7085mfs.sql:57</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>2</td><td>tmpp7085mfs.sql:166</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>3</td><td>tmpp7085mfs.sql:174</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>4</td><td>tmpp7085mfs.sql:181</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>5</td><td>tmpp7085mfs.sql:319</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>6</td><td>tmpp7085mfs.sql:327</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>7</td><td>tmpp7085mfs.sql:334</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>8</td><td>tmpp7085mfs.sql:374</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>9</td><td>tmpp7085mfs.sql:382</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>10</td><td>tmpp7085mfs.sql:389</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>11</td><td>tmpp7085mfs.sql:468</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>(</pre></td></tr>
+<tr><td>12</td><td>tmpp7085mfs.sql:484</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>(</pre></td></tr>
+<tr><td>13</td><td>tmpp7085mfs.sql:519</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>(</pre></td></tr>
+</table><a name="conversion_issues_TIMESTAMPDIFF"></a><p>TIMESTAMPDIFF</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpp7085mfs.sql:57</td><td><pre><span class="token_error"><span class="token_kw">TIMESTAMPDIFF</span></span>(MINUTE,V_UserEntryTime,<span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>2</td><td>tmpp7085mfs.sql:174</td><td><pre><span class="token_error"><span class="token_kw">TIMESTAMPDIFF</span></span>(MINUTE,V_UserEntryTime,<span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>3</td><td>tmpp7085mfs.sql:327</td><td><pre><span class="token_error"><span class="token_kw">TIMESTAMPDIFF</span></span>(MINUTE,V_UserEntryTime,<span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>4</td><td>tmpp7085mfs.sql:382</td><td><pre><span class="token_error"><span class="token_kw">TIMESTAMPDIFF</span></span>(MINUTE,V_UserEntryTime,<span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+</table>
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<a name="conversion_syntax_errors"></a>
+<h2>Syntax Errors or Unexpected Tokens</h2>
+
+<p>Syntax errors or unexpected tokens in the input file(s):</p><a name="syntax_errors_unexpected_tokens_Unexpected_token:_F.ModuleID"></a><p>Unexpected token: F.ModuleID</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpp7085mfs.sql:468</td><td><pre><span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in INSERT statement</span></span> <span class="token_kw">DISTINCT</span> F.FeatureID,F.FeatureName,V_C_ID <span class="token_kw">AS</span> C_ID,<span class="token_num">0</span> <span class="token_kw">AS</span> "FView",<span class="token_num">0</span> <span class="token_kw">AS</span> "FCreate",<span class="token_num">0</span> <span class="token_kw">AS</span> "FUpdate",<span class="token_num">0</span> <span class="token_kw">AS</span> "FDelete",<span class="token_error"><span class="token_func">NOW</span></span>(3<span class="token_error">)</span><span class="token_error">,</span><span class="token_error">F.ModuleID</span><span class="token_error">,</span></pre></td></tr>
+<tr><td>2</td><td>tmpp7085mfs.sql:484</td><td><pre><span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in INSERT statement</span></span> <span class="token_kw">DISTINCT</span> F.FeatureID,F.FeatureName,V_C_ID <span class="token_kw">AS</span> C_ID,<span class="token_num">0</span> <span class="token_kw">AS</span> "FView",<span class="token_num">0</span> <span class="token_kw">AS</span> "FCreate",<span class="token_num">0</span> <span class="token_kw">AS</span> "FUpdate",<span class="token_num">0</span> <span class="token_kw">AS</span> "FDelete",<span class="token_error"><span class="token_func">NOW</span></span>(3<span class="token_error">)</span><span class="token_error">,</span><span class="token_error">F.ModuleID</span><span class="token_error">,</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_F.SeqNo"></a><p>Unexpected token: F.SeqNo</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpp7085mfs.sql:471</td><td><pre><span class="token_error"><span class="token_kw">THEN</span></span> <span class="token_num">1</span> <span class="token_error"><span class="token_kw">ELSE</span></span> <span class="token_num">0</span> <span class="token_error"><span class="token_kw">END</span></span><span class="token_error">,</span><span class="token_error">F.SeqNo</span></pre></td></tr>
+<tr><td>2</td><td>tmpp7085mfs.sql:487</td><td><pre><span class="token_error"><span class="token_kw">THEN</span></span> <span class="token_num">1</span> <span class="token_error"><span class="token_kw">ELSE</span></span> <span class="token_num">0</span> <span class="token_error"><span class="token_kw">END</span></span><span class="token_error">,</span><span class="token_error">F.SeqNo</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_FROM"></a><p>Unexpected token: FROM</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpp7085mfs.sql:472</td><td><pre><span class="token_error">FROM</span> <span class="token_error">Feature</span></pre></td></tr>
+<tr><td>2</td><td>tmpp7085mfs.sql:488</td><td><pre><span class="token_error">FROM</span> <span class="token_error">Feature</span></pre></td></tr>
+<tr><td>3</td><td>tmpp7085mfs.sql:519</td><td><pre><span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in INSERT statement</span></span> PropertyID,PropertyName,V_C_ID,<span class="token_num">0</span>,<span class="token_error"><span class="token_func">NOW</span></span>(3<span class="token_error">)</span> <span class="token_error">FROM</span> <span class="token_error">FeatureAvalability</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_INNER"></a><p>Unexpected token: INNER</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpp7085mfs.sql:473</td><td><pre><span class="token_error">INNER</span> <span class="token_error">JOIN</span></pre></td></tr>
+<tr><td>2</td><td>tmpp7085mfs.sql:474</td><td><pre><span class="token_error">INNER</span> <span class="token_error">JOIN</span></pre></td></tr>
+<tr><td>3</td><td>tmpp7085mfs.sql:489</td><td><pre><span class="token_error">INNER</span> <span class="token_error">JOIN</span></pre></td></tr>
+<tr><td>4</td><td>tmpp7085mfs.sql:490</td><td><pre><span class="token_error">INNER</span> <span class="token_error">JOIN</span></pre></td></tr>
+<tr><td>5</td><td>tmpp7085mfs.sql:491</td><td><pre><span class="token_error">INNER</span> <span class="token_error">JOIN</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_M.ModuleName"></a><p>Unexpected token: M.ModuleName</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpp7085mfs.sql:469</td><td><pre><span class="token_error">M.ModuleName</span><span class="token_error">,</span></pre></td></tr>
+<tr><td>2</td><td>tmpp7085mfs.sql:485</td><td><pre><span class="token_error">M.ModuleName</span><span class="token_error">,</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_WHERE"></a><p>Unexpected token: WHERE</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpp7085mfs.sql:475</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">F.RowStatus</span></pre></td></tr>
+<tr><td>2</td><td>tmpp7085mfs.sql:492</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">F.RowStatus</span></pre></td></tr>
+<tr><td>3</td><td>tmpp7085mfs.sql:520</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">RowStatuss</span></pre></td></tr>
+</table>
+
+
+<!------------------------------->
+

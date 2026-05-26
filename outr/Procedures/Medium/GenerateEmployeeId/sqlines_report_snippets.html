@@ -1,0 +1,806 @@
+<style type="text/css">
+body { font-family: verdana; }
+h1 { font-family: trebuchet ms, verdana; font-size: 20px; color: #000000; border-bottom:1px solid grey; }
+h2 { font-family: trebuchet ms, verdana; font-size: 18px; color: #000000; border-bottom:1px solid grey; }
+p { font-size: 13px; }
+table { font-size: 13px; border: 1px solid; border-collapse:collapse; }
+.report_tab tr:hover td { background-color: #A4BBFE; }
+.snippet_tab { width:100%; table-layout:fixed; overflow-wrap:break-word; word-wrap: break-word; word-break: break-word; }
+.snippet_num_col { width:auto; min-width: 10px;}
+.snippet_col { width:48%; }
+th { background: #FFFFFF; padding: 0px 10px 0px 10px; border: 1px solid grey; }
+td { padding: 0px 10px 0px 10px; border: 1px solid grey; }
+.td_warn { background:yellow; }
+.td_error { background:lightpink; }
+a:link { text-decoration: none; color: #0000A0;}
+a:visited { text-decoration: none; color: #0000A0;}
+a:active { text-decoration: none; color: #0000A0;}
+a:hover { text-decoration: none; color: #800517;}
+pre { white-space: pre-wrap; } 
+.token_kw { color:blue }
+.token_str { color:green }
+.token_num { color:brown }
+.token_dtype { color:maroon  }
+.token_symb { color:darkblue }
+.token_comment { color:grey }
+.token_func { color:blue }
+.token_udf { color:#8B0000 }
+.token_ok { background-color:#E0FFD2 }
+.token_error { background-color:#FFCCCB }
+.token_warn { background-color:#FFF380 }
+
+.dotted-underline {
+  display: inline-block; /* Required for width control */
+  position: relative;
+  padding-bottom: 1px; /* Space for the underline */
+}
+
+.dotted-underline::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 25%; /* Underline covers 25% of text width */
+  border-bottom: 1px dotted #333; /* Adjust color/style */
+}
+
+.tooltip { position: relative; display: inline-block; cursor: pointer; }
+.tooltip .tooltiptext {
+  visibility: hidden;
+  background-color: #fff;
+  color: #555;
+  font-family: verdana;
+  font-size: 11px; 
+  border-style: ridge;
+  border-radius: 6px;
+  padding: 5px 5px;
+  position: absolute;
+  z-index: 1;
+  left: 100%;           /* tooltip is placed on the right without any padding */
+  white-space: normal;
+  top: 50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+  width: max-content;
+  margin-left: -10px;  /* tooltip sligthly overlaps on the right so we can easily go to link */
+  user-select: none;
+}
+.tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
+
+</style>
+
+<!------------------------------->
+
+<h2>Top-Level Statements by Type</h2>
+
+<p>Standalone top-level SQL statements by type excluding nested statements that appear inside other statements 
+(CREATE TABLE or INSERT inside CREATE PROCEDURE i.e.):</p>
+<a name="top_statements_by_type_table_Stored_Procedure"></a><p>Stored Procedure</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:1) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">CREATE</span></span></span><span class="tooltiptext"><b>CREATE</b> - Create procedure</span></span> <span class="token_ok">DEFINER</span><span class="token_ok">=</span><span class="token_ok">`HRMS`</span><span class="token_ok">@</span><span class="token_ok">`%`</span> <span class="token_kw">PROCEDURE</span> <span class="token_ok">`GenerateEmployeeId`</span>(
+    <span class="token_error">IN</span> p_company_domain <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>),
+    <span class="token_error">IN</span> p_pattern <span class="token_ok">ENUM</span><span class="token_error">(</span><span class="token_error"><span class="token_str">'sequential'</span></span>, <span class="token_error"><span class="token_str">'department'</span></span>, <span class="token_error"><span class="token_str">'year'</span></span>, <span class="token_error"><span class="token_str">'location'</span></span><span class="token_error">)</span>,
+    <span class="token_error">IN</span> p_department_id <span class="token_kw">INT</span>,
+    <span class="token_error">IN</span> p_location_id <span class="token_kw">INT</span>,
+    <span class="token_error">IN</span> p_joining_date <span class="token_kw">DATE</span>,
+    <span class="token_error">OUT</span> p_employee_id <span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>)
+)
+<span class="token_ok"><span class="token_kw">BEGIN</span></span>
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> v_sequence <span class="token_kw">INT</span> <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_num">1</span>;
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> v_prefix <span class="token_kw">VARCHAR</span>(<span class="token_num">20</span>) <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_str">'EMP'</span>;
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> v_department_code <span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>) <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_str">''</span>;
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> v_location_code <span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>) <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_str">''</span>;
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> v_year_prefix <span class="token_kw">VARCHAR</span>(<span class="token_num">4</span>) <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_str">''</span>;
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> v_company_prefix <span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>);
+    
+    
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_prefix <span class="token_kw">INTO</span> v_company_prefix 
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> organization_settings 
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_domain = p_company_domain;
+    
+    <span class="token_kw">IF</span> v_company_prefix <span class="token_kw">IS</span> <span class="token_kw">NOT</span> <span class="token_kw">NULL</span> <span class="token_kw">THEN</span>
+        <span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> v_prefix = v_company_prefix;
+    <span class="token_kw">END</span> <span class="token_kw">IF</span>;
+    
+    
+    <span class="token_error">CASE</span> p_pattern
+        <span class="token_error"><span class="token_kw">WHEN</span></span> <span class="token_str">'department'</span> <span class="token_error"><span class="token_kw">THEN</span></span>
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> code <span class="token_kw">INTO</span> v_department_code <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> departments_temp <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> id = p_department_id;
+            
+            
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> employee_id_sequences (company_domain, pattern_type, department_code, last_sequence)
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (p_company_domain, <span class="token_str">'department'</span>, v_department_code, <span class="token_num">1</span>)
+            <span class="token_error">ON</span> <span class="token_error">DUPLICATE</span> KEY <span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> last_sequence <span class="token_error">=</span> last_sequence <span class="token_error">+</span> <span class="token_num">1</span>;
+            
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> last_sequence <span class="token_kw">INTO</span> v_sequence 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> employee_id_sequences 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_domain = p_company_domain 
+            <span class="token_kw">AND</span> pattern_type = <span class="token_str">'department'</span> 
+            <span class="token_kw">AND</span> department_code = v_department_code;
+            
+            <span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> p_employee_id = <span class="token_func">CONCAT</span>(v_prefix, <span class="token_str">'-'</span>, v_department_code, <span class="token_str">'-'</span>, <span class="token_error"><span class="token_func">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>));
+            
+        <span class="token_error"><span class="token_kw">WHEN</span></span> <span class="token_str">'year'</span> <span class="token_error"><span class="token_kw">THEN</span></span>
+            <span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> v_year_prefix = <span class="token_error"><span class="token_func">RIGHT</span></span>(<span class="token_warn"><span class="token_func">YEAR</span></span><span class="token_ok">(</span>p_joining_date), <span class="token_num">2</span>);
+            
+            <span class="token_kw">IF</span> p_department_id <span class="token_kw">IS</span> <span class="token_kw">NOT</span> <span class="token_kw">NULL</span> <span class="token_kw">THEN</span>
+                <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> code <span class="token_kw">INTO</span> v_department_code <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> departments_temp <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> id = p_department_id;
+            <span class="token_kw">END</span> <span class="token_kw">IF</span>;
+            
+            
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> employee_id_sequences (company_domain, pattern_type, year_prefix, department_code, last_sequence)
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (p_company_domain, <span class="token_str">'year'</span>, v_year_prefix, v_department_code, <span class="token_num">1</span>)
+            <span class="token_error">ON</span> <span class="token_error">DUPLICATE</span> KEY <span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> last_sequence <span class="token_error">=</span> last_sequence <span class="token_error">+</span> <span class="token_num">1</span>;
+            
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> last_sequence <span class="token_kw">INTO</span> v_sequence 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> employee_id_sequences 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_domain = p_company_domain 
+            <span class="token_kw">AND</span> pattern_type = <span class="token_str">'year'</span> 
+            <span class="token_kw">AND</span> year_prefix = v_year_prefix 
+            <span class="token_kw">AND</span> <span class="token_error"><span class="token_func">IFNULL</span></span>(department_code, <span class="token_str">''</span>) = <span class="token_error"><span class="token_func">IFNULL</span></span>(v_department_code, <span class="token_str">''</span>);
+            
+            <span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> p_employee_id = <span class="token_func">CONCAT</span>(v_prefix, v_year_prefix, <span class="token_error"><span class="token_func">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>));
+            
+        <span class="token_error"><span class="token_kw">WHEN</span></span> <span class="token_str">'location'</span> <span class="token_error"><span class="token_kw">THEN</span></span>
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> code <span class="token_kw">INTO</span> v_location_code <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> locations <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> id = p_location_id;
+            
+            
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> employee_id_sequences (company_domain, pattern_type, location_code, last_sequence)
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (p_company_domain, <span class="token_str">'location'</span>, v_location_code, <span class="token_num">1</span>)
+            <span class="token_error">ON</span> <span class="token_error">DUPLICATE</span> KEY <span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> last_sequence <span class="token_error">=</span> last_sequence <span class="token_error">+</span> <span class="token_num">1</span>;
+            
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> last_sequence <span class="token_kw">INTO</span> v_sequence 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> employee_id_sequences 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_domain = p_company_domain 
+            <span class="token_kw">AND</span> pattern_type = <span class="token_str">'location'</span> 
+            <span class="token_kw">AND</span> location_code = v_location_code;
+            
+            <span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> p_employee_id = <span class="token_func">CONCAT</span>(v_prefix, <span class="token_str">'-'</span>, v_location_code, <span class="token_str">'-'</span>, <span class="token_error"><span class="token_func">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>));
+            
+        <span class="token_error"><span class="token_kw">ELSE</span></span> 
+            
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> employee_id_sequences (company_domain, pattern_type, last_sequence)
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (p_company_domain, <span class="token_str">'sequential'</span>, <span class="token_num">1</span>)
+            <span class="token_error">ON</span> <span class="token_error">DUPLICATE</span> KEY <span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> last_sequence <span class="token_error">=</span> last_sequence <span class="token_error">+</span> <span class="token_num">1</span>;
+            
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> last_sequence <span class="token_kw">INTO</span> v_sequence 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> employee_id_sequences 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_domain = p_company_domain 
+            <span class="token_kw">AND</span> pattern_type = <span class="token_str">'sequential'</span>;
+            
+            <span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> p_employee_id = <span class="token_func">CONCAT</span>(v_prefix, <span class="token_error"><span class="token_func">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>));
+    <span class="token_error"><span class="token_kw">END</span></span> <span class="token_error"><span class="token_kw">CASE</span></span><span class="token_error">;</span>
+<span class="token_kw">END</span></pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">CREATE OR REPLACE</span></span></span><span class="tooltiptext"><b>CREATE</b> - Create procedure</span></span>  <span class="token_kw">PROCEDURE</span> <span class="token_ok">GenerateEmployeeId</span>(
+    <span class="token_error">IN</span> p_company_domain <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>),
+    <span class="token_error">IN</span> p_pattern <span class="token_ok">VARCHAR(30) </span><span class="token_ok">CHECK ( IN </span><span class="token_error">(</span><span class="token_error"><span class="token_str">'sequential'</span></span>, <span class="token_error"><span class="token_str">'department'</span></span>, <span class="token_error"><span class="token_str">'year'</span></span>, <span class="token_error"><span class="token_str">'location'</span></span><span class="token_error">)</span><span class="token_ok">)</span>,
+    <span class="token_error">IN</span> p_department_id <span class="token_kw">INT</span>,
+    <span class="token_error">IN</span> p_location_id <span class="token_kw">INT</span>,
+    <span class="token_error">IN</span> p_joining_date <span class="token_kw">DATE</span>,
+    <span class="token_error">OUT</span> p_employee_id <span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>)
+)
+<span class="token_kw"><span class="token_ok">AS $$
+</span></span>
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> v_sequence <span class="token_kw">INT</span> <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_num">1</span>;
+   </span> v_prefix <span class="token_kw">VARCHAR</span>(<span class="token_num">20</span>) <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_str">'EMP'</span>;
+   </span> v_department_code <span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>) <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_str">''</span>;
+   </span> v_location_code <span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>) <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_str">''</span>;
+   </span> v_year_prefix <span class="token_kw">VARCHAR</span>(<span class="token_num">4</span>) <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_str">''</span>;
+   </span> v_company_prefix <span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>);<span class="token_ok">
+</span><span class="token_kw"><span class="token_ok">BEGIN</span></span>
+    
+    
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_prefix <span class="token_kw">INTO</span> v_company_prefix 
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> organization_settings 
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_domain = p_company_domain;
+    
+    <span class="token_kw">IF</span> v_company_prefix <span class="token_kw">IS</span> <span class="token_kw">NOT</span> <span class="token_kw">NULL</span> <span class="token_kw">THEN</span>
+        </span>v_prefix <span class="token_ok">:</span>= v_company_prefix;
+    <span class="token_kw">END</span> <span class="token_kw">IF</span>;
+    
+    
+    <span class="token_error">CASE</span> p_pattern
+        <span class="token_error"><span class="token_kw">WHEN</span></span> <span class="token_str">'department'</span> <span class="token_error"><span class="token_kw">THEN</span></span>
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> code <span class="token_kw">INTO</span> v_department_code <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> departments_temp <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> id = p_department_id;
+            
+            
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> employee_id_sequences (company_domain, pattern_type, department_code, last_sequence)
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (p_company_domain, <span class="token_str">'department'</span>, v_department_code, <span class="token_num">1</span>)
+            <span class="token_error">ON</span> <span class="token_error">DUPLICATE</span> KEY <span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> last_sequence <span class="token_error">=</span> last_sequence <span class="token_error">+</span> <span class="token_num">1</span>;
+            
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> last_sequence <span class="token_kw">INTO</span> v_sequence 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> employee_id_sequences 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_domain = p_company_domain 
+            <span class="token_kw">AND</span> pattern_type = <span class="token_str">'department'</span> 
+            <span class="token_kw">AND</span> department_code = v_department_code;
+            
+            </span>p_employee_id <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(v_prefix, <span class="token_str">'-'</span>, v_department_code, <span class="token_str">'-'</span>, <span class="token_error"><span class="token_func">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>));
+            
+        <span class="token_error"><span class="token_kw">WHEN</span></span> <span class="token_str">'year'</span> <span class="token_error"><span class="token_kw">THEN</span></span>
+            </span>v_year_prefix <span class="token_ok">:</span>= <span class="token_error"><span class="token_func">RIGHT</span></span>(<span class="token_warn"><span class="token_func">EXTRACT(YEAR FROM </span></span>p_joining_date), <span class="token_num">2</span>);
+            
+            <span class="token_kw">IF</span> p_department_id <span class="token_kw">IS</span> <span class="token_kw">NOT</span> <span class="token_kw">NULL</span> <span class="token_kw">THEN</span>
+                <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> code <span class="token_kw">INTO</span> v_department_code <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> departments_temp <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> id = p_department_id;
+            <span class="token_kw">END</span> <span class="token_kw">IF</span>;
+            
+            
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> employee_id_sequences (company_domain, pattern_type, year_prefix, department_code, last_sequence)
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (p_company_domain, <span class="token_str">'year'</span>, v_year_prefix, v_department_code, <span class="token_num">1</span>)
+            <span class="token_error">ON</span> <span class="token_error">DUPLICATE</span> KEY <span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> last_sequence <span class="token_error">=</span> last_sequence <span class="token_error">+</span> <span class="token_num">1</span>;
+            
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> last_sequence <span class="token_kw">INTO</span> v_sequence 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> employee_id_sequences 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_domain = p_company_domain 
+            <span class="token_kw">AND</span> pattern_type = <span class="token_str">'year'</span> 
+            <span class="token_kw">AND</span> year_prefix = v_year_prefix 
+            <span class="token_kw">AND</span> <span class="token_error"><span class="token_func">IFNULL</span></span>(department_code, <span class="token_str">''</span>) = <span class="token_error"><span class="token_func">IFNULL</span></span>(v_department_code, <span class="token_str">''</span>);
+            
+            </span>p_employee_id <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(v_prefix, v_year_prefix, <span class="token_error"><span class="token_func">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>));
+            
+        <span class="token_error"><span class="token_kw">WHEN</span></span> <span class="token_str">'location'</span> <span class="token_error"><span class="token_kw">THEN</span></span>
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> code <span class="token_kw">INTO</span> v_location_code <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> locations <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> id = p_location_id;
+            
+            
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> employee_id_sequences (company_domain, pattern_type, location_code, last_sequence)
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (p_company_domain, <span class="token_str">'location'</span>, v_location_code, <span class="token_num">1</span>)
+            <span class="token_error">ON</span> <span class="token_error">DUPLICATE</span> KEY <span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> last_sequence <span class="token_error">=</span> last_sequence <span class="token_error">+</span> <span class="token_num">1</span>;
+            
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> last_sequence <span class="token_kw">INTO</span> v_sequence 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> employee_id_sequences 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_domain = p_company_domain 
+            <span class="token_kw">AND</span> pattern_type = <span class="token_str">'location'</span> 
+            <span class="token_kw">AND</span> location_code = v_location_code;
+            
+            </span>p_employee_id <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(v_prefix, <span class="token_str">'-'</span>, v_location_code, <span class="token_str">'-'</span>, <span class="token_error"><span class="token_func">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>));
+            
+        <span class="token_error"><span class="token_kw">ELSE</span></span> 
+            
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> employee_id_sequences (company_domain, pattern_type, last_sequence)
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (p_company_domain, <span class="token_str">'sequential'</span>, <span class="token_num">1</span>)
+            <span class="token_error">ON</span> <span class="token_error">DUPLICATE</span> KEY <span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> last_sequence <span class="token_error">=</span> last_sequence <span class="token_error">+</span> <span class="token_num">1</span>;
+            
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> last_sequence <span class="token_kw">INTO</span> v_sequence 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> employee_id_sequences 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_domain = p_company_domain 
+            <span class="token_kw">AND</span> pattern_type = <span class="token_str">'sequential'</span>;
+            
+            </span>p_employee_id <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(v_prefix, <span class="token_error"><span class="token_func">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>));
+    <span class="token_error"><span class="token_kw">END</span></span> <span class="token_error"><span class="token_kw">CASE</span></span><span class="token_error">;</span>
+<span class="token_kw">END</span><span class="token_kw"><span class="token_ok">;</span></span><span class="token_ok">
+</span><span class="token_kw"><span class="token_ok">$$ LANGUAGE</span></span><span class="token_kw"><span class="token_ok"> plpgsql;</span></span></pre></td></tr>
+</tbody></table><a name="top_statements_by_type_table_Stored_Procedure_issues"></a><p>Stored Procedure - Issues</p><table class="snippet_tab"><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmp_smitog1.sql:3</td><td><pre><span class="token_ok">ENUM</span><span class="token_error">(</span><span class="token_error"><span class="token_str">'sequential'</span></span>, <span class="token_error"><span class="token_str">'department'</span></span>, <span class="token_error"><span class="token_str">'year'</span></span>, <span class="token_error"><span class="token_str">'location'</span></span><span class="token_error">)</span></pre></td></tr>
+<tr><td>2</td><td>tmp_smitog1.sql:61</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(department_code, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>3</td><td>tmp_smitog1.sql:61</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(v_department_code, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>4</td><td>tmp_smitog1.sql:42</td><td><pre><span class="token_error"><span class="token_kw">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>)</pre></td></tr>
+<tr><td>5</td><td>tmp_smitog1.sql:63</td><td><pre><span class="token_error"><span class="token_kw">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>)</pre></td></tr>
+<tr><td>6</td><td>tmp_smitog1.sql:79</td><td><pre><span class="token_error"><span class="token_kw">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>)</pre></td></tr>
+<tr><td>7</td><td>tmp_smitog1.sql:92</td><td><pre><span class="token_error"><span class="token_kw">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>)</pre></td></tr>
+<tr><td>8</td><td>tmp_smitog1.sql:45</td><td><pre><span class="token_error"><span class="token_kw">RIGHT</span></span>(<span class="token_warn"><span class="token_func">YEAR</span></span><span class="token_ok">(</span>p_joining_date), <span class="token_num">2</span>)</pre></td></tr>
+</table>
+
+
+<!------------------------------->
+
+<h2>All SQL Statements</h2>
+
+<p>Note that some statements can be nested within others (CREATE TABLE or INSERT inside CREATE PROCEDURE i.e. so issues, lines and other metrics cannot be summed): </p>
+<a name="statements_table_CREATE_PROCEDURE"></a><p>CREATE PROCEDURE - Create procedure</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:1) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">CREATE</span></span></span><span class="tooltiptext"><b>CREATE</b> - Create procedure</span></span> <span class="token_ok">DEFINER</span><span class="token_ok">=</span><span class="token_ok">`HRMS`</span><span class="token_ok">@</span><span class="token_ok">`%`</span> <span class="token_kw">PROCEDURE</span> <span class="token_ok">`GenerateEmployeeId`</span>(
+    <span class="token_error">IN</span> p_company_domain <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>),
+    <span class="token_error">IN</span> p_pattern <span class="token_ok">ENUM</span><span class="token_error">(</span><span class="token_error"><span class="token_str">'sequential'</span></span>, <span class="token_error"><span class="token_str">'department'</span></span>, <span class="token_error"><span class="token_str">'year'</span></span>, <span class="token_error"><span class="token_str">'location'</span></span><span class="token_error">)</span>,
+    <span class="token_error">IN</span> p_department_id <span class="token_kw">INT</span>,
+    <span class="token_error">IN</span> p_location_id <span class="token_kw">INT</span>,
+    <span class="token_error">IN</span> p_joining_date <span class="token_kw">DATE</span>,
+    <span class="token_error">OUT</span> p_employee_id <span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>)
+)
+<span class="token_ok"><span class="token_kw">BEGIN</span></span>
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> v_sequence <span class="token_kw">INT</span> <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_num">1</span>;
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> v_prefix <span class="token_kw">VARCHAR</span>(<span class="token_num">20</span>) <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_str">'EMP'</span>;
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> v_department_code <span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>) <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_str">''</span>;
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> v_location_code <span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>) <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_str">''</span>;
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> v_year_prefix <span class="token_kw">VARCHAR</span>(<span class="token_num">4</span>) <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_str">''</span>;
+    <span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> v_company_prefix <span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>);
+    
+    
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_prefix <span class="token_kw">INTO</span> v_company_prefix 
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> organization_settings 
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_domain = p_company_domain;
+    
+    <span class="token_kw">IF</span> v_company_prefix <span class="token_kw">IS</span> <span class="token_kw">NOT</span> <span class="token_kw">NULL</span> <span class="token_kw">THEN</span>
+        <span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> v_prefix = v_company_prefix;
+    <span class="token_kw">END</span> <span class="token_kw">IF</span>;
+    
+    
+    <span class="token_error">CASE</span> p_pattern
+        <span class="token_error"><span class="token_kw">WHEN</span></span> <span class="token_str">'department'</span> <span class="token_error"><span class="token_kw">THEN</span></span>
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> code <span class="token_kw">INTO</span> v_department_code <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> departments_temp <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> id = p_department_id;
+            
+            
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> employee_id_sequences (company_domain, pattern_type, department_code, last_sequence)
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (p_company_domain, <span class="token_str">'department'</span>, v_department_code, <span class="token_num">1</span>)
+            <span class="token_error">ON</span> <span class="token_error">DUPLICATE</span> KEY <span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> last_sequence <span class="token_error">=</span> last_sequence <span class="token_error">+</span> <span class="token_num">1</span>;
+            
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> last_sequence <span class="token_kw">INTO</span> v_sequence 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> employee_id_sequences 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_domain = p_company_domain 
+            <span class="token_kw">AND</span> pattern_type = <span class="token_str">'department'</span> 
+            <span class="token_kw">AND</span> department_code = v_department_code;
+            
+            <span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> p_employee_id = <span class="token_func">CONCAT</span>(v_prefix, <span class="token_str">'-'</span>, v_department_code, <span class="token_str">'-'</span>, <span class="token_error"><span class="token_func">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>));
+            
+        <span class="token_error"><span class="token_kw">WHEN</span></span> <span class="token_str">'year'</span> <span class="token_error"><span class="token_kw">THEN</span></span>
+            <span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> v_year_prefix = <span class="token_error"><span class="token_func">RIGHT</span></span>(<span class="token_warn"><span class="token_func">YEAR</span></span><span class="token_ok">(</span>p_joining_date), <span class="token_num">2</span>);
+            
+            <span class="token_kw">IF</span> p_department_id <span class="token_kw">IS</span> <span class="token_kw">NOT</span> <span class="token_kw">NULL</span> <span class="token_kw">THEN</span>
+                <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> code <span class="token_kw">INTO</span> v_department_code <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> departments_temp <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> id = p_department_id;
+            <span class="token_kw">END</span> <span class="token_kw">IF</span>;
+            
+            
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> employee_id_sequences (company_domain, pattern_type, year_prefix, department_code, last_sequence)
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (p_company_domain, <span class="token_str">'year'</span>, v_year_prefix, v_department_code, <span class="token_num">1</span>)
+            <span class="token_error">ON</span> <span class="token_error">DUPLICATE</span> KEY <span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> last_sequence <span class="token_error">=</span> last_sequence <span class="token_error">+</span> <span class="token_num">1</span>;
+            
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> last_sequence <span class="token_kw">INTO</span> v_sequence 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> employee_id_sequences 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_domain = p_company_domain 
+            <span class="token_kw">AND</span> pattern_type = <span class="token_str">'year'</span> 
+            <span class="token_kw">AND</span> year_prefix = v_year_prefix 
+            <span class="token_kw">AND</span> <span class="token_error"><span class="token_func">IFNULL</span></span>(department_code, <span class="token_str">''</span>) = <span class="token_error"><span class="token_func">IFNULL</span></span>(v_department_code, <span class="token_str">''</span>);
+            
+            <span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> p_employee_id = <span class="token_func">CONCAT</span>(v_prefix, v_year_prefix, <span class="token_error"><span class="token_func">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>));
+            
+        <span class="token_error"><span class="token_kw">WHEN</span></span> <span class="token_str">'location'</span> <span class="token_error"><span class="token_kw">THEN</span></span>
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> code <span class="token_kw">INTO</span> v_location_code <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> locations <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> id = p_location_id;
+            
+            
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> employee_id_sequences (company_domain, pattern_type, location_code, last_sequence)
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (p_company_domain, <span class="token_str">'location'</span>, v_location_code, <span class="token_num">1</span>)
+            <span class="token_error">ON</span> <span class="token_error">DUPLICATE</span> KEY <span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> last_sequence <span class="token_error">=</span> last_sequence <span class="token_error">+</span> <span class="token_num">1</span>;
+            
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> last_sequence <span class="token_kw">INTO</span> v_sequence 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> employee_id_sequences 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_domain = p_company_domain 
+            <span class="token_kw">AND</span> pattern_type = <span class="token_str">'location'</span> 
+            <span class="token_kw">AND</span> location_code = v_location_code;
+            
+            <span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> p_employee_id = <span class="token_func">CONCAT</span>(v_prefix, <span class="token_str">'-'</span>, v_location_code, <span class="token_str">'-'</span>, <span class="token_error"><span class="token_func">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>));
+            
+        <span class="token_error"><span class="token_kw">ELSE</span></span> 
+            
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> employee_id_sequences (company_domain, pattern_type, last_sequence)
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (p_company_domain, <span class="token_str">'sequential'</span>, <span class="token_num">1</span>)
+            <span class="token_error">ON</span> <span class="token_error">DUPLICATE</span> KEY <span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> last_sequence <span class="token_error">=</span> last_sequence <span class="token_error">+</span> <span class="token_num">1</span>;
+            
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> last_sequence <span class="token_kw">INTO</span> v_sequence 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> employee_id_sequences 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_domain = p_company_domain 
+            <span class="token_kw">AND</span> pattern_type = <span class="token_str">'sequential'</span>;
+            
+            <span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> p_employee_id = <span class="token_func">CONCAT</span>(v_prefix, <span class="token_error"><span class="token_func">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>));
+    <span class="token_error"><span class="token_kw">END</span></span> <span class="token_error"><span class="token_kw">CASE</span></span><span class="token_error">;</span>
+<span class="token_kw">END</span></pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">CREATE OR REPLACE</span></span></span><span class="tooltiptext"><b>CREATE</b> - Create procedure</span></span>  <span class="token_kw">PROCEDURE</span> <span class="token_ok">GenerateEmployeeId</span>(
+    <span class="token_error">IN</span> p_company_domain <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>),
+    <span class="token_error">IN</span> p_pattern <span class="token_ok">VARCHAR(30) </span><span class="token_ok">CHECK ( IN </span><span class="token_error">(</span><span class="token_error"><span class="token_str">'sequential'</span></span>, <span class="token_error"><span class="token_str">'department'</span></span>, <span class="token_error"><span class="token_str">'year'</span></span>, <span class="token_error"><span class="token_str">'location'</span></span><span class="token_error">)</span><span class="token_ok">)</span>,
+    <span class="token_error">IN</span> p_department_id <span class="token_kw">INT</span>,
+    <span class="token_error">IN</span> p_location_id <span class="token_kw">INT</span>,
+    <span class="token_error">IN</span> p_joining_date <span class="token_kw">DATE</span>,
+    <span class="token_error">OUT</span> p_employee_id <span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>)
+)
+<span class="token_kw"><span class="token_ok">AS $$
+</span></span>
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> v_sequence <span class="token_kw">INT</span> <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_num">1</span>;
+   </span> v_prefix <span class="token_kw">VARCHAR</span>(<span class="token_num">20</span>) <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_str">'EMP'</span>;
+   </span> v_department_code <span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>) <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_str">''</span>;
+   </span> v_location_code <span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>) <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_str">''</span>;
+   </span> v_year_prefix <span class="token_kw">VARCHAR</span>(<span class="token_num">4</span>) <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_str">''</span>;
+   </span> v_company_prefix <span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>);<span class="token_ok">
+</span><span class="token_kw"><span class="token_ok">BEGIN</span></span>
+    
+    
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_prefix <span class="token_kw">INTO</span> v_company_prefix 
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> organization_settings 
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_domain = p_company_domain;
+    
+    <span class="token_kw">IF</span> v_company_prefix <span class="token_kw">IS</span> <span class="token_kw">NOT</span> <span class="token_kw">NULL</span> <span class="token_kw">THEN</span>
+        </span>v_prefix <span class="token_ok">:</span>= v_company_prefix;
+    <span class="token_kw">END</span> <span class="token_kw">IF</span>;
+    
+    
+    <span class="token_error">CASE</span> p_pattern
+        <span class="token_error"><span class="token_kw">WHEN</span></span> <span class="token_str">'department'</span> <span class="token_error"><span class="token_kw">THEN</span></span>
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> code <span class="token_kw">INTO</span> v_department_code <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> departments_temp <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> id = p_department_id;
+            
+            
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> employee_id_sequences (company_domain, pattern_type, department_code, last_sequence)
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (p_company_domain, <span class="token_str">'department'</span>, v_department_code, <span class="token_num">1</span>)
+            <span class="token_error">ON</span> <span class="token_error">DUPLICATE</span> KEY <span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> last_sequence <span class="token_error">=</span> last_sequence <span class="token_error">+</span> <span class="token_num">1</span>;
+            
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> last_sequence <span class="token_kw">INTO</span> v_sequence 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> employee_id_sequences 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_domain = p_company_domain 
+            <span class="token_kw">AND</span> pattern_type = <span class="token_str">'department'</span> 
+            <span class="token_kw">AND</span> department_code = v_department_code;
+            
+            </span>p_employee_id <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(v_prefix, <span class="token_str">'-'</span>, v_department_code, <span class="token_str">'-'</span>, <span class="token_error"><span class="token_func">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>));
+            
+        <span class="token_error"><span class="token_kw">WHEN</span></span> <span class="token_str">'year'</span> <span class="token_error"><span class="token_kw">THEN</span></span>
+            </span>v_year_prefix <span class="token_ok">:</span>= <span class="token_error"><span class="token_func">RIGHT</span></span>(<span class="token_warn"><span class="token_func">EXTRACT(YEAR FROM </span></span>p_joining_date), <span class="token_num">2</span>);
+            
+            <span class="token_kw">IF</span> p_department_id <span class="token_kw">IS</span> <span class="token_kw">NOT</span> <span class="token_kw">NULL</span> <span class="token_kw">THEN</span>
+                <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> code <span class="token_kw">INTO</span> v_department_code <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> departments_temp <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> id = p_department_id;
+            <span class="token_kw">END</span> <span class="token_kw">IF</span>;
+            
+            
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> employee_id_sequences (company_domain, pattern_type, year_prefix, department_code, last_sequence)
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (p_company_domain, <span class="token_str">'year'</span>, v_year_prefix, v_department_code, <span class="token_num">1</span>)
+            <span class="token_error">ON</span> <span class="token_error">DUPLICATE</span> KEY <span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> last_sequence <span class="token_error">=</span> last_sequence <span class="token_error">+</span> <span class="token_num">1</span>;
+            
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> last_sequence <span class="token_kw">INTO</span> v_sequence 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> employee_id_sequences 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_domain = p_company_domain 
+            <span class="token_kw">AND</span> pattern_type = <span class="token_str">'year'</span> 
+            <span class="token_kw">AND</span> year_prefix = v_year_prefix 
+            <span class="token_kw">AND</span> <span class="token_error"><span class="token_func">IFNULL</span></span>(department_code, <span class="token_str">''</span>) = <span class="token_error"><span class="token_func">IFNULL</span></span>(v_department_code, <span class="token_str">''</span>);
+            
+            </span>p_employee_id <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(v_prefix, v_year_prefix, <span class="token_error"><span class="token_func">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>));
+            
+        <span class="token_error"><span class="token_kw">WHEN</span></span> <span class="token_str">'location'</span> <span class="token_error"><span class="token_kw">THEN</span></span>
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> code <span class="token_kw">INTO</span> v_location_code <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> locations <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> id = p_location_id;
+            
+            
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> employee_id_sequences (company_domain, pattern_type, location_code, last_sequence)
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (p_company_domain, <span class="token_str">'location'</span>, v_location_code, <span class="token_num">1</span>)
+            <span class="token_error">ON</span> <span class="token_error">DUPLICATE</span> KEY <span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> last_sequence <span class="token_error">=</span> last_sequence <span class="token_error">+</span> <span class="token_num">1</span>;
+            
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> last_sequence <span class="token_kw">INTO</span> v_sequence 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> employee_id_sequences 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_domain = p_company_domain 
+            <span class="token_kw">AND</span> pattern_type = <span class="token_str">'location'</span> 
+            <span class="token_kw">AND</span> location_code = v_location_code;
+            
+            </span>p_employee_id <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(v_prefix, <span class="token_str">'-'</span>, v_location_code, <span class="token_str">'-'</span>, <span class="token_error"><span class="token_func">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>));
+            
+        <span class="token_error"><span class="token_kw">ELSE</span></span> 
+            
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> employee_id_sequences (company_domain, pattern_type, last_sequence)
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (p_company_domain, <span class="token_str">'sequential'</span>, <span class="token_num">1</span>)
+            <span class="token_error">ON</span> <span class="token_error">DUPLICATE</span> KEY <span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> last_sequence <span class="token_error">=</span> last_sequence <span class="token_error">+</span> <span class="token_num">1</span>;
+            
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> last_sequence <span class="token_kw">INTO</span> v_sequence 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> employee_id_sequences 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_domain = p_company_domain 
+            <span class="token_kw">AND</span> pattern_type = <span class="token_str">'sequential'</span>;
+            
+            </span>p_employee_id <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(v_prefix, <span class="token_error"><span class="token_func">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>));
+    <span class="token_error"><span class="token_kw">END</span></span> <span class="token_error"><span class="token_kw">CASE</span></span><span class="token_error">;</span>
+<span class="token_kw">END</span><span class="token_kw"><span class="token_ok">;</span></span><span class="token_ok">
+</span><span class="token_kw"><span class="token_ok">$$ LANGUAGE</span></span><span class="token_kw"><span class="token_ok"> plpgsql;</span></span></pre></td></tr>
+</tbody></table><a name="statements_table_CREATE_PROCEDURE_issues"></a><p>CREATE PROCEDURE - Create procedure - Issues</p><table class="snippet_tab"><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmp_smitog1.sql:3</td><td><pre><span class="token_ok">ENUM</span><span class="token_error">(</span><span class="token_error"><span class="token_str">'sequential'</span></span>, <span class="token_error"><span class="token_str">'department'</span></span>, <span class="token_error"><span class="token_str">'year'</span></span>, <span class="token_error"><span class="token_str">'location'</span></span><span class="token_error">)</span></pre></td></tr>
+<tr><td>2</td><td>tmp_smitog1.sql:61</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(department_code, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>3</td><td>tmp_smitog1.sql:61</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(v_department_code, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>4</td><td>tmp_smitog1.sql:42</td><td><pre><span class="token_error"><span class="token_kw">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>)</pre></td></tr>
+<tr><td>5</td><td>tmp_smitog1.sql:63</td><td><pre><span class="token_error"><span class="token_kw">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>)</pre></td></tr>
+<tr><td>6</td><td>tmp_smitog1.sql:79</td><td><pre><span class="token_error"><span class="token_kw">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>)</pre></td></tr>
+<tr><td>7</td><td>tmp_smitog1.sql:92</td><td><pre><span class="token_error"><span class="token_kw">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>)</pre></td></tr>
+<tr><td>8</td><td>tmp_smitog1.sql:45</td><td><pre><span class="token_error"><span class="token_kw">RIGHT</span></span>(<span class="token_warn"><span class="token_func">YEAR</span></span><span class="token_ok">(</span>p_joining_date), <span class="token_num">2</span>)</pre></td></tr>
+</table><a name="statements_table_INSERT"></a><p>INSERT - Insert rows</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:32) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> employee_id_sequences (company_domain, pattern_type, department_code, last_sequence)
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (p_company_domain, <span class="token_str">'department'</span>, v_department_code, <span class="token_num">1</span>)</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> employee_id_sequences (company_domain, pattern_type, department_code, last_sequence)
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (p_company_domain, <span class="token_str">'department'</span>, v_department_code, <span class="token_num">1</span>)</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:52) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> employee_id_sequences (company_domain, pattern_type, year_prefix, department_code, last_sequence)
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (p_company_domain, <span class="token_str">'year'</span>, v_year_prefix, v_department_code, <span class="token_num">1</span>)</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> employee_id_sequences (company_domain, pattern_type, year_prefix, department_code, last_sequence)
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (p_company_domain, <span class="token_str">'year'</span>, v_year_prefix, v_department_code, <span class="token_num">1</span>)</pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:69) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> employee_id_sequences (company_domain, pattern_type, location_code, last_sequence)
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (p_company_domain, <span class="token_str">'location'</span>, v_location_code, <span class="token_num">1</span>)</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> employee_id_sequences (company_domain, pattern_type, location_code, last_sequence)
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (p_company_domain, <span class="token_str">'location'</span>, v_location_code, <span class="token_num">1</span>)</pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:83) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> employee_id_sequences (company_domain, pattern_type, last_sequence)
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (p_company_domain, <span class="token_str">'sequential'</span>, <span class="token_num">1</span>)</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> employee_id_sequences (company_domain, pattern_type, last_sequence)
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (p_company_domain, <span class="token_str">'sequential'</span>, <span class="token_num">1</span>)</pre></td></tr>
+</tbody></table><a name="statements_table_SELECT"></a><p>SELECT - Execute query</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:18) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_prefix <span class="token_kw">INTO</span> v_company_prefix 
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> organization_settings 
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_domain = p_company_domain</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_prefix <span class="token_kw">INTO</span> v_company_prefix 
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> organization_settings 
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_domain = p_company_domain</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:29) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> code <span class="token_kw">INTO</span> v_department_code <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> departments_temp <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> id = p_department_id</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> code <span class="token_kw">INTO</span> v_department_code <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> departments_temp <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> id = p_department_id</pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:36) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> last_sequence <span class="token_kw">INTO</span> v_sequence 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> employee_id_sequences 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_domain = p_company_domain 
+            <span class="token_kw">AND</span> pattern_type = <span class="token_str">'department'</span> 
+            <span class="token_kw">AND</span> department_code = v_department_code</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> last_sequence <span class="token_kw">INTO</span> v_sequence 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> employee_id_sequences 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_domain = p_company_domain 
+            <span class="token_kw">AND</span> pattern_type = <span class="token_str">'department'</span> 
+            <span class="token_kw">AND</span> department_code = v_department_code</pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:48) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> code <span class="token_kw">INTO</span> v_department_code <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> departments_temp <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> id = p_department_id</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> code <span class="token_kw">INTO</span> v_department_code <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> departments_temp <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> id = p_department_id</pre></td></tr>
+<tr><td valign="top">5</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:56) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> last_sequence <span class="token_kw">INTO</span> v_sequence 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> employee_id_sequences 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_domain = p_company_domain 
+            <span class="token_kw">AND</span> pattern_type = <span class="token_str">'year'</span> 
+            <span class="token_kw">AND</span> year_prefix = v_year_prefix 
+            <span class="token_kw">AND</span> <span class="token_error"><span class="token_func">IFNULL</span></span>(department_code, <span class="token_str">''</span>) = <span class="token_error"><span class="token_func">IFNULL</span></span>(v_department_code, <span class="token_str">''</span>)</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> last_sequence <span class="token_kw">INTO</span> v_sequence 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> employee_id_sequences 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_domain = p_company_domain 
+            <span class="token_kw">AND</span> pattern_type = <span class="token_str">'year'</span> 
+            <span class="token_kw">AND</span> year_prefix = v_year_prefix 
+            <span class="token_kw">AND</span> <span class="token_error"><span class="token_func">IFNULL</span></span>(department_code, <span class="token_str">''</span>) = <span class="token_error"><span class="token_func">IFNULL</span></span>(v_department_code, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td valign="top">6</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:66) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> code <span class="token_kw">INTO</span> v_location_code <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> locations <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> id = p_location_id</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> code <span class="token_kw">INTO</span> v_location_code <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> locations <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> id = p_location_id</pre></td></tr>
+<tr><td valign="top">7</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:73) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> last_sequence <span class="token_kw">INTO</span> v_sequence 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> employee_id_sequences 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_domain = p_company_domain 
+            <span class="token_kw">AND</span> pattern_type = <span class="token_str">'location'</span> 
+            <span class="token_kw">AND</span> location_code = v_location_code</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> last_sequence <span class="token_kw">INTO</span> v_sequence 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> employee_id_sequences 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_domain = p_company_domain 
+            <span class="token_kw">AND</span> pattern_type = <span class="token_str">'location'</span> 
+            <span class="token_kw">AND</span> location_code = v_location_code</pre></td></tr>
+<tr><td valign="top">8</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:87) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> last_sequence <span class="token_kw">INTO</span> v_sequence 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> employee_id_sequences 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_domain = p_company_domain 
+            <span class="token_kw">AND</span> pattern_type = <span class="token_str">'sequential'</span></pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> last_sequence <span class="token_kw">INTO</span> v_sequence 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> employee_id_sequences 
+            <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> company_domain = p_company_domain 
+            <span class="token_kw">AND</span> pattern_type = <span class="token_str">'sequential'</span></pre></td></tr>
+</tbody></table><a name="statements_table_SELECT_issues"></a><p>SELECT - Execute query - Issues</p><table class="snippet_tab"><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmp_smitog1.sql:61</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(department_code, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>2</td><td>tmp_smitog1.sql:61</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(v_department_code, <span class="token_str">''</span>)</pre></td></tr>
+</table><a name="statements_table_UPDATE"></a><p>UPDATE - Update rows</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:34) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> last_sequence</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> last_sequence</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:54) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> last_sequence</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> last_sequence</pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:71) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> last_sequence</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> last_sequence</pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:85) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> last_sequence</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">UPDATE</span></span><span class="tooltiptext"><b>UPDATE</b> - Update rows</span></span> last_sequence</pre></td></tr>
+</tbody></table>
+  
+  
+  
+  
+  
+  
+  
+  
+
+
+<!------------------------------->
+
+<h2>Data Types</h2>
+
+<p>All built-in data types:</p><a name="datatypes_table_DATE"></a><p>DATE - Date (year, month and day)</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:6) */</span>
+<span class="token_kw">DATE</span></pre></td><td valign="top"><pre> 
+<span class="token_kw">DATE</span></pre></td></tr>
+</tbody></table><a name="datatypes_table_ENUM"></a><p>ENUM - List of values</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:3) */</span>
+<span class="token_ok">ENUM</span><span class="token_error">(</span><span class="token_error"><span class="token_str">'sequential'</span></span>, <span class="token_error"><span class="token_str">'department'</span></span>, <span class="token_error"><span class="token_str">'year'</span></span>, <span class="token_error"><span class="token_str">'location'</span></span><span class="token_error">)</span></pre></td><td valign="top"><pre> 
+<span class="token_ok">VARCHAR(30) </span><span class="token_ok">CHECK ( IN </span><span class="token_error">(</span><span class="token_error"><span class="token_str">'sequential'</span></span>, <span class="token_error"><span class="token_str">'department'</span></span>, <span class="token_error"><span class="token_str">'year'</span></span>, <span class="token_error"><span class="token_str">'location'</span></span><span class="token_error">)</span><span class="token_ok">)</span></pre></td></tr>
+</tbody></table><a name="datatypes_table_INT"></a><p>INT - Integer number</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:4) */</span>
+<span class="token_kw">INT</span></pre></td><td valign="top"><pre> 
+<span class="token_kw">INT</span></pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:5) */</span>
+<span class="token_kw">INT</span></pre></td><td valign="top"><pre> 
+<span class="token_kw">INT</span></pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:10) */</span>
+<span class="token_kw">INT</span></pre></td><td valign="top"><pre> 
+<span class="token_kw">INT</span></pre></td></tr>
+</tbody></table><a name="datatypes_table_VARCHAR"></a><p>VARCHAR - Variable-length string</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:2) */</span>
+<span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)</pre></td><td valign="top"><pre> 
+<span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:7) */</span>
+<span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>)</pre></td><td valign="top"><pre> 
+<span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>)</pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:11) */</span>
+<span class="token_kw">VARCHAR</span>(<span class="token_num">20</span>)</pre></td><td valign="top"><pre> 
+<span class="token_kw">VARCHAR</span>(<span class="token_num">20</span>)</pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:12) */</span>
+<span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>)</pre></td><td valign="top"><pre> 
+<span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>)</pre></td></tr>
+<tr><td valign="top">5</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:13) */</span>
+<span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>)</pre></td><td valign="top"><pre> 
+<span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>)</pre></td></tr>
+<tr><td valign="top">6</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:14) */</span>
+<span class="token_kw">VARCHAR</span>(<span class="token_num">4</span>)</pre></td><td valign="top"><pre> 
+<span class="token_kw">VARCHAR</span>(<span class="token_num">4</span>)</pre></td></tr>
+<tr><td valign="top">7</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:15) */</span>
+<span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>)</pre></td><td valign="top"><pre> 
+<span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>)</pre></td></tr>
+</tbody></table>
+  <p>Built-in data type details:</p><a name="datatype_dtl_table_VARCHAR(<=255)"></a><p>VARCHAR(<=255)</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmp_smitog1.sql:2</td><td><pre><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)</pre></td></tr>
+<tr><td>2</td><td>tmp_smitog1.sql:7</td><td><pre><span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>)</pre></td></tr>
+<tr><td>3</td><td>tmp_smitog1.sql:11</td><td><pre><span class="token_kw">VARCHAR</span>(<span class="token_num">20</span>)</pre></td></tr>
+<tr><td>4</td><td>tmp_smitog1.sql:12</td><td><pre><span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>)</pre></td></tr>
+<tr><td>5</td><td>tmp_smitog1.sql:13</td><td><pre><span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>)</pre></td></tr>
+<tr><td>6</td><td>tmp_smitog1.sql:14</td><td><pre><span class="token_kw">VARCHAR</span>(<span class="token_num">4</span>)</pre></td></tr>
+<tr><td>7</td><td>tmp_smitog1.sql:15</td><td><pre><span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>)</pre></td></tr>
+</table>
+  
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<h2>Functions</h2>
+
+<p>All built-in functions:</p><a name="builtin_func_table_CONCAT"></a><p>CONCAT - Concatenate strings</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:42) */</span>
+<span class="token_kw">CONCAT</span>(v_prefix, <span class="token_str">'-'</span>, v_department_code, <span class="token_str">'-'</span>, <span class="token_error"><span class="token_func">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>))</pre></td><td valign="top"><pre> 
+<span class="token_kw">CONCAT</span>(v_prefix, <span class="token_str">'-'</span>, v_department_code, <span class="token_str">'-'</span>, <span class="token_error"><span class="token_func">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>))</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:63) */</span>
+<span class="token_kw">CONCAT</span>(v_prefix, v_year_prefix, <span class="token_error"><span class="token_func">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>))</pre></td><td valign="top"><pre> 
+<span class="token_kw">CONCAT</span>(v_prefix, v_year_prefix, <span class="token_error"><span class="token_func">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>))</pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:79) */</span>
+<span class="token_kw">CONCAT</span>(v_prefix, <span class="token_str">'-'</span>, v_location_code, <span class="token_str">'-'</span>, <span class="token_error"><span class="token_func">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>))</pre></td><td valign="top"><pre> 
+<span class="token_kw">CONCAT</span>(v_prefix, <span class="token_str">'-'</span>, v_location_code, <span class="token_str">'-'</span>, <span class="token_error"><span class="token_func">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>))</pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:92) */</span>
+<span class="token_kw">CONCAT</span>(v_prefix, <span class="token_error"><span class="token_func">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>))</pre></td><td valign="top"><pre> 
+<span class="token_kw">CONCAT</span>(v_prefix, <span class="token_error"><span class="token_func">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>))</pre></td></tr>
+</tbody></table><a name="builtin_func_table_IFNULL"></a><p>IFNULL - Replace NULL value</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:61) */</span>
+<span class="token_error"><span class="token_kw">IFNULL</span></span>(department_code, <span class="token_str">''</span>)</pre></td><td valign="top"><pre> 
+<span class="token_error"><span class="token_kw">IFNULL</span></span>(department_code, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:61) */</span>
+<span class="token_error"><span class="token_kw">IFNULL</span></span>(v_department_code, <span class="token_str">''</span>)</pre></td><td valign="top"><pre> 
+<span class="token_error"><span class="token_kw">IFNULL</span></span>(v_department_code, <span class="token_str">''</span>)</pre></td></tr>
+</tbody></table><a name="builtin_func_table_LPAD"></a><p>LPAD - Pad the left-side of string</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:42) */</span>
+<span class="token_error"><span class="token_kw">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>)</pre></td><td valign="top"><pre> 
+<span class="token_error"><span class="token_kw">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>)</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:63) */</span>
+<span class="token_error"><span class="token_kw">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>)</pre></td><td valign="top"><pre> 
+<span class="token_error"><span class="token_kw">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>)</pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:79) */</span>
+<span class="token_error"><span class="token_kw">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>)</pre></td><td valign="top"><pre> 
+<span class="token_error"><span class="token_kw">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>)</pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:92) */</span>
+<span class="token_error"><span class="token_kw">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>)</pre></td><td valign="top"><pre> 
+<span class="token_error"><span class="token_kw">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>)</pre></td></tr>
+</tbody></table><a name="builtin_func_table_RIGHT"></a><p>RIGHT - Get n rightmost characters</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:45) */</span>
+<span class="token_error"><span class="token_kw">RIGHT</span></span>(<span class="token_warn"><span class="token_func">YEAR</span></span><span class="token_ok">(</span>p_joining_date), <span class="token_num">2</span>)</pre></td><td valign="top"><pre> 
+<span class="token_error"><span class="token_kw">RIGHT</span></span>(<span class="token_warn"><span class="token_func">EXTRACT(YEAR FROM </span></span>p_joining_date), <span class="token_num">2</span>)</pre></td></tr>
+</tbody></table><a name="builtin_func_table_YEAR"></a><p>YEAR - Extract year from datetime</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:45) */</span>
+<span class="token_warn"><span class="token_kw">YEAR</span></span><span class="token_ok">(</span>p_joining_date)</pre></td><td valign="top"><pre> 
+<span class="token_warn"><span class="token_kw">EXTRACT(YEAR FROM </span></span>p_joining_date)</pre></td></tr>
+</tbody></table>
+  
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<h2>Procedural Language Statements</h2>
+
+<p>All procedural SQL statements and constructs:</p><a name="pl_statements_DECLARE_VAR"></a><p>DECLARE VAR - Declare variable</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:10) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> v_sequence <span class="token_kw">INT</span> <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_num">1</span>;</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> v_sequence <span class="token_kw">INT</span> <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_num">1</span>;</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:11) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> v_prefix <span class="token_kw">VARCHAR</span>(<span class="token_num">20</span>) <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_str">'EMP'</span>;</pre></td><td valign="top"><pre> 
+</span> v_prefix <span class="token_kw">VARCHAR</span>(<span class="token_num">20</span>) <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_str">'EMP'</span>;</pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:12) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> v_department_code <span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>) <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_str">''</span>;</pre></td><td valign="top"><pre> 
+</span> v_department_code <span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>) <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_str">''</span>;</pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:13) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> v_location_code <span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>) <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_str">''</span>;</pre></td><td valign="top"><pre> 
+</span> v_location_code <span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>) <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_str">''</span>;</pre></td></tr>
+<tr><td valign="top">5</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:14) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> v_year_prefix <span class="token_kw">VARCHAR</span>(<span class="token_num">4</span>) <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_str">''</span>;</pre></td><td valign="top"><pre> 
+</span> v_year_prefix <span class="token_kw">VARCHAR</span>(<span class="token_num">4</span>) <span class="token_error"><span class="token_kw">DEFAULT</span></span> <span class="token_str">''</span>;</pre></td></tr>
+<tr><td valign="top">6</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:15) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> v_company_prefix <span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>);</pre></td><td valign="top"><pre> 
+</span> v_company_prefix <span class="token_kw">VARCHAR</span>(<span class="token_num">10</span>);</pre></td></tr>
+</tbody></table><a name="pl_statements_IF"></a><p>IF - IF statement</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:22) */</span>
+<span class="token_kw">IF</span> v_company_prefix <span class="token_kw">IS</span> <span class="token_kw">NOT</span> <span class="token_kw">NULL</span> <span class="token_kw">THEN</span>
+        <span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> v_prefix = v_company_prefix;
+    <span class="token_kw">END</span> <span class="token_kw">IF</span>;</pre></td><td valign="top"><pre> 
+<span class="token_kw">IF</span> v_company_prefix <span class="token_kw">IS</span> <span class="token_kw">NOT</span> <span class="token_kw">NULL</span> <span class="token_kw">THEN</span>
+        </span>v_prefix <span class="token_ok">:</span>= v_company_prefix;
+    <span class="token_kw">END</span> <span class="token_kw">IF</span>;</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:47) */</span>
+<span class="token_kw">IF</span> p_department_id <span class="token_kw">IS</span> <span class="token_kw">NOT</span> <span class="token_kw">NULL</span> <span class="token_kw">THEN</span>
+                <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> code <span class="token_kw">INTO</span> v_department_code <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> departments_temp <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> id = p_department_id;
+            <span class="token_kw">END</span> <span class="token_kw">IF</span>;</pre></td><td valign="top"><pre> 
+<span class="token_kw">IF</span> p_department_id <span class="token_kw">IS</span> <span class="token_kw">NOT</span> <span class="token_kw">NULL</span> <span class="token_kw">THEN</span>
+                <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> code <span class="token_kw">INTO</span> v_department_code <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> departments_temp <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> id = p_department_id;
+            <span class="token_kw">END</span> <span class="token_kw">IF</span>;</pre></td></tr>
+</tbody></table><a name="pl_statements_SET"></a><p>SET - Assign value</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:23) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> v_prefix = v_company_prefix</pre></td><td valign="top"><pre> 
+</span>v_prefix <span class="token_ok">:</span>= v_company_prefix</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:42) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> p_employee_id = <span class="token_func">CONCAT</span>(v_prefix, <span class="token_str">'-'</span>, v_department_code, <span class="token_str">'-'</span>, <span class="token_error"><span class="token_func">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>))</pre></td><td valign="top"><pre> 
+</span>p_employee_id <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(v_prefix, <span class="token_str">'-'</span>, v_department_code, <span class="token_str">'-'</span>, <span class="token_error"><span class="token_func">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>))</pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:45) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> v_year_prefix = <span class="token_error"><span class="token_func">RIGHT</span></span>(<span class="token_warn"><span class="token_func">YEAR</span></span><span class="token_ok">(</span>p_joining_date), <span class="token_num">2</span>)</pre></td><td valign="top"><pre> 
+</span>v_year_prefix <span class="token_ok">:</span>= <span class="token_error"><span class="token_func">RIGHT</span></span>(<span class="token_warn"><span class="token_func">EXTRACT(YEAR FROM </span></span>p_joining_date), <span class="token_num">2</span>)</pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:63) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> p_employee_id = <span class="token_func">CONCAT</span>(v_prefix, v_year_prefix, <span class="token_error"><span class="token_func">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>))</pre></td><td valign="top"><pre> 
+</span>p_employee_id <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(v_prefix, v_year_prefix, <span class="token_error"><span class="token_func">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>))</pre></td></tr>
+<tr><td valign="top">5</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:79) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> p_employee_id = <span class="token_func">CONCAT</span>(v_prefix, <span class="token_str">'-'</span>, v_location_code, <span class="token_str">'-'</span>, <span class="token_error"><span class="token_func">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>))</pre></td><td valign="top"><pre> 
+</span>p_employee_id <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(v_prefix, <span class="token_str">'-'</span>, v_location_code, <span class="token_str">'-'</span>, <span class="token_error"><span class="token_func">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>))</pre></td></tr>
+<tr><td valign="top">6</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:92) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> p_employee_id = <span class="token_func">CONCAT</span>(v_prefix, <span class="token_error"><span class="token_func">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>))</pre></td><td valign="top"><pre> 
+</span>p_employee_id <span class="token_ok">:</span>= <span class="token_func">CONCAT</span>(v_prefix, <span class="token_error"><span class="token_func">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>))</pre></td></tr>
+</tbody></table><a name="pl_statements_SET_issues"></a><p>SET - Assign value - Issues</p><table class="snippet_tab"><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmp_smitog1.sql:42</td><td><pre><span class="token_error"><span class="token_kw">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>)</pre></td></tr>
+<tr><td>2</td><td>tmp_smitog1.sql:63</td><td><pre><span class="token_error"><span class="token_kw">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>)</pre></td></tr>
+<tr><td>3</td><td>tmp_smitog1.sql:79</td><td><pre><span class="token_error"><span class="token_kw">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>)</pre></td></tr>
+<tr><td>4</td><td>tmp_smitog1.sql:92</td><td><pre><span class="token_error"><span class="token_kw">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>)</pre></td></tr>
+<tr><td>5</td><td>tmp_smitog1.sql:45</td><td><pre><span class="token_error"><span class="token_kw">RIGHT</span></span>(<span class="token_warn"><span class="token_func">YEAR</span></span><span class="token_ok">(</span>p_joining_date), <span class="token_num">2</span>)</pre></td></tr>
+</table>
+  
+  
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<a name="conversion_issues"></a>
+<h2>Conversion Issues</h2>
+
+<p>Conversion issues that require review:</p><a name="conversion_issues_ENUM"></a><p>ENUM - List of values</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmp_smitog1.sql:3</td><td><pre><span class="token_ok">ENUM</span><span class="token_error">(</span><span class="token_error"><span class="token_str">'sequential'</span></span>, <span class="token_error"><span class="token_str">'department'</span></span>, <span class="token_error"><span class="token_str">'year'</span></span>, <span class="token_error"><span class="token_str">'location'</span></span><span class="token_error">)</span></pre></td></tr>
+</table><a name="conversion_issues_IFNULL"></a><p>IFNULL - Replace NULL value</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmp_smitog1.sql:61</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(department_code, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>2</td><td>tmp_smitog1.sql:61</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(v_department_code, <span class="token_str">''</span>)</pre></td></tr>
+</table><a name="conversion_issues_LPAD"></a><p>LPAD - Pad the left-side of string</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmp_smitog1.sql:42</td><td><pre><span class="token_error"><span class="token_kw">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>)</pre></td></tr>
+<tr><td>2</td><td>tmp_smitog1.sql:63</td><td><pre><span class="token_error"><span class="token_kw">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>)</pre></td></tr>
+<tr><td>3</td><td>tmp_smitog1.sql:79</td><td><pre><span class="token_error"><span class="token_kw">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>)</pre></td></tr>
+<tr><td>4</td><td>tmp_smitog1.sql:92</td><td><pre><span class="token_error"><span class="token_kw">LPAD</span></span>(v_sequence, <span class="token_num">4</span>, <span class="token_str">'0'</span>)</pre></td></tr>
+</table><a name="conversion_issues_RIGHT"></a><p>RIGHT - Get n rightmost characters</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmp_smitog1.sql:45</td><td><pre><span class="token_error"><span class="token_kw">RIGHT</span></span>(<span class="token_warn"><span class="token_func">YEAR</span></span><span class="token_ok">(</span>p_joining_date), <span class="token_num">2</span>)</pre></td></tr>
+</table>
+
+
+<!------------------------------->
+
+<a name="conversion_warnings"></a>
+<h2>Conversion Warnings</h2>
+
+<p>Conversion warnings that require review (conversion can be ok but some functionality can be restricted):</p><a name="conversion_warnings_YEAR_-_Function"></a><p>YEAR - Function - Extract year from datetime</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmp_smitog1.sql:45) */</span>
+<span class="token_warn"><span class="token_kw">YEAR</span></span><span class="token_ok">(</span>p_joining_date)</pre></td><td valign="top"><pre> 
+<span class="token_warn"><span class="token_kw">EXTRACT(YEAR FROM </span></span>p_joining_date)</pre></td></tr>
+</tbody></table>
+
+
+<!------------------------------->
+
+<a name="conversion_syntax_errors"></a>
+<h2>Syntax Errors or Unexpected Tokens</h2>
+
+<p>Syntax errors or unexpected tokens in the input file(s):</p><a name="syntax_errors_unexpected_tokens_Unexpected_token:_ON"></a><p>Unexpected token: ON</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmp_smitog1.sql:34</td><td><pre><span class="token_error">ON</span> <span class="token_error">DUPLICATE</span> <span class="token_error">KEY</span></pre></td></tr>
+<tr><td>2</td><td>tmp_smitog1.sql:54</td><td><pre><span class="token_error">ON</span> <span class="token_error">DUPLICATE</span> <span class="token_error">KEY</span></pre></td></tr>
+<tr><td>3</td><td>tmp_smitog1.sql:71</td><td><pre><span class="token_error">ON</span> <span class="token_error">DUPLICATE</span> <span class="token_error">KEY</span></pre></td></tr>
+<tr><td>4</td><td>tmp_smitog1.sql:85</td><td><pre><span class="token_error">ON</span> <span class="token_error">DUPLICATE</span> <span class="token_error">KEY</span></pre></td></tr>
+</table>
+
+
+<!------------------------------->
+

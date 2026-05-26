@@ -1,0 +1,650 @@
+<style type="text/css">
+body { font-family: verdana; }
+h1 { font-family: trebuchet ms, verdana; font-size: 20px; color: #000000; border-bottom:1px solid grey; }
+h2 { font-family: trebuchet ms, verdana; font-size: 18px; color: #000000; border-bottom:1px solid grey; }
+p { font-size: 13px; }
+table { font-size: 13px; border: 1px solid; border-collapse:collapse; }
+.report_tab tr:hover td { background-color: #A4BBFE; }
+.snippet_tab { width:100%; table-layout:fixed; overflow-wrap:break-word; word-wrap: break-word; word-break: break-word; }
+.snippet_num_col { width:auto; min-width: 10px;}
+.snippet_col { width:48%; }
+th { background: #FFFFFF; padding: 0px 10px 0px 10px; border: 1px solid grey; }
+td { padding: 0px 10px 0px 10px; border: 1px solid grey; }
+.td_warn { background:yellow; }
+.td_error { background:lightpink; }
+a:link { text-decoration: none; color: #0000A0;}
+a:visited { text-decoration: none; color: #0000A0;}
+a:active { text-decoration: none; color: #0000A0;}
+a:hover { text-decoration: none; color: #800517;}
+pre { white-space: pre-wrap; } 
+.token_kw { color:blue }
+.token_str { color:green }
+.token_num { color:brown }
+.token_dtype { color:maroon  }
+.token_symb { color:darkblue }
+.token_comment { color:grey }
+.token_func { color:blue }
+.token_udf { color:#8B0000 }
+.token_ok { background-color:#E0FFD2 }
+.token_error { background-color:#FFCCCB }
+.token_warn { background-color:#FFF380 }
+
+.dotted-underline {
+  display: inline-block; /* Required for width control */
+  position: relative;
+  padding-bottom: 1px; /* Space for the underline */
+}
+
+.dotted-underline::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 25%; /* Underline covers 25% of text width */
+  border-bottom: 1px dotted #333; /* Adjust color/style */
+}
+
+.tooltip { position: relative; display: inline-block; cursor: pointer; }
+.tooltip .tooltiptext {
+  visibility: hidden;
+  background-color: #fff;
+  color: #555;
+  font-family: verdana;
+  font-size: 11px; 
+  border-style: ridge;
+  border-radius: 6px;
+  padding: 5px 5px;
+  position: absolute;
+  z-index: 1;
+  left: 100%;           /* tooltip is placed on the right without any padding */
+  white-space: normal;
+  top: 50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+  width: max-content;
+  margin-left: -10px;  /* tooltip sligthly overlaps on the right so we can easily go to link */
+  user-select: none;
+}
+.tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
+
+</style>
+
+<!------------------------------->
+
+<h2>Top-Level Statements by Type</h2>
+
+<p>Standalone top-level SQL statements by type excluding nested statements that appear inside other statements 
+(CREATE TABLE or INSERT inside CREATE PROCEDURE i.e.):</p>
+<a name="top_statements_by_type_table_Stored_Procedure"></a><p>Stored Procedure</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmptmw0j2m1.sql:1) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">CREATE</span></span></span><span class="tooltiptext"><b>CREATE</b> - Create procedure</span></span> <span class="token_ok">DEFINER</span><span class="token_ok">=</span><span class="token_ok">`JMTK`</span><span class="token_ok">@</span><span class="token_ok">`%`</span> <span class="token_kw">PROCEDURE</span> <span class="token_ok">`GET_AssetSensor_By_Pdid`</span>(
+P_PD_IDs <span class="token_kw">VARCHAR</span>(<span class="token_num">10000</span>),
+P_AdminId <span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>),
+P_UserId <span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>),
+P_ClientID <span class="token_kw">BIGINT</span><span class="token_ok">(</span><span class="token_ok"><span class="token_num">20</span></span><span class="token_ok">)</span>
+
+)
+<span class="token_ok"><span class="token_kw">BEGIN</span></span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_PD_IDs <span class="token_kw">VARCHAR</span>(<span class="token_num">10000</span>);
+<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+    <span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+    <span class="token_error"><span class="token_kw">END</span></span>;
+    
+	<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>, <span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@p2 = <span class="token_error">Message_TEXT</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName, Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'GET_AssetSensor_By_Pdid'</span>, @p2);
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">select</span></span><span class="tooltiptext"><b>select</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status","Please try again after sometime" <span class="token_kw">AS</span> " Message";
+	<span class="token_error"><span class="token_kw">END</span></span>;
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">DROP</span></span><span class="tooltiptext"><b>DROP</b> - Drop table</span></span> <span class="token_error"><span class="token_kw">TEMPORARY</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">TABLE</span></span><span class="tooltiptext"><b>TABLE</b> - Drop table</span></span> <span class="token_kw">IF</span> <span class="token_kw">EXISTS</span> PD_IDList;        
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">CREATE</span></span><span class="tooltiptext"><b>CREATE</b> - Create table</span></span> <span class="token_error">TEMPORARY</span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">TABLE</span></span><span class="tooltiptext"><b>TABLE</b> - Create table</span></span> PD_IDList (PD_ID <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>));
+		
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@i</span> = <span class="token_num">1</span>;
+
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> temp.length <span class="token_kw">INTO</span> @length <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> 
+		(<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span>
+				<span class="token_func">ROUND</span>(   
+					(
+						<span class="token_error"><span class="token_func">LENGTH</span></span>(dt.DATA)
+						- <span class="token_error"><span class="token_func">LENGTH</span></span>( <span class="token_func">REPLACE</span> (dt.DATA, ",", "") ) 
+					) / <span class="token_error"><span class="token_func">LENGTH</span></span>(",")        
+				)<span class="token_error">+</span><span class="token_num">1</span> <span class="token_kw">AS</span> length   
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> (<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> P_PD_IDs <span class="token_kw">AS</span> DATA) dt
+		) temp;        
+        
+	<span class="token_kw">WHILE</span>(<span class="token_ok">@i</span> &lt;= @length) <span class="token_ok"><span class="token_kw">DO</span></span>
+		<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">SET</span></span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_PD_IDs = (<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Assign value</span></span> <span class="token_udf">Fn_Split</span>(P_PD_IDs,<span class="token_str">','</span>,<span class="token_ok">@i</span>));
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> PD_IDList(PD_ID) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (V_PD_IDs);
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@i</span> = <span class="token_ok">@i</span> <span class="token_error">+</span> <span class="token_num">1</span>;
+    <span class="token_kw">END</span> <span class="token_ok"><span class="token_kw">WHILE</span></span>;
+    
+
+  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> A.ASV_ID,A.PinId, A.PD_ID,A.SensorType <span class="token_kw">AS</span> SensorTypevalue, A.IMEI, A.ThresholdLow, A.ThresholdHigh,
+  A.SensorID <span class="token_kw">AS</span> SensorIDValue ,A.PollingFrequency , A.SensorPinType <span class="token_kw">AS</span> SensorPinTypeValue ,L2.Descr <span class="token_kw">AS</span> SensorPinType,A.RegNo,
+  A.AlertThresholdMin ,A.AlertThresholdMax ,A.AlertTDuration ,A.SensorLocation <span class="token_kw">AS</span> SensorLocationType,L3.Descr <span class="token_kw">AS</span> SensorLocation,A.AckStatus,
+  A.IsMobilizer,A.Mobilized,A.AlertThresholdVoltageMin,A.AlertThresholdVoltageMax
+  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> AssetSensor_V3 A
+  <span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> LookUpTypeValue L2 <span class="token_kw">ON</span> L2.TypeValue = A.SensorPinType <span class="token_kw">AND</span> L2.LookupType = <span class="token_str">'SPTYS'</span>  
+  <span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> LookUpTypeValue L3 <span class="token_kw">ON</span> L3.TypeValue = A.SensorLocation <span class="token_kw">AND</span> L3.LookupType = <span class="token_str">'TMPSL'</span>  
+  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> A.AdminId = P_AdminId <span class="token_kw">AND</span> 
+  A.ClientID = P_ClientID 
+  
+  <span class="token_kw">AND</span> A.IMEI <span class="token_kw">IN</span> ( <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> IMEI <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> AssetSensor_V3 <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> PD_ID <span class="token_kw">IN</span> (<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> PD_ID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> PD_IDList));
+    
+    
+<span class="token_kw">END</span></pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">CREATE OR REPLACE</span></span></span><span class="tooltiptext"><b>CREATE</b> - Create procedure</span></span>  <span class="token_kw">PROCEDURE</span> <span class="token_ok">GET_AssetSensor_By_Pdid</span>(
+P_PD_IDs <span class="token_kw">VARCHAR</span>(<span class="token_num">10000</span>),
+P_AdminId <span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>),
+P_UserId <span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>),
+P_ClientID <span class="token_kw">BIGINT</span><span class="token_ok">, </span><span class="token_kw"><span class="token_ok">IN OUT </span></span><span class="token_ok">cur</span><span class="token_kw"><span class="token_ok"> REFCURSOR</span></span>
+
+)
+<span class="token_kw"><span class="token_ok">AS $$
+</span></span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_PD_IDs <span class="token_kw">VARCHAR</span>(<span class="token_num">10000</span>);<span class="token_ok">
+v_handler_invoked TEXT;
+v_i TEXT;
+</span><span class="token_ok">
+</span><span class="token_kw"><span class="token_ok">BEGIN</span></span>
+<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+    <span class="token_error"><span class="token_kw">BEGIN</span></span>
+	</span><span class="token_ok">v_handler_invoked</span> <span class="token_ok">:</span>= <span class="token_num">1</span>;
+    <span class="token_error"><span class="token_kw">END</span></span>;
+    
+	<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>, <span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@p2 = <span class="token_error">Message_TEXT</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName, Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'GET_AssetSensor_By_Pdid'</span>, @p2);
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">select</span></span><span class="tooltiptext"><b>select</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status","Please try again after sometime" <span class="token_kw">AS</span> " Message";
+	<span class="token_error"><span class="token_kw">END</span></span>;
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">DROP</span></span><span class="tooltiptext"><b>DROP</b> - Drop table</span></span> <span class="token_error"><span class="token_kw">TEMPORARY</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">TABLE</span></span><span class="tooltiptext"><b>TABLE</b> - Drop table</span></span> <span class="token_kw">IF</span> <span class="token_kw">EXISTS</span> PD_IDList;        
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">CREATE</span></span><span class="tooltiptext"><b>CREATE</b> - Create table</span></span> <span class="token_error">TEMPORARY</span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">TABLE</span></span><span class="tooltiptext"><b>TABLE</b> - Create table</span></span> PD_IDList (PD_ID <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>));
+		
+	</span><span class="token_ok">v_i</span> <span class="token_ok">:</span>= <span class="token_num">1</span>;
+
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> temp.length <span class="token_kw">INTO</span> @length <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> 
+		(<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span>
+				<span class="token_func">ROUND</span>(   
+					(
+						<span class="token_error"><span class="token_func">LENGTH</span></span>(dt.DATA)
+						- <span class="token_error"><span class="token_func">LENGTH</span></span>( <span class="token_func">REPLACE</span> (dt.DATA, ",", "") ) 
+					) / <span class="token_error"><span class="token_func">LENGTH</span></span>(",")        
+				)<span class="token_error">+</span><span class="token_num">1</span> <span class="token_kw">AS</span> length   
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> (<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> P_PD_IDs <span class="token_kw">AS</span> DATA) dt
+		) temp;        
+        
+	<span class="token_kw">WHILE</span>(<span class="token_ok">v_i</span> &lt;= @length) <span class="token_ok"><span class="token_kw">LOOP</span></span>
+		</span>V_PD_IDs <span class="token_ok">:</span>= (<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Assign value</span></span> <span class="token_udf">Fn_Split</span>(P_PD_IDs,<span class="token_str">','</span>,<span class="token_ok">v_i</span>));
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> PD_IDList(PD_ID) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (V_PD_IDs);
+	</span><span class="token_ok">v_i</span> <span class="token_ok">:</span>= <span class="token_ok">v_i</span> <span class="token_error">+</span> <span class="token_num">1</span>;
+    <span class="token_kw">END</span> <span class="token_ok"><span class="token_kw">LOOP</span></span>;
+    
+
+  <span class="token_kw"><span class="token_ok">OPEN cur FOR </span></span><span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> A.ASV_ID,A.PinId, A.PD_ID,A.SensorType <span class="token_kw">AS</span> SensorTypevalue, A.IMEI, A.ThresholdLow, A.ThresholdHigh,
+  A.SensorID <span class="token_kw">AS</span> SensorIDValue ,A.PollingFrequency , A.SensorPinType <span class="token_kw">AS</span> SensorPinTypeValue ,L2.Descr <span class="token_kw">AS</span> SensorPinType,A.RegNo,
+  A.AlertThresholdMin ,A.AlertThresholdMax ,A.AlertTDuration ,A.SensorLocation <span class="token_kw">AS</span> SensorLocationType,L3.Descr <span class="token_kw">AS</span> SensorLocation,A.AckStatus,
+  A.IsMobilizer,A.Mobilized,A.AlertThresholdVoltageMin,A.AlertThresholdVoltageMax
+  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> AssetSensor_V3 A
+  <span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> LookUpTypeValue L2 <span class="token_kw">ON</span> L2.TypeValue = A.SensorPinType <span class="token_kw">AND</span> L2.LookupType = <span class="token_str">'SPTYS'</span>  
+  <span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> LookUpTypeValue L3 <span class="token_kw">ON</span> L3.TypeValue = A.SensorLocation <span class="token_kw">AND</span> L3.LookupType = <span class="token_str">'TMPSL'</span>  
+  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> A.AdminId = P_AdminId <span class="token_kw">AND</span> 
+  A.ClientID = P_ClientID 
+  
+  <span class="token_kw">AND</span> A.IMEI <span class="token_kw">IN</span> ( <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> IMEI <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> AssetSensor_V3 <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> PD_ID <span class="token_kw">IN</span> (<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> PD_ID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> PD_IDList));
+    
+    
+<span class="token_kw">END</span><span class="token_kw"><span class="token_ok">;</span></span><span class="token_ok">
+</span><span class="token_kw"><span class="token_ok">$$ LANGUAGE</span></span><span class="token_kw"><span class="token_ok"> plpgsql;</span></span></pre></td></tr>
+</tbody></table><a name="top_statements_by_type_table_Stored_Procedure_issues"></a><p>Stored Procedure - Issues</p><table class="snippet_tab"><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmptmw0j2m1.sql:10</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+    <span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+    <span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td>2</td><td>tmptmw0j2m1.sql:15</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>, <span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@p2 = <span class="token_error">Message_TEXT</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName, Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'GET_AssetSensor_By_Pdid'</span>, @p2);
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">select</span></span><span class="tooltiptext"><b>select</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status","Please try again after sometime" <span class="token_kw">AS</span> " Message";
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td>3</td><td>tmptmw0j2m1.sql:32</td><td><pre><span class="token_error"><span class="token_kw">LENGTH</span></span>(dt.DATA)</pre></td></tr>
+<tr><td>4</td><td>tmptmw0j2m1.sql:33</td><td><pre><span class="token_error"><span class="token_kw">LENGTH</span></span>( <span class="token_func">REPLACE</span> (dt.DATA, ",", "") )</pre></td></tr>
+<tr><td>5</td><td>tmptmw0j2m1.sql:34</td><td><pre><span class="token_error"><span class="token_kw">LENGTH</span></span>(",")</pre></td></tr>
+<tr><td>6</td><td>tmptmw0j2m1.sql:39</td><td><pre><span class="token_kw">WHILE</span>(<span class="token_ok">@i</span> &lt;= @length) <span class="token_ok"><span class="token_kw">DO</span></span>
+		<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">SET</span></span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_PD_IDs = (<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Assign value</span></span> <span class="token_udf">Fn_Split</span>(P_PD_IDs,<span class="token_str">','</span>,<span class="token_ok">@i</span>));
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> PD_IDList(PD_ID) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (V_PD_IDs);
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@i</span> = <span class="token_ok">@i</span> <span class="token_error">+</span> <span class="token_num">1</span>;
+    <span class="token_kw">END</span> <span class="token_ok"><span class="token_kw">WHILE</span></span></pre></td></tr>
+</table>
+
+
+<!------------------------------->
+
+<h2>All SQL Statements</h2>
+
+<p>Note that some statements can be nested within others (CREATE TABLE or INSERT inside CREATE PROCEDURE i.e. so issues, lines and other metrics cannot be summed): </p>
+<a name="statements_table_CREATE_PROCEDURE"></a><p>CREATE PROCEDURE - Create procedure</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmptmw0j2m1.sql:1) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">CREATE</span></span></span><span class="tooltiptext"><b>CREATE</b> - Create procedure</span></span> <span class="token_ok">DEFINER</span><span class="token_ok">=</span><span class="token_ok">`JMTK`</span><span class="token_ok">@</span><span class="token_ok">`%`</span> <span class="token_kw">PROCEDURE</span> <span class="token_ok">`GET_AssetSensor_By_Pdid`</span>(
+P_PD_IDs <span class="token_kw">VARCHAR</span>(<span class="token_num">10000</span>),
+P_AdminId <span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>),
+P_UserId <span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>),
+P_ClientID <span class="token_kw">BIGINT</span><span class="token_ok">(</span><span class="token_ok"><span class="token_num">20</span></span><span class="token_ok">)</span>
+
+)
+<span class="token_ok"><span class="token_kw">BEGIN</span></span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_PD_IDs <span class="token_kw">VARCHAR</span>(<span class="token_num">10000</span>);
+<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+    <span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+    <span class="token_error"><span class="token_kw">END</span></span>;
+    
+	<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>, <span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@p2 = <span class="token_error">Message_TEXT</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName, Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'GET_AssetSensor_By_Pdid'</span>, @p2);
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">select</span></span><span class="tooltiptext"><b>select</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status","Please try again after sometime" <span class="token_kw">AS</span> " Message";
+	<span class="token_error"><span class="token_kw">END</span></span>;
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">DROP</span></span><span class="tooltiptext"><b>DROP</b> - Drop table</span></span> <span class="token_error"><span class="token_kw">TEMPORARY</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">TABLE</span></span><span class="tooltiptext"><b>TABLE</b> - Drop table</span></span> <span class="token_kw">IF</span> <span class="token_kw">EXISTS</span> PD_IDList;        
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">CREATE</span></span><span class="tooltiptext"><b>CREATE</b> - Create table</span></span> <span class="token_error">TEMPORARY</span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">TABLE</span></span><span class="tooltiptext"><b>TABLE</b> - Create table</span></span> PD_IDList (PD_ID <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>));
+		
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@i</span> = <span class="token_num">1</span>;
+
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> temp.length <span class="token_kw">INTO</span> @length <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> 
+		(<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span>
+				<span class="token_func">ROUND</span>(   
+					(
+						<span class="token_error"><span class="token_func">LENGTH</span></span>(dt.DATA)
+						- <span class="token_error"><span class="token_func">LENGTH</span></span>( <span class="token_func">REPLACE</span> (dt.DATA, ",", "") ) 
+					) / <span class="token_error"><span class="token_func">LENGTH</span></span>(",")        
+				)<span class="token_error">+</span><span class="token_num">1</span> <span class="token_kw">AS</span> length   
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> (<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> P_PD_IDs <span class="token_kw">AS</span> DATA) dt
+		) temp;        
+        
+	<span class="token_kw">WHILE</span>(<span class="token_ok">@i</span> &lt;= @length) <span class="token_ok"><span class="token_kw">DO</span></span>
+		<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">SET</span></span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_PD_IDs = (<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Assign value</span></span> <span class="token_udf">Fn_Split</span>(P_PD_IDs,<span class="token_str">','</span>,<span class="token_ok">@i</span>));
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> PD_IDList(PD_ID) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (V_PD_IDs);
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@i</span> = <span class="token_ok">@i</span> <span class="token_error">+</span> <span class="token_num">1</span>;
+    <span class="token_kw">END</span> <span class="token_ok"><span class="token_kw">WHILE</span></span>;
+    
+
+  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> A.ASV_ID,A.PinId, A.PD_ID,A.SensorType <span class="token_kw">AS</span> SensorTypevalue, A.IMEI, A.ThresholdLow, A.ThresholdHigh,
+  A.SensorID <span class="token_kw">AS</span> SensorIDValue ,A.PollingFrequency , A.SensorPinType <span class="token_kw">AS</span> SensorPinTypeValue ,L2.Descr <span class="token_kw">AS</span> SensorPinType,A.RegNo,
+  A.AlertThresholdMin ,A.AlertThresholdMax ,A.AlertTDuration ,A.SensorLocation <span class="token_kw">AS</span> SensorLocationType,L3.Descr <span class="token_kw">AS</span> SensorLocation,A.AckStatus,
+  A.IsMobilizer,A.Mobilized,A.AlertThresholdVoltageMin,A.AlertThresholdVoltageMax
+  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> AssetSensor_V3 A
+  <span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> LookUpTypeValue L2 <span class="token_kw">ON</span> L2.TypeValue = A.SensorPinType <span class="token_kw">AND</span> L2.LookupType = <span class="token_str">'SPTYS'</span>  
+  <span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> LookUpTypeValue L3 <span class="token_kw">ON</span> L3.TypeValue = A.SensorLocation <span class="token_kw">AND</span> L3.LookupType = <span class="token_str">'TMPSL'</span>  
+  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> A.AdminId = P_AdminId <span class="token_kw">AND</span> 
+  A.ClientID = P_ClientID 
+  
+  <span class="token_kw">AND</span> A.IMEI <span class="token_kw">IN</span> ( <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> IMEI <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> AssetSensor_V3 <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> PD_ID <span class="token_kw">IN</span> (<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> PD_ID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> PD_IDList));
+    
+    
+<span class="token_kw">END</span></pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">CREATE OR REPLACE</span></span></span><span class="tooltiptext"><b>CREATE</b> - Create procedure</span></span>  <span class="token_kw">PROCEDURE</span> <span class="token_ok">GET_AssetSensor_By_Pdid</span>(
+P_PD_IDs <span class="token_kw">VARCHAR</span>(<span class="token_num">10000</span>),
+P_AdminId <span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>),
+P_UserId <span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>),
+P_ClientID <span class="token_kw">BIGINT</span><span class="token_ok">, </span><span class="token_kw"><span class="token_ok">IN OUT </span></span><span class="token_ok">cur</span><span class="token_kw"><span class="token_ok"> REFCURSOR</span></span>
+
+)
+<span class="token_kw"><span class="token_ok">AS $$
+</span></span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_PD_IDs <span class="token_kw">VARCHAR</span>(<span class="token_num">10000</span>);<span class="token_ok">
+v_handler_invoked TEXT;
+v_i TEXT;
+</span><span class="token_ok">
+</span><span class="token_kw"><span class="token_ok">BEGIN</span></span>
+<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+    <span class="token_error"><span class="token_kw">BEGIN</span></span>
+	</span><span class="token_ok">v_handler_invoked</span> <span class="token_ok">:</span>= <span class="token_num">1</span>;
+    <span class="token_error"><span class="token_kw">END</span></span>;
+    
+	<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>, <span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@p2 = <span class="token_error">Message_TEXT</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName, Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'GET_AssetSensor_By_Pdid'</span>, @p2);
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">select</span></span><span class="tooltiptext"><b>select</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status","Please try again after sometime" <span class="token_kw">AS</span> " Message";
+	<span class="token_error"><span class="token_kw">END</span></span>;
+    <span class="tooltip"><span class="dotted-underline"><span class="token_kw">DROP</span></span><span class="tooltiptext"><b>DROP</b> - Drop table</span></span> <span class="token_error"><span class="token_kw">TEMPORARY</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">TABLE</span></span><span class="tooltiptext"><b>TABLE</b> - Drop table</span></span> <span class="token_kw">IF</span> <span class="token_kw">EXISTS</span> PD_IDList;        
+	<span class="tooltip"><span class="dotted-underline"><span class="token_kw">CREATE</span></span><span class="tooltiptext"><b>CREATE</b> - Create table</span></span> <span class="token_error">TEMPORARY</span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">TABLE</span></span><span class="tooltiptext"><b>TABLE</b> - Create table</span></span> PD_IDList (PD_ID <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>));
+		
+	</span><span class="token_ok">v_i</span> <span class="token_ok">:</span>= <span class="token_num">1</span>;
+
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> temp.length <span class="token_kw">INTO</span> @length <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> 
+		(<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span>
+				<span class="token_func">ROUND</span>(   
+					(
+						<span class="token_error"><span class="token_func">LENGTH</span></span>(dt.DATA)
+						- <span class="token_error"><span class="token_func">LENGTH</span></span>( <span class="token_func">REPLACE</span> (dt.DATA, ",", "") ) 
+					) / <span class="token_error"><span class="token_func">LENGTH</span></span>(",")        
+				)<span class="token_error">+</span><span class="token_num">1</span> <span class="token_kw">AS</span> length   
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> (<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> P_PD_IDs <span class="token_kw">AS</span> DATA) dt
+		) temp;        
+        
+	<span class="token_kw">WHILE</span>(<span class="token_ok">v_i</span> &lt;= @length) <span class="token_ok"><span class="token_kw">LOOP</span></span>
+		</span>V_PD_IDs <span class="token_ok">:</span>= (<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Assign value</span></span> <span class="token_udf">Fn_Split</span>(P_PD_IDs,<span class="token_str">','</span>,<span class="token_ok">v_i</span>));
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> PD_IDList(PD_ID) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (V_PD_IDs);
+	</span><span class="token_ok">v_i</span> <span class="token_ok">:</span>= <span class="token_ok">v_i</span> <span class="token_error">+</span> <span class="token_num">1</span>;
+    <span class="token_kw">END</span> <span class="token_ok"><span class="token_kw">LOOP</span></span>;
+    
+
+  <span class="token_kw"><span class="token_ok">OPEN cur FOR </span></span><span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> A.ASV_ID,A.PinId, A.PD_ID,A.SensorType <span class="token_kw">AS</span> SensorTypevalue, A.IMEI, A.ThresholdLow, A.ThresholdHigh,
+  A.SensorID <span class="token_kw">AS</span> SensorIDValue ,A.PollingFrequency , A.SensorPinType <span class="token_kw">AS</span> SensorPinTypeValue ,L2.Descr <span class="token_kw">AS</span> SensorPinType,A.RegNo,
+  A.AlertThresholdMin ,A.AlertThresholdMax ,A.AlertTDuration ,A.SensorLocation <span class="token_kw">AS</span> SensorLocationType,L3.Descr <span class="token_kw">AS</span> SensorLocation,A.AckStatus,
+  A.IsMobilizer,A.Mobilized,A.AlertThresholdVoltageMin,A.AlertThresholdVoltageMax
+  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> AssetSensor_V3 A
+  <span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> LookUpTypeValue L2 <span class="token_kw">ON</span> L2.TypeValue = A.SensorPinType <span class="token_kw">AND</span> L2.LookupType = <span class="token_str">'SPTYS'</span>  
+  <span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> LookUpTypeValue L3 <span class="token_kw">ON</span> L3.TypeValue = A.SensorLocation <span class="token_kw">AND</span> L3.LookupType = <span class="token_str">'TMPSL'</span>  
+  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> A.AdminId = P_AdminId <span class="token_kw">AND</span> 
+  A.ClientID = P_ClientID 
+  
+  <span class="token_kw">AND</span> A.IMEI <span class="token_kw">IN</span> ( <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> IMEI <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> AssetSensor_V3 <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> PD_ID <span class="token_kw">IN</span> (<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> PD_ID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> PD_IDList));
+    
+    
+<span class="token_kw">END</span><span class="token_kw"><span class="token_ok">;</span></span><span class="token_ok">
+</span><span class="token_kw"><span class="token_ok">$$ LANGUAGE</span></span><span class="token_kw"><span class="token_ok"> plpgsql;</span></span></pre></td></tr>
+</tbody></table><a name="statements_table_CREATE_PROCEDURE_issues"></a><p>CREATE PROCEDURE - Create procedure - Issues</p><table class="snippet_tab"><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmptmw0j2m1.sql:10</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+    <span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+    <span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td>2</td><td>tmptmw0j2m1.sql:15</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>, <span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@p2 = <span class="token_error">Message_TEXT</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName, Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'GET_AssetSensor_By_Pdid'</span>, @p2);
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">select</span></span><span class="tooltiptext"><b>select</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status","Please try again after sometime" <span class="token_kw">AS</span> " Message";
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td>3</td><td>tmptmw0j2m1.sql:32</td><td><pre><span class="token_error"><span class="token_kw">LENGTH</span></span>(dt.DATA)</pre></td></tr>
+<tr><td>4</td><td>tmptmw0j2m1.sql:33</td><td><pre><span class="token_error"><span class="token_kw">LENGTH</span></span>( <span class="token_func">REPLACE</span> (dt.DATA, ",", "") )</pre></td></tr>
+<tr><td>5</td><td>tmptmw0j2m1.sql:34</td><td><pre><span class="token_error"><span class="token_kw">LENGTH</span></span>(",")</pre></td></tr>
+<tr><td>6</td><td>tmptmw0j2m1.sql:39</td><td><pre><span class="token_kw">WHILE</span>(<span class="token_ok">@i</span> &lt;= @length) <span class="token_ok"><span class="token_kw">DO</span></span>
+		<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">SET</span></span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_PD_IDs = (<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Assign value</span></span> <span class="token_udf">Fn_Split</span>(P_PD_IDs,<span class="token_str">','</span>,<span class="token_ok">@i</span>));
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> PD_IDList(PD_ID) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (V_PD_IDs);
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@i</span> = <span class="token_ok">@i</span> <span class="token_error">+</span> <span class="token_num">1</span>;
+    <span class="token_kw">END</span> <span class="token_ok"><span class="token_kw">WHILE</span></span></pre></td></tr>
+</table><a name="statements_table_CREATE_TABLE"></a><p>CREATE TABLE - Create table</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmptmw0j2m1.sql:24) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">CREATE</span></span><span class="tooltiptext"><b>CREATE</b> - Create table</span></span> <span class="token_error">TEMPORARY</span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">TABLE</span></span><span class="tooltiptext"><b>TABLE</b> - Create table</span></span> PD_IDList (PD_ID <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>));</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">CREATE</span></span><span class="tooltiptext"><b>CREATE</b> - Create table</span></span> <span class="token_error">TEMPORARY</span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">TABLE</span></span><span class="tooltiptext"><b>TABLE</b> - Create table</span></span> PD_IDList (PD_ID <span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>));</pre></td></tr>
+</tbody></table><a name="statements_table_DROP_TABLE"></a><p>DROP TABLE - Drop table</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmptmw0j2m1.sql:23) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">DROP</span></span><span class="tooltiptext"><b>DROP</b> - Drop table</span></span> <span class="token_error"><span class="token_kw">TEMPORARY</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">TABLE</span></span><span class="tooltiptext"><b>TABLE</b> - Drop table</span></span> <span class="token_kw">IF</span> <span class="token_kw">EXISTS</span> PD_IDList</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">DROP</span></span><span class="tooltiptext"><b>DROP</b> - Drop table</span></span> <span class="token_error"><span class="token_kw">TEMPORARY</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">TABLE</span></span><span class="tooltiptext"><b>TABLE</b> - Drop table</span></span> <span class="token_kw">IF</span> <span class="token_kw">EXISTS</span> PD_IDList</pre></td></tr>
+</tbody></table><a name="statements_table_INSERT"></a><p>INSERT - Insert rows</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmptmw0j2m1.sql:20) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName, Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'GET_AssetSensor_By_Pdid'</span>, @p2);</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName, Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'GET_AssetSensor_By_Pdid'</span>, @p2);</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmptmw0j2m1.sql:41) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> PD_IDList(PD_ID) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (V_PD_IDs);</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> PD_IDList(PD_ID) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (V_PD_IDs);</pre></td></tr>
+</tbody></table><a name="statements_table_SELECT"></a><p>SELECT - Execute query</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmptmw0j2m1.sql:21) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">select</span></span><span class="tooltiptext"><b>select</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status","Please try again after sometime" <span class="token_kw">AS</span> " Message"</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">select</span></span><span class="tooltiptext"><b>select</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status","Please try again after sometime" <span class="token_kw">AS</span> " Message"</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmptmw0j2m1.sql:28) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> temp.length <span class="token_kw">INTO</span> @length <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> 
+		(<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span>
+				<span class="token_func">ROUND</span>(   
+					(
+						<span class="token_error"><span class="token_func">LENGTH</span></span>(dt.DATA)
+						- <span class="token_error"><span class="token_func">LENGTH</span></span>( <span class="token_func">REPLACE</span> (dt.DATA, ",", "") ) 
+					) / <span class="token_error"><span class="token_func">LENGTH</span></span>(",")        
+				)<span class="token_error">+</span><span class="token_num">1</span> <span class="token_kw">AS</span> length   
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> (<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> P_PD_IDs <span class="token_kw">AS</span> DATA) dt
+		) temp</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> temp.length <span class="token_kw">INTO</span> @length <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> 
+		(<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span>
+				<span class="token_func">ROUND</span>(   
+					(
+						<span class="token_error"><span class="token_func">LENGTH</span></span>(dt.DATA)
+						- <span class="token_error"><span class="token_func">LENGTH</span></span>( <span class="token_func">REPLACE</span> (dt.DATA, ",", "") ) 
+					) / <span class="token_error"><span class="token_func">LENGTH</span></span>(",")        
+				)<span class="token_error">+</span><span class="token_num">1</span> <span class="token_kw">AS</span> length   
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> (<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> P_PD_IDs <span class="token_kw">AS</span> DATA) dt
+		) temp</pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmptmw0j2m1.sql:46) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> A.ASV_ID,A.PinId, A.PD_ID,A.SensorType <span class="token_kw">AS</span> SensorTypevalue, A.IMEI, A.ThresholdLow, A.ThresholdHigh,
+  A.SensorID <span class="token_kw">AS</span> SensorIDValue ,A.PollingFrequency , A.SensorPinType <span class="token_kw">AS</span> SensorPinTypeValue ,L2.Descr <span class="token_kw">AS</span> SensorPinType,A.RegNo,
+  A.AlertThresholdMin ,A.AlertThresholdMax ,A.AlertTDuration ,A.SensorLocation <span class="token_kw">AS</span> SensorLocationType,L3.Descr <span class="token_kw">AS</span> SensorLocation,A.AckStatus,
+  A.IsMobilizer,A.Mobilized,A.AlertThresholdVoltageMin,A.AlertThresholdVoltageMax
+  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> AssetSensor_V3 A
+  <span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> LookUpTypeValue L2 <span class="token_kw">ON</span> L2.TypeValue = A.SensorPinType <span class="token_kw">AND</span> L2.LookupType = <span class="token_str">'SPTYS'</span>  
+  <span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> LookUpTypeValue L3 <span class="token_kw">ON</span> L3.TypeValue = A.SensorLocation <span class="token_kw">AND</span> L3.LookupType = <span class="token_str">'TMPSL'</span>  
+  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> A.AdminId = P_AdminId <span class="token_kw">AND</span> 
+  A.ClientID = P_ClientID 
+  
+  <span class="token_kw">AND</span> A.IMEI <span class="token_kw">IN</span> ( <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> IMEI <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> AssetSensor_V3 <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> PD_ID <span class="token_kw">IN</span> (<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> PD_ID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> PD_IDList))</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> A.ASV_ID,A.PinId, A.PD_ID,A.SensorType <span class="token_kw">AS</span> SensorTypevalue, A.IMEI, A.ThresholdLow, A.ThresholdHigh,
+  A.SensorID <span class="token_kw">AS</span> SensorIDValue ,A.PollingFrequency , A.SensorPinType <span class="token_kw">AS</span> SensorPinTypeValue ,L2.Descr <span class="token_kw">AS</span> SensorPinType,A.RegNo,
+  A.AlertThresholdMin ,A.AlertThresholdMax ,A.AlertTDuration ,A.SensorLocation <span class="token_kw">AS</span> SensorLocationType,L3.Descr <span class="token_kw">AS</span> SensorLocation,A.AckStatus,
+  A.IsMobilizer,A.Mobilized,A.AlertThresholdVoltageMin,A.AlertThresholdVoltageMax
+  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> AssetSensor_V3 A
+  <span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> LookUpTypeValue L2 <span class="token_kw">ON</span> L2.TypeValue = A.SensorPinType <span class="token_kw">AND</span> L2.LookupType = <span class="token_str">'SPTYS'</span>  
+  <span class="token_kw">LEFT</span> <span class="token_kw">JOIN</span> LookUpTypeValue L3 <span class="token_kw">ON</span> L3.TypeValue = A.SensorLocation <span class="token_kw">AND</span> L3.LookupType = <span class="token_str">'TMPSL'</span>  
+  <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> A.AdminId = P_AdminId <span class="token_kw">AND</span> 
+  A.ClientID = P_ClientID 
+  
+  <span class="token_kw">AND</span> A.IMEI <span class="token_kw">IN</span> ( <span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> IMEI <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> AssetSensor_V3 <span class="tooltip"><span class="dotted-underline"><span class="token_kw">WHERE</span></span><span class="tooltiptext"><b>WHERE</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> PD_ID <span class="token_kw">IN</span> (<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> PD_ID <span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> PD_IDList))</pre></td></tr>
+</tbody></table><a name="statements_table_SELECT_issues"></a><p>SELECT - Execute query - Issues</p><table class="snippet_tab"><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmptmw0j2m1.sql:32</td><td><pre><span class="token_error"><span class="token_kw">LENGTH</span></span>(dt.DATA)</pre></td></tr>
+<tr><td>2</td><td>tmptmw0j2m1.sql:33</td><td><pre><span class="token_error"><span class="token_kw">LENGTH</span></span>( <span class="token_func">REPLACE</span> (dt.DATA, ",", "") )</pre></td></tr>
+<tr><td>3</td><td>tmptmw0j2m1.sql:34</td><td><pre><span class="token_error"><span class="token_kw">LENGTH</span></span>(",")</pre></td></tr>
+</table>
+  
+  
+  
+  
+  <p>SELECT statements details:</p><a name="select_stmt_table_SELECT"></a><p>SELECT - Subquery in SELECT statement</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmptmw0j2m1.sql:36) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> P_PD_IDs <span class="token_kw">AS</span> DATA</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> P_PD_IDs <span class="token_kw">AS</span> DATA</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmptmw0j2m1.sql:29) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span>
+				<span class="token_func">ROUND</span>(   
+					(
+						<span class="token_error"><span class="token_func">LENGTH</span></span>(dt.DATA)
+						- <span class="token_error"><span class="token_func">LENGTH</span></span>( <span class="token_func">REPLACE</span> (dt.DATA, ",", "") ) 
+					) / <span class="token_error"><span class="token_func">LENGTH</span></span>(",")        
+				)<span class="token_error">+</span><span class="token_num">1</span> <span class="token_kw">AS</span> length   
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> (<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> P_PD_IDs <span class="token_kw">AS</span> DATA) dt</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span>
+				<span class="token_func">ROUND</span>(   
+					(
+						<span class="token_error"><span class="token_func">LENGTH</span></span>(dt.DATA)
+						- <span class="token_error"><span class="token_func">LENGTH</span></span>( <span class="token_func">REPLACE</span> (dt.DATA, ",", "") ) 
+					) / <span class="token_error"><span class="token_func">LENGTH</span></span>(",")        
+				)<span class="token_error">+</span><span class="token_num">1</span> <span class="token_kw">AS</span> length   
+			<span class="tooltip"><span class="dotted-underline"><span class="token_kw">FROM</span></span><span class="tooltiptext"><b>FROM</b> - Subquery in SELECT statement</span></span> (<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in SELECT statement</span></span> P_PD_IDs <span class="token_kw">AS</span> DATA) dt</pre></td></tr>
+</tbody></table><a name="select_stmt_table_SELECT_issues"></a><p>SELECT - Subquery in SELECT statement - Issues</p><table class="snippet_tab"><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmptmw0j2m1.sql:32</td><td><pre><span class="token_error"><span class="token_kw">LENGTH</span></span>(dt.DATA)</pre></td></tr>
+<tr><td>2</td><td>tmptmw0j2m1.sql:33</td><td><pre><span class="token_error"><span class="token_kw">LENGTH</span></span>( <span class="token_func">REPLACE</span> (dt.DATA, ",", "") )</pre></td></tr>
+<tr><td>3</td><td>tmptmw0j2m1.sql:34</td><td><pre><span class="token_error"><span class="token_kw">LENGTH</span></span>(",")</pre></td></tr>
+</table>
+  
+  
+  
+
+
+<!------------------------------->
+
+<h2>Data Types</h2>
+
+<p>All built-in data types:</p><a name="datatypes_table_BIGINT"></a><p>BIGINT - 64-bit integer number</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody></tbody></table><a name="datatypes_table_VARCHAR"></a><p>VARCHAR - Variable-length string</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmptmw0j2m1.sql:2) */</span>
+<span class="token_kw">VARCHAR</span>(<span class="token_num">10000</span>)</pre></td><td valign="top"><pre> 
+<span class="token_kw">VARCHAR</span>(<span class="token_num">10000</span>)</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmptmw0j2m1.sql:3) */</span>
+<span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>)</pre></td><td valign="top"><pre> 
+<span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>)</pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmptmw0j2m1.sql:4) */</span>
+<span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>)</pre></td><td valign="top"><pre> 
+<span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>)</pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmptmw0j2m1.sql:9) */</span>
+<span class="token_kw">VARCHAR</span>(<span class="token_num">10000</span>)</pre></td><td valign="top"><pre> 
+<span class="token_kw">VARCHAR</span>(<span class="token_num">10000</span>)</pre></td></tr>
+<tr><td valign="top">5</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmptmw0j2m1.sql:24) */</span>
+<span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)</pre></td><td valign="top"><pre> 
+<span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)</pre></td></tr>
+</tbody></table>
+  <p>Built-in data type details:</p><a name="datatype_dtl_table_VARCHAR(<=255)"></a><p>VARCHAR(<=255)</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmptmw0j2m1.sql:3</td><td><pre><span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>)</pre></td></tr>
+<tr><td>2</td><td>tmptmw0j2m1.sql:4</td><td><pre><span class="token_kw">VARCHAR</span>(<span class="token_num">50</span>)</pre></td></tr>
+<tr><td>3</td><td>tmptmw0j2m1.sql:24</td><td><pre><span class="token_kw">VARCHAR</span>(<span class="token_num">100</span>)</pre></td></tr>
+</table><a name="datatype_dtl_table_VARCHAR(>255)"></a><p>VARCHAR(>255)</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmptmw0j2m1.sql:2</td><td><pre><span class="token_kw">VARCHAR</span>(<span class="token_num">10000</span>)</pre></td></tr>
+<tr><td>2</td><td>tmptmw0j2m1.sql:9</td><td><pre><span class="token_kw">VARCHAR</span>(<span class="token_num">10000</span>)</pre></td></tr>
+</table>
+  
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<h2>Functions</h2>
+
+<p>All built-in functions:</p><a name="builtin_func_table_LENGTH"></a><p>LENGTH - Get string length</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmptmw0j2m1.sql:32) */</span>
+<span class="token_error"><span class="token_kw">LENGTH</span></span>(dt.DATA)</pre></td><td valign="top"><pre> 
+<span class="token_error"><span class="token_kw">LENGTH</span></span>(dt.DATA)</pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmptmw0j2m1.sql:33) */</span>
+<span class="token_error"><span class="token_kw">LENGTH</span></span>( <span class="token_func">REPLACE</span> (dt.DATA, ",", "") )</pre></td><td valign="top"><pre> 
+<span class="token_error"><span class="token_kw">LENGTH</span></span>( <span class="token_func">REPLACE</span> (dt.DATA, ",", "") )</pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmptmw0j2m1.sql:34) */</span>
+<span class="token_error"><span class="token_kw">LENGTH</span></span>(",")</pre></td><td valign="top"><pre> 
+<span class="token_error"><span class="token_kw">LENGTH</span></span>(",")</pre></td></tr>
+</tbody></table><a name="builtin_func_table_REPLACE"></a><p>REPLACE - Replace substring</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmptmw0j2m1.sql:33) */</span>
+<span class="token_kw">REPLACE</span> (dt.DATA, ",", "")</pre></td><td valign="top"><pre> 
+<span class="token_kw">REPLACE</span> (dt.DATA, ",", "")</pre></td></tr>
+</tbody></table><a name="builtin_func_table_ROUND"></a><p>ROUND - Round to specified precision</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmptmw0j2m1.sql:30) */</span>
+<span class="token_kw">ROUND</span>(   
+					(
+						<span class="token_error"><span class="token_func">LENGTH</span></span>(dt.DATA)
+						- <span class="token_error"><span class="token_func">LENGTH</span></span>( <span class="token_func">REPLACE</span> (dt.DATA, ",", "") ) 
+					) / <span class="token_error"><span class="token_func">LENGTH</span></span>(",")        
+				)</pre></td><td valign="top"><pre> 
+<span class="token_kw">ROUND</span>(   
+					(
+						<span class="token_error"><span class="token_func">LENGTH</span></span>(dt.DATA)
+						- <span class="token_error"><span class="token_func">LENGTH</span></span>( <span class="token_func">REPLACE</span> (dt.DATA, ",", "") ) 
+					) / <span class="token_error"><span class="token_func">LENGTH</span></span>(",")        
+				)</pre></td></tr>
+</tbody></table>
+  
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<h2>Procedural Language Statements</h2>
+
+<p>All procedural SQL statements and constructs:</p><a name="pl_statements_DECLARE_HANDLER"></a><p>DECLARE HANDLER - Declare condition handler</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmptmw0j2m1.sql:10) */</span>
+<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+    <span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+    <span class="token_error"><span class="token_kw">END</span></span></pre></td><td valign="top"><pre> 
+<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+    <span class="token_error"><span class="token_kw">BEGIN</span></span>
+	</span><span class="token_ok">v_handler_invoked</span> <span class="token_ok">:</span>= <span class="token_num">1</span>;
+    <span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmptmw0j2m1.sql:15) */</span>
+<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>, <span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@p2 = <span class="token_error">Message_TEXT</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName, Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'GET_AssetSensor_By_Pdid'</span>, @p2);
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">select</span></span><span class="tooltiptext"><b>select</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status","Please try again after sometime" <span class="token_kw">AS</span> " Message";
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td><td valign="top"><pre> 
+<span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>, <span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@p2 = <span class="token_error">Message_TEXT</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName, Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'GET_AssetSensor_By_Pdid'</span>, @p2);
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">select</span></span><span class="tooltiptext"><b>select</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status","Please try again after sometime" <span class="token_kw">AS</span> " Message";
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+</tbody></table><a name="pl_statements_DECLARE_VAR"></a><p>DECLARE VAR - Declare variable</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmptmw0j2m1.sql:9) */</span>
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_PD_IDs <span class="token_kw">VARCHAR</span>(<span class="token_num">10000</span>);</pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="dotted-underline"><span class="token_kw">DECLARE</span></span><span class="tooltiptext"><b>DECLARE</b> - Declare variable</span></span> V_PD_IDs <span class="token_kw">VARCHAR</span>(<span class="token_num">10000</span>);</pre></td></tr>
+</tbody></table><a name="pl_statements_GET_DIAGNOSTICS"></a><p>GET DIAGNOSTICS - Get information</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmptmw0j2m1.sql:18) */</span>
+<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@p2 = <span class="token_error">Message_TEXT</span></pre></td><td valign="top"><pre> 
+<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@p2 = <span class="token_error">Message_TEXT</span></pre></td></tr>
+</tbody></table><a name="pl_statements_SET"></a><p>SET - Assign value</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmptmw0j2m1.sql:12) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span><span class="token_ok">v_handler_invoked</span> <span class="token_ok">:</span>= <span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmptmw0j2m1.sql:26) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@i</span> = <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span><span class="token_ok">v_i</span> <span class="token_ok">:</span>= <span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmptmw0j2m1.sql:40) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">SET</span></span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_PD_IDs = (<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Assign value</span></span> <span class="token_udf">Fn_Split</span>(P_PD_IDs,<span class="token_str">','</span>,<span class="token_ok">@i</span>))</pre></td><td valign="top"><pre> 
+</span>V_PD_IDs <span class="token_ok">:</span>= (<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Assign value</span></span> <span class="token_udf">Fn_Split</span>(P_PD_IDs,<span class="token_str">','</span>,<span class="token_ok">v_i</span>))</pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmptmw0j2m1.sql:42) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@i</span> = <span class="token_ok">@i</span> <span class="token_error">+</span> <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span><span class="token_ok">v_i</span> <span class="token_ok">:</span>= <span class="token_ok">v_i</span> <span class="token_error">+</span> <span class="token_num">1</span></pre></td></tr>
+</tbody></table><a name="pl_statements_WHILE"></a><p>WHILE - Execute loop</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmptmw0j2m1.sql:39) */</span>
+<span class="token_kw">WHILE</span>(<span class="token_ok">@i</span> &lt;= @length) <span class="token_ok"><span class="token_kw">DO</span></span>
+		<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">SET</span></span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_PD_IDs = (<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Assign value</span></span> <span class="token_udf">Fn_Split</span>(P_PD_IDs,<span class="token_str">','</span>,<span class="token_ok">@i</span>));
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> PD_IDList(PD_ID) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (V_PD_IDs);
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@i</span> = <span class="token_ok">@i</span> <span class="token_error">+</span> <span class="token_num">1</span>;
+    <span class="token_kw">END</span> <span class="token_ok"><span class="token_kw">WHILE</span></span></pre></td><td valign="top"><pre> 
+<span class="token_kw">WHILE</span>(<span class="token_ok">v_i</span> &lt;= @length) <span class="token_ok"><span class="token_kw">LOOP</span></span>
+		</span>V_PD_IDs <span class="token_ok">:</span>= (<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Assign value</span></span> <span class="token_udf">Fn_Split</span>(P_PD_IDs,<span class="token_str">','</span>,<span class="token_ok">v_i</span>));
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> PD_IDList(PD_ID) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (V_PD_IDs);
+	</span><span class="token_ok">v_i</span> <span class="token_ok">:</span>= <span class="token_ok">v_i</span> <span class="token_error">+</span> <span class="token_num">1</span>;
+    <span class="token_kw">END</span> <span class="token_ok"><span class="token_kw">LOOP</span></span></pre></td></tr>
+</tbody></table>
+  
+  
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<a name="conversion_issues"></a>
+<h2>Conversion Issues</h2>
+
+<p>Conversion issues that require review:</p><a name="conversion_issues_DECLARE_HANDLER"></a><p>DECLARE HANDLER - Declare condition handler</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmptmw0j2m1.sql:10</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+    <span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+    <span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td>2</td><td>tmptmw0j2m1.sql:15</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>, <span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@p2 = <span class="token_error">Message_TEXT</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName, Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'GET_AssetSensor_By_Pdid'</span>, @p2);
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">select</span></span><span class="tooltiptext"><b>select</b> - Execute query. <a href="https://www.sqlines.com/mysql-to-postgresql#select-statement" target="_blank">More...</a></span></span> <span class="token_num">500</span> <span class="token_kw">AS</span> "Status","Please try again after sometime" <span class="token_kw">AS</span> " Message";
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+</table><a name="conversion_issues_LENGTH"></a><p>LENGTH - Get string length</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmptmw0j2m1.sql:32</td><td><pre><span class="token_error"><span class="token_kw">LENGTH</span></span>(dt.DATA)</pre></td></tr>
+<tr><td>2</td><td>tmptmw0j2m1.sql:33</td><td><pre><span class="token_error"><span class="token_kw">LENGTH</span></span>( <span class="token_func">REPLACE</span> (dt.DATA, ",", "") )</pre></td></tr>
+<tr><td>3</td><td>tmptmw0j2m1.sql:34</td><td><pre><span class="token_error"><span class="token_kw">LENGTH</span></span>(",")</pre></td></tr>
+</table><a name="conversion_issues_WHILE"></a><p>WHILE - Execute loop</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmptmw0j2m1.sql:39</td><td><pre><span class="token_kw">WHILE</span>(<span class="token_ok">@i</span> &lt;= @length) <span class="token_ok"><span class="token_kw">DO</span></span>
+		<span class="tooltip"><span class="token_ok"><span class="dotted-underline"><span class="token_kw">SET</span></span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_PD_IDs = (<span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Assign value</span></span> <span class="token_udf">Fn_Split</span>(P_PD_IDs,<span class="token_str">','</span>,<span class="token_ok">@i</span>));
+        <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> PD_IDList(PD_ID) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span> (V_PD_IDs);
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@i</span> = <span class="token_ok">@i</span> <span class="token_error">+</span> <span class="token_num">1</span>;
+    <span class="token_kw">END</span> <span class="token_ok"><span class="token_kw">WHILE</span></span></pre></td></tr>
+</table>
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+

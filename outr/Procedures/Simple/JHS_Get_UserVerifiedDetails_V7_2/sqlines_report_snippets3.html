@@ -1,0 +1,228 @@
+<style type="text/css">
+body { font-family: verdana; }
+h1 { font-family: trebuchet ms, verdana; font-size: 20px; color: #000000; border-bottom:1px solid grey; }
+h2 { font-family: trebuchet ms, verdana; font-size: 18px; color: #000000; border-bottom:1px solid grey; }
+p { font-size: 13px; }
+table { font-size: 13px; border: 1px solid; border-collapse:collapse; }
+.report_tab tr:hover td { background-color: #A4BBFE; }
+.snippet_tab { width:100%; table-layout:fixed; overflow-wrap:break-word; word-wrap: break-word; word-break: break-word; }
+.snippet_num_col { width:auto; min-width: 10px;}
+.snippet_col { width:48%; }
+th { background: #FFFFFF; padding: 0px 10px 0px 10px; border: 1px solid grey; }
+td { padding: 0px 10px 0px 10px; border: 1px solid grey; }
+.td_warn { background:yellow; }
+.td_error { background:lightpink; }
+a:link { text-decoration: none; color: #0000A0;}
+a:visited { text-decoration: none; color: #0000A0;}
+a:active { text-decoration: none; color: #0000A0;}
+a:hover { text-decoration: none; color: #800517;}
+pre { white-space: pre-wrap; } 
+.token_kw { color:blue }
+.token_str { color:green }
+.token_num { color:brown }
+.token_dtype { color:maroon  }
+.token_symb { color:darkblue }
+.token_comment { color:grey }
+.token_func { color:blue }
+.token_udf { color:#8B0000 }
+.token_ok { background-color:#E0FFD2 }
+.token_error { background-color:#FFCCCB }
+.token_warn { background-color:#FFF380 }
+
+.dotted-underline {
+  display: inline-block; /* Required for width control */
+  position: relative;
+  padding-bottom: 1px; /* Space for the underline */
+}
+
+.dotted-underline::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 25%; /* Underline covers 25% of text width */
+  border-bottom: 1px dotted #333; /* Adjust color/style */
+}
+
+.tooltip { position: relative; display: inline-block; cursor: pointer; }
+.tooltip .tooltiptext {
+  visibility: hidden;
+  background-color: #fff;
+  color: #555;
+  font-family: verdana;
+  font-size: 11px; 
+  border-style: ridge;
+  border-radius: 6px;
+  padding: 5px 5px;
+  position: absolute;
+  z-index: 1;
+  left: 100%;           /* tooltip is placed on the right without any padding */
+  white-space: normal;
+  top: 50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+  width: max-content;
+  margin-left: -10px;  /* tooltip sligthly overlaps on the right so we can easily go to link */
+  user-select: none;
+}
+.tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
+
+</style><a name="pl_statements_SET"></a><p>SET - Assign value</p><table class="snippet_tab"><colgroup><col class="snippet_num_col"><col class="snippet_col"><col class="snippet_col"></colgroup><thead><tr><th></th><th>Source</th><th>Target</th></tr></thead><tbody><tr><td valign="top">1</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpo5149o7i.sql:40) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span></pre></td><td valign="top"><pre> 
+</span><span class="token_ok">v_handler_invoked</span> <span class="token_ok">:</span>= <span class="token_num">1</span></pre></td></tr>
+<tr><td valign="top">2</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpo5149o7i.sql:76) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_ActiveStatus = <span class="token_str">'1'</span></pre></td><td valign="top"><pre> 
+</span>V_ActiveStatus <span class="token_ok">:</span>= <span class="token_str">'1'</span></pre></td></tr>
+<tr><td valign="top">3</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpo5149o7i.sql:80) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_ActiveStatus = <span class="token_str">'0'</span></pre></td><td valign="top"><pre> 
+</span>V_ActiveStatus <span class="token_ok">:</span>= <span class="token_str">'0'</span></pre></td></tr>
+<tr><td valign="top">4</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpo5149o7i.sql:220) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_ActiveStatus = <span class="token_str">'1'</span></pre></td><td valign="top"><pre> 
+</span>V_ActiveStatus <span class="token_ok">:</span>= <span class="token_str">'1'</span></pre></td></tr>
+<tr><td valign="top">5</td><td valign="top"><pre><span class="token_comment">/* @SQLines(Filename - tmpo5149o7i.sql:224) */</span>
+<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> V_ActiveStatus = <span class="token_str">'0'</span></pre></td><td valign="top"><pre> 
+</span>V_ActiveStatus <span class="token_ok">:</span>= <span class="token_str">'0'</span></pre></td></tr>
+</tbody></table>
+  
+  
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<a name="conversion_issues"></a>
+<h2>Conversion Issues</h2>
+
+<p>Conversion issues that require review:</p><a name="conversion_issues_DATETIME"></a><p>DATETIME - Date and time with fraction</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpo5149o7i.sql:25</td><td><pre><span class="token_ok">DATETIME</span><span class="token_error">(</span><span class="token_error"><span class="token_num">3</span></span><span class="token_error">)</span></pre></td></tr>
+</table><a name="conversion_issues_DECLARE_HANDLER"></a><p>DECLARE HANDLER - Declare condition handler</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpo5149o7i.sql:38</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">CONTINUE</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">NOT</span> <span class="token_error"><span class="token_kw">FOUND</span></span>
+    <span class="token_error"><span class="token_kw">BEGIN</span></span>
+	<span class="tooltip"><span class="token_ok"><span class="dotted-underline">SET</span></span><span class="tooltiptext"><b>SET</b> - Assign value</span></span> <span class="token_ok">@handler_invoked</span> = <span class="token_num">1</span>;
+    <span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+<tr><td>2</td><td>tmpo5149o7i.sql:43</td><td><pre><span class="token_error"><span class="token_kw">DECLARE</span></span> <span class="token_error"><span class="token_kw">EXIT</span></span> <span class="token_error"><span class="token_kw">HANDLER</span></span> <span class="token_error"><span class="token_kw">FOR</span></span> <span class="token_error">SQLEXCEPTION</span>, <span class="token_error">SQLWARNING</span>
+	<span class="token_error"><span class="token_kw">BEGIN</span></span>
+		
+		<span class="tooltip"><span class="token_error"><span class="dotted-underline">GET</span></span><span class="tooltiptext"><b>GET</b> - Get information</span></span> <span class="token_error"><span class="token_kw">DIAGNOSTICS</span></span> <span class="token_error"><span class="token_kw">CONDITION</span></span> <span class="token_error"><span class="token_num">1</span></span>
+		@p2 = <span class="token_error">Message_TEXT</span>;
+		<span class="token_kw">ROLLBACK</span>;
+		<span class="tooltip"><span class="dotted-underline"><span class="token_kw">INSERT</span></span><span class="tooltiptext"><b>INSERT</b> - Insert rows</span></span> <span class="tooltip"><span class="dotted-underline"><span class="token_kw">INTO</span></span><span class="tooltiptext"><b>INTO</b> - Insert rows</span></span> ErrorMsg(StoredProcedureName, Error_Msg) <span class="tooltip"><span class="dotted-underline"><span class="token_kw">VALUES</span></span><span class="tooltiptext"><b>VALUES</b> - Insert rows</span></span>(<span class="token_str">'JHS_Get_UserVerifiedDetails_V7_2'</span>, @p2);
+	<span class="token_error"><span class="token_kw">END</span></span></pre></td></tr>
+</table><a name="conversion_issues_DOUBLE"></a><p>DOUBLE - Double precision floating-point number</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpo5149o7i.sql:31</td><td><pre><span class="token_kw">DOUBLE</span></pre></td></tr>
+</table><a name="conversion_issues_IFNULL"></a><p>IFNULL - Replace NULL value</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpo5149o7i.sql:57</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(User_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>2</td><td>tmpo5149o7i.sql:60</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(OTP_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>3</td><td>tmpo5149o7i.sql:62</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_User_Fail_Count, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>4</td><td>tmpo5149o7i.sql:64</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_OTP_Fail_Count, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>5</td><td>tmpo5149o7i.sql:92</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(C_ID, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>6</td><td>tmpo5149o7i.sql:93</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>7</td><td>tmpo5149o7i.sql:93</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>8</td><td>tmpo5149o7i.sql:94</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>9</td><td>tmpo5149o7i.sql:94</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>10</td><td>tmpo5149o7i.sql:96</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_Lat, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>11</td><td>tmpo5149o7i.sql:97</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_Lng, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>12</td><td>tmpo5149o7i.sql:114</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>13</td><td>tmpo5149o7i.sql:114</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>14</td><td>tmpo5149o7i.sql:115</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>15</td><td>tmpo5149o7i.sql:115</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>16</td><td>tmpo5149o7i.sql:116</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_Lat, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>17</td><td>tmpo5149o7i.sql:117</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_Lng, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>18</td><td>tmpo5149o7i.sql:137</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(Lat, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>19</td><td>tmpo5149o7i.sql:138</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(Lon, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>20</td><td>tmpo5149o7i.sql:141</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(A.ZoomLevel,<span class="token_num">12</span>)</pre></td></tr>
+<tr><td>21</td><td>tmpo5149o7i.sql:147</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(U.FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>22</td><td>tmpo5149o7i.sql:147</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(U.LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>23</td><td>tmpo5149o7i.sql:148</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(U.FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>24</td><td>tmpo5149o7i.sql:148</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(U.LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>25</td><td>tmpo5149o7i.sql:165</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>26</td><td>tmpo5149o7i.sql:165</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>27</td><td>tmpo5149o7i.sql:166</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>28</td><td>tmpo5149o7i.sql:166</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>29</td><td>tmpo5149o7i.sql:167</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_Lat, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>30</td><td>tmpo5149o7i.sql:168</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_Lng, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>31</td><td>tmpo5149o7i.sql:203</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(User_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>32</td><td>tmpo5149o7i.sql:206</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(OTP_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>33</td><td>tmpo5149o7i.sql:208</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_User_Fail_Count, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>34</td><td>tmpo5149o7i.sql:210</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_OTP_Fail_Count, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>35</td><td>tmpo5149o7i.sql:237</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(C_ID, <span class="token_num">0</span>)</pre></td></tr>
+<tr><td>36</td><td>tmpo5149o7i.sql:238</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>37</td><td>tmpo5149o7i.sql:238</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>38</td><td>tmpo5149o7i.sql:239</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>39</td><td>tmpo5149o7i.sql:239</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>40</td><td>tmpo5149o7i.sql:241</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_Lat, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>41</td><td>tmpo5149o7i.sql:242</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_Lng, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>42</td><td>tmpo5149o7i.sql:259</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>43</td><td>tmpo5149o7i.sql:259</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>44</td><td>tmpo5149o7i.sql:260</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>45</td><td>tmpo5149o7i.sql:260</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>46</td><td>tmpo5149o7i.sql:261</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_Lat, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>47</td><td>tmpo5149o7i.sql:262</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_Lng, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>48</td><td>tmpo5149o7i.sql:282</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(Lat, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>49</td><td>tmpo5149o7i.sql:283</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(Lon, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>50</td><td>tmpo5149o7i.sql:286</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(A.ZoomLevel,<span class="token_num">12</span>)</pre></td></tr>
+<tr><td>51</td><td>tmpo5149o7i.sql:292</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(U.FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>52</td><td>tmpo5149o7i.sql:292</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(U.LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>53</td><td>tmpo5149o7i.sql:293</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(U.FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>54</td><td>tmpo5149o7i.sql:293</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(U.LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>55</td><td>tmpo5149o7i.sql:310</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>56</td><td>tmpo5149o7i.sql:310</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>57</td><td>tmpo5149o7i.sql:311</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(FirstName, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>58</td><td>tmpo5149o7i.sql:311</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(LastName, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>59</td><td>tmpo5149o7i.sql:312</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_Lat, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>60</td><td>tmpo5149o7i.sql:313</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_Lng, <span class="token_str">''</span>)</pre></td></tr>
+<tr><td>61</td><td>tmpo5149o7i.sql:370</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_RoleID,<span class="token_str">''</span>)</pre></td></tr>
+<tr><td>62</td><td>tmpo5149o7i.sql:410</td><td><pre><span class="token_error"><span class="token_kw">IFNULL</span></span>(V_P_RoleID,<span class="token_str">''</span>)</pre></td></tr>
+</table><a name="conversion_issues_NOW"></a><p>NOW - Get current date and time</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpo5149o7i.sql:57</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>2</td><td>tmpo5149o7i.sql:57</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>3</td><td>tmpo5149o7i.sql:60</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>4</td><td>tmpo5149o7i.sql:60</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>5</td><td>tmpo5149o7i.sql:203</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>6</td><td>tmpo5149o7i.sql:203</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>7</td><td>tmpo5149o7i.sql:206</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>8</td><td>tmpo5149o7i.sql:206</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>()</pre></td></tr>
+<tr><td>9</td><td>tmpo5149o7i.sql:396</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>(</pre></td></tr>
+<tr><td>10</td><td>tmpo5149o7i.sql:414</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>(</pre></td></tr>
+<tr><td>11</td><td>tmpo5149o7i.sql:446</td><td><pre><span class="token_error"><span class="token_kw">NOW</span></span>(</pre></td></tr>
+</table><a name="conversion_issues_START_TRANSACTION"></a><p>START TRANSACTION - Start transaction</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpo5149o7i.sql:361</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>2</td><td>tmpo5149o7i.sql:394</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>3</td><td>tmpo5149o7i.sql:412</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+<tr><td>4</td><td>tmpo5149o7i.sql:444</td><td><pre><span class="token_error">START</span> <span class="token_error"><span class="token_kw">TRANSACTION</span></span>;</pre></td></tr>
+</table><a name="conversion_issues_TIMESTAMPDIFF"></a><p>TIMESTAMPDIFF</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpo5149o7i.sql:57</td><td><pre><span class="token_error"><span class="token_kw">TIMESTAMPDIFF</span></span>(MINUTE, <span class="token_error"><span class="token_func">IFNULL</span></span>(User_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>()), <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>2</td><td>tmpo5149o7i.sql:60</td><td><pre><span class="token_error"><span class="token_kw">TIMESTAMPDIFF</span></span>(MINUTE, <span class="token_error"><span class="token_func">IFNULL</span></span>(OTP_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>()), <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>3</td><td>tmpo5149o7i.sql:203</td><td><pre><span class="token_error"><span class="token_kw">TIMESTAMPDIFF</span></span>(MINUTE, <span class="token_error"><span class="token_func">IFNULL</span></span>(User_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>()), <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+<tr><td>4</td><td>tmpo5149o7i.sql:206</td><td><pre><span class="token_error"><span class="token_kw">TIMESTAMPDIFF</span></span>(MINUTE, <span class="token_error"><span class="token_func">IFNULL</span></span>(OTP_Auth_Time, <span class="token_error"><span class="token_func">NOW</span></span>()), <span class="token_error"><span class="token_func">NOW</span></span>())</pre></td></tr>
+</table>
+
+
+<!------------------------------->
+
+
+<!------------------------------->
+
+<a name="conversion_syntax_errors"></a>
+<h2>Syntax Errors or Unexpected Tokens</h2>
+
+<p>Syntax errors or unexpected tokens in the input file(s):</p><a name="syntax_errors_unexpected_tokens_Unexpected_token:_F.ModuleID"></a><p>Unexpected token: F.ModuleID</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpo5149o7i.sql:396</td><td><pre><span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in INSERT statement</span></span> <span class="token_kw">DISTINCT</span> F.FeatureID,F.FeatureName,V_C_ID <span class="token_kw">AS</span> C_ID,<span class="token_num">0</span> <span class="token_kw">AS</span> "FView",<span class="token_num">0</span> <span class="token_kw">AS</span> "FCreate",<span class="token_num">0</span> <span class="token_kw">AS</span> "FUpdate",<span class="token_num">0</span> <span class="token_kw">AS</span> "FDelete",<span class="token_error"><span class="token_func">NOW</span></span>(3<span class="token_error">)</span><span class="token_error">,</span><span class="token_error">F.ModuleID</span><span class="token_error">,</span></pre></td></tr>
+<tr><td>2</td><td>tmpo5149o7i.sql:414</td><td><pre><span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in INSERT statement</span></span> <span class="token_kw">DISTINCT</span> F.FeatureID,F.FeatureName,V_C_ID <span class="token_kw">AS</span> C_ID,<span class="token_num">0</span> <span class="token_kw">AS</span> "FView",<span class="token_num">0</span> <span class="token_kw">AS</span> "FCreate",<span class="token_num">0</span> <span class="token_kw">AS</span> "FUpdate",<span class="token_num">0</span> <span class="token_kw">AS</span> "FDelete",<span class="token_error"><span class="token_func">NOW</span></span>(3<span class="token_error">)</span><span class="token_error">,</span><span class="token_error">F.ModuleID</span><span class="token_error">,</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_F.SeqNo"></a><p>Unexpected token: F.SeqNo</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpo5149o7i.sql:399</td><td><pre><span class="token_error"><span class="token_kw">THEN</span></span> <span class="token_num">1</span> <span class="token_error"><span class="token_kw">ELSE</span></span> <span class="token_num">0</span> <span class="token_error"><span class="token_kw">END</span></span><span class="token_error">,</span><span class="token_error">F.SeqNo</span></pre></td></tr>
+<tr><td>2</td><td>tmpo5149o7i.sql:417</td><td><pre><span class="token_error"><span class="token_kw">THEN</span></span> <span class="token_num">1</span> <span class="token_error"><span class="token_kw">ELSE</span></span> <span class="token_num">0</span> <span class="token_error"><span class="token_kw">END</span></span><span class="token_error">,</span><span class="token_error">F.SeqNo</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_FROM"></a><p>Unexpected token: FROM</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpo5149o7i.sql:400</td><td><pre><span class="token_error">FROM</span> <span class="token_error">Feature</span></pre></td></tr>
+<tr><td>2</td><td>tmpo5149o7i.sql:418</td><td><pre><span class="token_error">FROM</span> <span class="token_error">Feature</span></pre></td></tr>
+<tr><td>3</td><td>tmpo5149o7i.sql:446</td><td><pre><span class="tooltip"><span class="dotted-underline"><span class="token_kw">SELECT</span></span><span class="tooltiptext"><b>SELECT</b> - Subquery in INSERT statement</span></span> PropertyID,PropertyName,V_C_ID,<span class="token_kw">CASE</span> <span class="token_kw">WHEN</span> PropertyName = <span class="token_str">'SSUD'</span> <span class="token_kw">THEN</span> <span class="token_str">'1'</span> <span class="token_kw">ELSE</span> <span class="token_str">'0'</span> <span class="token_kw">END</span> <span class="token_kw">AS</span> IsAccess,<span class="token_error"><span class="token_func">NOW</span></span>(3<span class="token_error">)</span> <span class="token_error">FROM</span> <span class="token_error">FeatureAvalability</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_INNER"></a><p>Unexpected token: INNER</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpo5149o7i.sql:401</td><td><pre><span class="token_error">INNER</span> <span class="token_error">JOIN</span></pre></td></tr>
+<tr><td>2</td><td>tmpo5149o7i.sql:402</td><td><pre><span class="token_error">INNER</span> <span class="token_error">JOIN</span></pre></td></tr>
+<tr><td>3</td><td>tmpo5149o7i.sql:419</td><td><pre><span class="token_error">INNER</span> <span class="token_error">JOIN</span></pre></td></tr>
+<tr><td>4</td><td>tmpo5149o7i.sql:420</td><td><pre><span class="token_error">INNER</span> <span class="token_error">JOIN</span></pre></td></tr>
+<tr><td>5</td><td>tmpo5149o7i.sql:421</td><td><pre><span class="token_error">INNER</span> <span class="token_error">JOIN</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_M.ModuleName"></a><p>Unexpected token: M.ModuleName</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpo5149o7i.sql:397</td><td><pre><span class="token_error">M.ModuleName</span><span class="token_error">,</span></pre></td></tr>
+<tr><td>2</td><td>tmpo5149o7i.sql:415</td><td><pre><span class="token_error">M.ModuleName</span><span class="token_error">,</span></pre></td></tr>
+</table><a name="syntax_errors_unexpected_tokens_Unexpected_token:_WHERE"></a><p>Unexpected token: WHERE</p><table><th></th><th>Filename:line</th><th>Source Code Snippet</th><tr><td>1</td><td>tmpo5149o7i.sql:403</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">F.RowStatus</span></pre></td></tr>
+<tr><td>2</td><td>tmpo5149o7i.sql:422</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">F.RowStatus</span></pre></td></tr>
+<tr><td>3</td><td>tmpo5149o7i.sql:447</td><td><pre><span class="token_error">WHERE</span> <span class="token_error">RowStatuss</span></pre></td></tr>
+</table>
+
+
+<!------------------------------->
+
